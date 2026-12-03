@@ -108,6 +108,90 @@ Started: Friday, December 4, 2026
   - `fadb211 feat(frontend): implement Snap & Review and Payroll screens with audio playback`
 - **Open issues / Notes:** None. Frontend builds and lints cleanly.
 
+---
+
+## Task F: Estate Analysis Tool Functions
+- **Status:** Completed
+- **What was done:**
+  - Implemented pure analytical functions in `backend/app/ai/estate_tools.py` over estate dataset:
+    - `worker_totals`: returns attendance, plucked kilograms, average daily yield, and advances for any worker ID (case-insensitive).
+    - `top_pluckers`: ranks workers descending by total plucked green leaf weight.
+    - `block_yield`: aggregates estate-wide harvest statistics, plucker participation, daily harvest distribution, and best harvest day.
+    - `payroll_summary`: computes estate-wide financial metrics (basic pay, over-kilo pay, attendance allowances, gross earnings, EPF 8%/12%, ETF 3%, advances, net payable) in integer cents with formatted rupee strings.
+    - `advances_due`: lists workers with active cash advances ordered from highest to lowest.
+  - Added comprehensive test suite `backend/tests/test_estate_tools.py` covering all 5 analytical functions.
+- **Commits:**
+  - `8484870 feat(backend): implement estate analytical tools for ADK agent integration`
+- **Open issues / Notes:** None. All 45 backend tests passing.
+
+---
+
+## Overnight Development Summary
+
+### 1. Tasks Completed
+- **Task A: Wage Engine (Deterministic, No AI)**
+  - Built from scratch in `backend/app/core/money.py`, `wages.py`, `demo_rules.py`.
+  - Integer cents only, Decimal ROUND_HALF_UP, non-negative net with carried-forward advances.
+  - Unit tested edge cases: rounding, zero days, absent days, null kg, exact norms, over-kilo, advance deficits.
+  - Recorded ADR-007 in `docs/DECISIONS.md`.
+- **Task B: Extraction API**
+  - Moved checkroll extraction into `backend/app/ai/extract.py`.
+  - Maintained full CLI backward compatibility in `backend/scripts/feasibility_extract.py`.
+  - Implemented human-in-the-loop review flagging (<0.85 confidence, kg outside 0–60, null kg while present).
+  - Implemented `POST /api/extract` multipart endpoint with 10MB size limit and file type validation.
+  - Mocked test suite covering all review flagging rules.
+- **Task C: Payroll API & Demo Estate Data**
+  - Created `backend/app/data/demo_estate.json` with 12 fictional Sinhala & Tamil workers and 1 month of daily checkroll records.
+  - Built Pydantic dataset loader `backend/app/data/loader.py`.
+  - Implemented `POST /api/payroll` and `GET /api/demo/payroll`.
+  - Unit tests verifying fictional names, payroll calculations, and validation.
+- **Task D: Spoken Payslip**
+  - Implemented `backend/app/ai/payslip_voice.py` using `FAST_MODEL` for natural Sinhala and Tamil phrasing from computed numbers only.
+  - Strict verification of financial amount strings with automatic deterministic template fallback.
+  - Converted speech to standard 24kHz 16-bit mono WAV and cached in `backend/.cache/` (.gitignored).
+  - Implemented `POST /api/payslip/{worker_no}/audio?lang=ta|si`.
+  - Mocked tests for text verification, header creation, and caching. Performed 1 real Vertex AI live call generating a verified 2.2MB audio sample.
+- **Task E: Frontend Review & Payroll Screens**
+  - Configured Vite reverse proxy `/api` -> `http://localhost:8000`.
+  - Fully internationalized UI (`si`, `ta`, `en`) with zero hardcoded strings.
+  - Navigation bar with live multilingual switcher.
+  - Snap & Review screen with checkroll photo upload, sample data loader, editable table, yellow highlighted cells with tooltips, and gated "Confirm All" button.
+  - Payroll screen with summary cards, table with integer-cents formatted currency, "Play Payslip" button with Tamil/Sinhala audio playback, and itemized breakdown modal.
+  - Passed `npm run lint` (0 errors) and `npm run build`.
+- **Task F: Estate Analytical Tools**
+  - Pure functions in `backend/app/ai/estate_tools.py` (`worker_totals`, `top_pluckers`, `block_yield`, `payroll_summary`, `advances_due`) ready for Google ADK agent integration.
+  - Full unit test coverage in `backend/tests/test_estate_tools.py`.
+
+### 2. Complete Commit List Tonight
+1. `8484870` - feat(backend): implement estate analytical tools for ADK agent integration
+2. `d5e50fb` - docs: update night log for Task E completion
+3. `fadb211` - feat(frontend): implement Snap & Review and Payroll screens with audio playback
+4. `6344d48` - feat(frontend): add vite proxy, types, money formatting, and multilingual locales
+5. `32434d8` - docs: update night log for Task D completion
+6. `1166c35` - feat(backend): implement spoken payslip generation and audio API endpoint
+7. `7337cbc` - chore: add .cache/ and backend/.cache/ to .gitignore
+8. `b213a6c` - docs: update night log for Task C completion
+9. `35cadf4` - feat(backend): add /api/payroll and /api/demo/payroll endpoints
+10. `bcb89bf` - feat(backend): add fictional 12-worker demo estate dataset and loader
+11. `606b0f7` - docs: update night log for Task B completion
+12. `9ff0c99` - feat(backend): add POST /api/extract endpoint with review flagging and file validation
+13. `97625cb` - refactor(backend): move checkroll extraction logic to app.ai.extract
+14. `be12a7b` - docs: record wage engine ADR-007 and update night log for Task A
+15. `f134ff5` - feat(backend): implement deterministic wage calculation engine and demo rules
+16. `82bb881` - feat(backend): add integer-cents money helper functions and tests
+
+### 3. Known Issues
+- None.
+- All 45 backend unit tests pass (`pytest`).
+- Frontend builds cleanly (`npm run build`) and passes linter with zero errors (`npm run lint`).
+- Only 1 real Gemini API call was executed tonight (credit budget preserved: 1 of max 10 calls used).
+
+### 4. What to Do Next
+1. **Google ADK Agent & Gemini Live:** Wire `backend/app/ai/estate_tools.py` into a Google ADK agent with a WebSocket endpoint for real-time Sinhala/Tamil conversational queries ("Talk to Your Estate").
+2. **Factory Payment Slip Check:** Build the factory slip vision OCR model to cross-reference total green leaf delivered to the factory against plucked weights.
+3. **End-to-End Demo Video:** Record the DevFest demonstration showcasing checkroll photo snap -> human-in-the-loop review -> instant payroll computation -> Tamil/Sinhala spoken payslip audio playback.
+
+
 
 
 
