@@ -3,6 +3,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.ask import router as ask_router
 from app.api.extract import router as extract_router
 from app.api.payroll import router as payroll_router
 from app.api.payslip_audio import router as audio_router
@@ -24,6 +25,7 @@ app.add_middleware(
 app.include_router(extract_router)
 app.include_router(payroll_router)
 app.include_router(audio_router)
+app.include_router(ask_router)
 
 
 @app.get("/health")
