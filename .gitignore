@@ -24,6 +24,8 @@ npm-debug.log*
 
 # AI extraction outputs
 *.extract.json
+.cache/
+backend/.cache/
 
 # OS & editor
 .DS_Store
