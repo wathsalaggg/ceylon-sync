@@ -145,7 +145,33 @@ Started: Friday, December 4, 2026
        - Answer: Returned Total Gross Earnings Rs 490,962.00 and Total Net Payable Rs 425,762.00.
 - **Commits:**
   - `f96ca3b feat(backend): implement ADK estate agent and /api/ask endpoint with tool transparency`
+  - `dca510e docs: update night log with Task G smoke test results`
 - **Open issues / Notes:** None. 49 backend unit tests passing. Real calls budget used so far: ~4 calls.
+
+---
+
+## Task H: Voice for 'Talk to your estate'
+- **Status:** Completed (H1 push-to-talk completed; H2 live model discovery & WebSocket proxy established)
+- **What was done:**
+  - **H1 (Push-to-Talk Pipeline):**
+    - Implemented `backend/app/ai/voice_agent.py`:
+      - `transcribe_audio_bytes`: multilingual audio transcription using `FAST_MODEL` (supports Sinhala, Tamil, English, and Singlish).
+      - `ask_estate_voice`: transcribes audio -> invokes `ask_estate_agent` with grounded tools -> synthesizes spoken WAV response via `generate_tts_wav` -> returns `{transcript, answer, tool_calls, audio_b64}`.
+    - Implemented `POST /api/ask/voice` endpoint in `backend/app/api/ask_voice.py` with 10MB size limits and audio validation.
+    - Added unit test suite `backend/tests/test_ask_voice.py` mocking transcription, chat agent, and TTS generation.
+  - **H2 (Gemini Live Exploration):**
+    - Inspected available Vertex AI models with `client.models.list()`; identified `publishers/google/models/gemini-live-2.5-flash-native-audio` and added `LIVE_MODEL` to `backend/app/ai/models.py`.
+    - Implemented `/ws/live` WebSocket endpoint in `backend/app/api/live_ws.py` using `client.aio.live.connect` with fallback reporting.
+  - **Frontend "Talk" Screen:**
+    - Built `TalkView` in `frontend/src/components/TalkView.tsx` with prominent push-to-talk microphone button (`MediaRecorder` browser API).
+    - Alternative text query input and quick clickable operational questions.
+    - Live audio playback of synthesized answer with replay controls.
+    - Ground-truth transparency audit cards showing every tool executed with arguments and raw outputs ("Numbers came from:").
+    - Full multilingual i18n support across all labels, placeholders, tooltips, and feedback messages.
+- **Commits:**
+  - `01f9334 feat(backend): implement voice agent, /api/ask/voice endpoint, and /ws/live proxy`
+  - `63d8122 feat(frontend): implement Talk screen with push-to-talk mic, live audio playback, and tool transparency`
+- **Open issues / Notes:** None. 52 backend unit tests pass; frontend lints and builds with 0 errors.
 
 ---
 
