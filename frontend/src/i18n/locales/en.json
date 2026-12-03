@@ -1,0 +1,26 @@
+{
+  "app": {
+    "title": "Ceylon Sync",
+    "tagline": "Voice-first AI estate office for Sri Lankan tea estates",
+    "description": "Photograph the paper checkroll book, run payroll, let every worker hear their payslip in Tamil or Sinhala, and ask your estate questions by voice.",
+    "badge": "DevFest Sri Lanka 2026 • AI Kasthiram (Track 4: Future of Work)",
+    "footer": "Built by Team Zen • AI reads and talks; code does the math",
+    "language": "Language",
+    "selectLanguage": "Select Language"
+  },
+  "languages": {
+    "si": "සිංහල",
+    "ta": "தமிழ்",
+    "en": "English"
+  },
+  "features": {
+    "visionTitle": "Snap the Book",
+    "visionDesc": "Handwritten checkroll OCR with confidence scoring",
+    "payrollTitle": "Payroll Engine",
+    "payrollDesc": "Deterministic statutory EPF/ETF and wage math in integer cents",
+    "voiceTitle": "Spoken Payslips",
+    "voiceDesc": "Clear audio payslip breakdown in Tamil & Sinhala",
+    "liveTitle": "Talk to Your Estate",
+    "liveDesc": "Voice operational queries via Gemini Live + ADK"
+  }
+}
