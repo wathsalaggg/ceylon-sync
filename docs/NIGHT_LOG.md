@@ -126,6 +126,29 @@ Started: Friday, December 4, 2026
 
 ---
 
+## Task G: 'Ask your estate' Agent
+- **Status:** Completed
+- **What was done:**
+  - Implemented `backend/app/ai/estate_agent.py` configuring a Google ADK Agent (`google-adk`) using `FAST_MODEL` via Vertex AI, with `estate_tools` (`worker_totals`, `top_pluckers`, `block_yield`, `payroll_summary`, `advances_due`) registered as function calling tools.
+  - Enforced strict prompt instructions: answers provided in user's language (Sinhala, Tamil, English, Singlish/Tanglish); all numbers must originate from tool results; models are prohibited from inventing financial or yield figures.
+  - Implemented `POST /api/ask {question, lang?}` in `backend/app/api/ask.py`, returning `{answer, tool_calls:[{name,args,result}]}` for complete audit transparency in the UI.
+  - Added comprehensive test suite `backend/tests/test_estate_agent.py` mocking Gemini chat sessions, tool invocations, direct answers, validation errors, and upstream errors.
+  - Executed 3 live smoke questions against Vertex AI models and logged grounded responses:
+    1. **Sinhala:** "මේ මාසයේ වැඩිපුරම තේ දළු නෙළුවේ කවුද?"
+       - Tool called: `top_pluckers`
+       - Answer: Identified செல்வகுமார் ராமசாமி (W007) with 653.4 kg (26 days, 25.13 kg/day average), followed by චමිල ජයවර්ධන (W004) with 628.9 kg.
+    2. **Tamil:** "இந்த மாதம் அதிக முன்பணம் பெற்ற தொழிலாளி யார்?"
+       - Tool called: `advances_due`
+       - Answer: Identified செல்வகுமார் ராமசாமி (W007) with advance of Rs 6,000.00.
+    3. **Singlish:** "Me mase estate eke total gross earnings and net payable kiyada?"
+       - Tool called: `payroll_summary`
+       - Answer: Returned Total Gross Earnings Rs 490,962.00 and Total Net Payable Rs 425,762.00.
+- **Commits:**
+  - `f96ca3b feat(backend): implement ADK estate agent and /api/ask endpoint with tool transparency`
+- **Open issues / Notes:** None. 49 backend unit tests passing. Real calls budget used so far: ~4 calls.
+
+---
+
 ## Overnight Development Summary
 
 ### 1. Tasks Completed
