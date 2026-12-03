@@ -60,6 +60,26 @@ Started: Friday, December 4, 2026
 - **Commits:**
   - `bcb89bf feat(backend): add fictional 12-worker demo estate dataset and loader`
   - `35cadf4 feat(backend): add /api/payroll and /api/demo/payroll endpoints`
+  - `b213a6c docs: update night log for Task C completion`
+  - `7337cbc chore: add .cache/ and backend/.cache/ to .gitignore`
 - **Open issues / Notes:** None. All 32 tests passing.
+
+---
+
+## Task D: Spoken Payslip
+- **Status:** Completed
+- **What was done:**
+  - Implemented `backend/app/ai/payslip_voice.py`:
+    - `FAST_MODEL` generates warm, respectful explanations in Sinhala or Tamil strictly from computed payslip numbers without calculating or altering figures.
+    - `verify_explanation_amounts`: verifies every computed financial figure (basic wage, gross, EPF, advance, net, over-kilo pay, allowances) is present in the generated speech text; falls back to deterministic multilingual templates if any number is omitted or mismatched.
+    - `ensure_wav`: encapsulates raw 16-bit mono PCM into standard 24kHz RIFF/WAV format.
+    - `get_or_generate_spoken_payslip`: generates speech via `TTS_MODEL` and caches WAV audio on disk in `backend/.cache/`.
+  - Implemented `POST /api/payslip/{worker_no}/audio?lang=ta|si` (and GET for HTML5 player compatibility) in `backend/app/api/payslip_audio.py`.
+  - Added test suite `backend/tests/test_payslip_voice.py` mocking both Gemini models, verifying amount validation, deterministic fallback, WAV header creation, caching, and error handling.
+  - Performed 1 live test call against Vertex AI models, successfully generating and caching a real 2.2MB spoken payslip in `backend/.cache/`.
+- **Commits:**
+  - `1166c35 feat(backend): implement spoken payslip generation and audio API endpoint`
+- **Open issues / Notes:** None. All 38 backend tests passing.
+
 
 
