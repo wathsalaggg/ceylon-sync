@@ -11,7 +11,8 @@
   "nav": {
     "home": "Home",
     "snapReview": "Snap & Review",
-    "payroll": "Payroll"
+    "payroll": "Payroll",
+    "talk": "Talk to Estate"
   },
   "languages": {
     "si": "සිංහල",
@@ -95,5 +96,24 @@
     "emptyNotice": "No payroll calculated yet. You can load demo estate data or process a checkroll in Snap & Review.",
     "breakdownTitle": "Payslip Itemized Breakdown",
     "close": "Close"
+  },
+  "talk": {
+    "title": "Talk to Your Estate",
+    "subtitle": "Ask operational questions by voice in Sinhala, Tamil, English, or Singlish.",
+    "recordButton": "Tap to Speak",
+    "recording": "Listening... Tap to Stop",
+    "processing": "Processing with Gemini Agent & Tools...",
+    "typePrompt": "Or type an operational question...",
+    "send": "Ask",
+    "transcriptLabel": "You asked",
+    "answerLabel": "Estate Assistant",
+    "toolCallsTitle": "Numbers came from (Tool Transparency)",
+    "playAgain": "Listen to Answer",
+    "sampleQuestionsTitle": "Try asking:",
+    "sampleQ1": "Who plucked the most leaf this month?",
+    "sampleQ2": "Which workers took cash advances?",
+    "sampleQ3": "What is the total leaf harvest and best day?",
+    "errorMic": "Microphone permission is required to speak.",
+    "errorVoice": "Failed to process question. Please try again."
   }
 }

@@ -5,6 +5,7 @@ import type { TabKey } from './components/Navigation'
 import { HomeHero } from './components/HomeHero'
 import { SnapReview } from './components/SnapReview'
 import { PayrollView } from './components/PayrollView'
+import { TalkView } from './components/TalkView'
 import type { PayrollSummaryResponse } from './types'
 
 export default function App() {
@@ -34,6 +35,7 @@ export default function App() {
             onUpdatePayroll={setPayrollData}
           />
         )}
+        {activeTab === 'talk' && <TalkView />}
       </main>
 
       {/* Global Footer */}

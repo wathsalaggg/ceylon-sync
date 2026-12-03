@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-export type TabKey = 'home' | 'review' | 'payroll'
+export type TabKey = 'home' | 'review' | 'payroll' | 'talk'
 
 interface NavigationProps {
   activeTab: TabKey
@@ -42,7 +42,7 @@ export function Navigation({ activeTab, onSelectTab }: NavigationProps) {
           <button
             type="button"
             onClick={() => onSelectTab('home')}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
               activeTab === 'home'
                 ? 'bg-emerald-600 text-white shadow-sm font-semibold'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800'
@@ -53,7 +53,7 @@ export function Navigation({ activeTab, onSelectTab }: NavigationProps) {
           <button
             type="button"
             onClick={() => onSelectTab('review')}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
               activeTab === 'review'
                 ? 'bg-emerald-600 text-white shadow-sm font-semibold'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800'
@@ -64,13 +64,25 @@ export function Navigation({ activeTab, onSelectTab }: NavigationProps) {
           <button
             type="button"
             onClick={() => onSelectTab('payroll')}
-            className={`px-4 py-1.5 rounded-lg text-sm font-medium transition-all duration-150 cursor-pointer ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
               activeTab === 'payroll'
                 ? 'bg-emerald-600 text-white shadow-sm font-semibold'
                 : 'text-slate-300 hover:text-white hover:bg-slate-800'
             }`}
           >
             {t('nav.payroll')}
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectTab('talk')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'talk'
+                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800'
+            }`}
+          >
+            <span>🗣️</span>
+            <span>{t('nav.talk')}</span>
           </button>
         </nav>
 

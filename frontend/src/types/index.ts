@@ -55,3 +55,16 @@ export interface PayrollSummaryResponse {
   total_advances_cents: number
   total_net_cents: number
 }
+
+export interface ToolCallRecord {
+  name: string
+  args: Record<string, unknown>
+  result: unknown
+}
+
+export interface AskVoiceResponse {
+  transcript: string
+  answer: string
+  tool_calls: ToolCallRecord[]
+  audio_b64: string
+}

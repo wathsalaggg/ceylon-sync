@@ -83,7 +83,10 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
           <p className="text-xs sm:text-sm text-slate-300 leading-snug">{t('features.voiceDesc')}</p>
         </div>
 
-        <div className="p-5 rounded-2xl bg-slate-900/60 border border-emerald-800/30 backdrop-blur-sm hover:border-emerald-500/50 transition-colors">
+        <div
+          onClick={() => onNavigate('talk')}
+          className="p-5 rounded-2xl bg-slate-900/60 border border-emerald-800/30 backdrop-blur-sm hover:border-emerald-500/50 transition-colors cursor-pointer"
+        >
           <div className="text-2xl mb-2">🗣️</div>
           <h2 className="font-semibold text-white mb-1">{t('features.liveTitle')}</h2>
           <p className="text-xs sm:text-sm text-slate-300 leading-snug">{t('features.liveDesc')}</p>
