@@ -110,8 +110,8 @@ npm run build
 
 ## How it is built
 
-- **AI tools used during development:** Google Antigravity, Gemini, Claude Code. The full list will be in the hackathon submission.
-- **Code from before the event:** the wage and money logic will be ported from the author's earlier open-source project [agra-pwa](https://github.com/wathsalaggg/agra-pwa). Everything AI-related is built during the hackathon.
+- **AI tools used during development:** Google Antigravity, Gemini CLI, Gemini (via Vertex AI), Claude Code. The full list will be in the hackathon submission.
+- **Built during the hackathon:** all code in this repository, including the deterministic wage engine, which is written from a written spec of the wage rules.
 
 ## Team
 

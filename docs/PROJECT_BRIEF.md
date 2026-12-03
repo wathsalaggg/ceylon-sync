@@ -41,5 +41,5 @@ On small and medium Sri Lankan tea estates, a *kangani* (field supervisor) recor
 - **Security & Privacy:** `GEMINI_API_KEY` is loaded strictly from `.env` on the backend—never committed, printed, or sent to the browser. Browser Gemini Live sessions use short-lived backend-minted ephemeral tokens. Worker data is minimized with consent flows aligned with Sri Lanka's PDPA.
 
 ## Hackathon Disclosure
-- **Pre-existing code:** Core wage and money math will be ported from the author's earlier open-source project `agra-pwa` (`https://github.com/wathsalaggg/agra-pwa`).
+- **Pre-existing code:** None. The wage and money engine is written from a spec during the hackathon.
 - **New hackathon work:** All Gemini vision, structured extraction, TTS, Gemini Live API, ADK tooling, backend API, and multilingual UI are built during the hackathon.

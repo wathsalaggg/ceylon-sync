@@ -26,9 +26,9 @@
 - **Decision:** Keep `GEMINI_API_KEY` exclusively in backend environment variables (`.env` via `python-dotenv`, never exposed to the browser or committed to git). Mint short-lived ephemeral tokens on the backend for browser-side Gemini Live API sessions.
 - **Rationale:** Prevents credential leakage while enabling low-latency real-time voice interaction.
 
-## ADR-007: Pre-existing Wage Engine Port Disclosure (`agra-pwa`)
-- **Decision:** Port the deterministic wage and money calculation primitives from the author's earlier open-source repository `agra-pwa` (`https://github.com/wathsalaggg/agra-pwa`), documenting the reuse transparently in `README.md` and hackathon submissions.
-- **Rationale:** Reuses proven, domain-accurate Sri Lankan estate payroll logic while keeping 100% of AI, vision, voice, ADK, and new platform features built fresh during DevFest Sri Lanka 2026.
+## ADR-007: Wage Engine Written From Spec During the Hackathon
+- **Decision:** Write the deterministic wage and money engine from scratch during the hackathon, from a written spec of the wage rules (day rate, kg norm, over-kilo rate, allowances, EPF 8%/12%, ETF 3%). No code is reused from other repositories.
+- **Rationale:** Keeps the whole codebase hackathon-original, and wage rules stay per-estate configuration rather than hardcoded logic.
 
 ## ADR-008: Gemini Access via Vertex AI and Application Default Credentials (ADC)
 - **Decision:** Access Gemini models exclusively through Vertex AI (`vertexai=True` in `google-genai`) using Google Cloud Application Default Credentials (`gcloud auth application-default login`). No API keys are stored in code or repository configurations. Centralize all model identifiers in `backend/app/ai/models.py`.
