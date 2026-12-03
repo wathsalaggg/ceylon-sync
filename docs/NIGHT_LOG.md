@@ -20,5 +20,28 @@ Started: Friday, December 4, 2026
   - Updated `docs/DECISIONS.md` recording ADR-007.
 - **Commits:**
   - `82bb881 feat(backend): add integer-cents money helper functions and tests`
-  - `feat(backend): add deterministic wage engine, demo rules, and tests`
+  - `f134ff5 feat(backend): implement deterministic wage calculation engine and demo rules`
+  - `be12a7b docs: record wage engine ADR-007 and update night log for Task A`
 - **Open issues / Notes:** None. 22 unit tests passing cleanly.
+
+---
+
+## Task B: Extraction API
+- **Status:** Completed
+- **What was done:**
+  - Moved checkroll extraction logic and models (`CheckrollRow`, `CheckrollExtraction`, `process_image_bytes`, `process_image`) into `backend/app/ai/extract.py`.
+  - Refactored `backend/scripts/feasibility_extract.py` to import from `app.ai.extract`, maintaining full backward compatibility with the CLI tool.
+  - Implemented human-in-the-loop flagging logic in `compute_needs_review` and `flag_extraction_rows`:
+    - Flags rows where `confidence < 0.85`.
+    - Flags rows where plucked `kg` is outside 0.0 to 60.0 kg.
+    - Flags rows where worker is marked present but `kg` is null or missing.
+  - Implemented `POST /api/extract` multipart file upload endpoint in `backend/app/api/extract.py`:
+    - Validates image types (JPEG, PNG, WEBP, HEIC) rejecting invalid formats with 400.
+    - Validates file size rejecting empty files (400) and files exceeding 10 MB (413).
+    - Integrated with Gemini Vision through dependency injection (`get_vision_client`) for testability.
+  - Added comprehensive test suite `backend/tests/test_extract_api.py` with mocked Gemini responses covering all review flags, validation errors, and upstream error handling.
+- **Commits:**
+  - `97625cb refactor(backend): move checkroll extraction logic to app.ai.extract`
+  - `9ff0c99 feat(backend): add POST /api/extract endpoint with review flagging and file validation`
+- **Open issues / Notes:** None. All 27 tests passing.
+
