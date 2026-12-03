@@ -79,7 +79,35 @@ Started: Friday, December 4, 2026
   - Performed 1 live test call against Vertex AI models, successfully generating and caching a real 2.2MB spoken payslip in `backend/.cache/`.
 - **Commits:**
   - `1166c35 feat(backend): implement spoken payslip generation and audio API endpoint`
+  - `32434d8 docs: update night log for Task D completion`
 - **Open issues / Notes:** None. All 38 backend tests passing.
+
+---
+
+## Task E: Frontend: Review & Payroll Screens
+- **Status:** Completed
+- **What was done:**
+  - Configured Vite reverse proxy in `frontend/vite.config.ts` mapping `/api` -> `http://localhost:8000`.
+  - Added comprehensive i18n support in `frontend/src/i18n/locales/en.json`, `si.json`, and `ta.json` with zero hardcoded UI strings across all screens.
+  - Implemented `Navigation` component with three primary views (`Home`, `Snap & Review`, `Payroll`) and live multilingual language switching between Sinhala, Tamil, and English.
+  - Built `SnapReview` screen:
+    - Checkroll photo upload and sample data loader.
+    - Editable checkroll table for worker ID, name, date, attendance, and plucked leaf kilograms.
+    - Yellow highlighted cells for rows requiring human review (`needs_review`) with rich tooltips detailing audit reasons (confidence < 0.85, null leaf while present, or out-of-range kg).
+    - "Confirm All & Send to Payroll" action strictly disabled until every flagged cell is reviewed and confirmed.
+    - Posts confirmed rows to `/api/payroll` and transitions directly to the computed payroll view.
+  - Built `PayrollView` screen:
+    - Summary cards showing aggregate metrics: total workers, days worked, plucked leaf (kg), gross earnings, EPF employee (8%), advances, and net payable.
+    - Detailed payslip table with money amounts formatted from integer cents using `formatRupees`.
+    - "Play Payslip" button with Tamil/Sinhala language toggle invoking the backend TTS audio endpoint (`POST /api/payslip/{worker_no}/audio`).
+    - Itemized breakdown modal displaying line-by-line wage calculations.
+    - "Load Demo Estate Payroll" button calling `GET /api/demo/payroll`.
+  - Verified with `npm run lint` (0 errors) and `npm run build` (successful production bundle).
+- **Commits:**
+  - `6344d48 feat(frontend): add vite proxy, types, money formatting, and multilingual locales`
+  - `fadb211 feat(frontend): implement Snap & Review and Payroll screens with audio playback`
+- **Open issues / Notes:** None. Frontend builds and lints cleanly.
+
 
 
 
