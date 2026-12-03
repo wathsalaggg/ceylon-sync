@@ -4,6 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.api.extract import router as extract_router
+from app.api.payroll import router as payroll_router
 
 app = FastAPI(
     title="Ceylon Sync API",
@@ -20,6 +21,7 @@ app.add_middleware(
 )
 
 app.include_router(extract_router)
+app.include_router(payroll_router)
 
 
 @app.get("/health")
