@@ -8,6 +8,11 @@
     "language": "Language",
     "selectLanguage": "Select Language"
   },
+  "nav": {
+    "home": "Home",
+    "snapReview": "Snap & Review",
+    "payroll": "Payroll"
+  },
   "languages": {
     "si": "සිංහල",
     "ta": "தமிழ்",
@@ -22,5 +27,73 @@
     "voiceDesc": "Clear audio payslip breakdown in Tamil & Sinhala",
     "liveTitle": "Talk to Your Estate",
     "liveDesc": "Voice operational queries via Gemini Live + ADK"
+  },
+  "review": {
+    "title": "Checkroll Review",
+    "subtitle": "Upload or snap a checkroll page. Review and confirm flagged cells before calculating payroll.",
+    "uploadPrompt": "Upload Checkroll Photo",
+    "dragDrop": "Click to select or drag and drop checkroll photo (JPEG, PNG, WEBP)",
+    "extracting": "Extracting checkroll with Gemini Vision...",
+    "loadSample": "Load Sample Checkroll",
+    "totalExtracted": "Total Rows Extracted",
+    "flaggedCount": "Flagged for Review",
+    "pendingReviewNotice": "{{count}} flagged item(s) require human review before sending to payroll.",
+    "allReviewedNotice": "All items verified! Ready to compute payroll.",
+    "table": {
+      "workerNo": "Worker ID",
+      "name": "Worker Name",
+      "date": "Date",
+      "present": "Present",
+      "kg": "Plucked Kg",
+      "confidence": "Confidence",
+      "rawText": "Raw Text",
+      "status": "Audit Status",
+      "reviewed": "Verified",
+      "needsReview": "Needs Review",
+      "reasons": "Audit Reason",
+      "actions": "Actions"
+    },
+    "confirmButton": "Confirm All & Send to Payroll",
+    "confirmDisabled": "Please resolve all flagged cells to enable confirmation",
+    "errorUpload": "Failed to extract checkroll data. Please check your image and try again.",
+    "noData": "No checkroll data loaded yet. Upload an image above to start."
+  },
+  "payroll": {
+    "title": "Estate Payroll",
+    "subtitle": "Deterministic statutory EPF/ETF and wages computed strictly in integer cents",
+    "loadDemo": "Load Demo Estate Payroll",
+    "loadingDemo": "Loading demo estate data...",
+    "summary": {
+      "workers": "Workers",
+      "daysWorked": "Days Worked",
+      "leafPlucked": "Total Leaf Plucked",
+      "gross": "Gross Earnings",
+      "epfEmployee": "EPF Employee (8%)",
+      "epfEmployer": "EPF Employer (12%)",
+      "etf": "ETF (3%)",
+      "advances": "Advances Deducted",
+      "netPayable": "Net Payable"
+    },
+    "table": {
+      "worker": "Worker",
+      "days": "Days",
+      "leaf": "Leaf (kg)",
+      "basic": "Basic Wage",
+      "overKilo": "Over-kilo Pay",
+      "allowance": "Allowance",
+      "gross": "Gross",
+      "epf": "EPF (8%)",
+      "advances": "Advance",
+      "net": "Net Pay",
+      "actions": "Audio & Breakdown",
+      "playAudio": "Play Payslip",
+      "playingAudio": "Playing...",
+      "audioLanguage": "Voice Language",
+      "breakdown": "Breakdown",
+      "carriedForward": "Advance Carried Forward"
+    },
+    "emptyNotice": "No payroll calculated yet. You can load demo estate data or process a checkroll in Snap & Review.",
+    "breakdownTitle": "Payslip Itemized Breakdown",
+    "close": "Close"
   }
 }
