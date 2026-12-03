@@ -3,6 +3,8 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.extract import router as extract_router
+
 app = FastAPI(
     title="Ceylon Sync API",
     description="Voice-first AI estate office for Sri Lankan tea estates",
@@ -16,6 +18,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(extract_router)
 
 
 @app.get("/health")
