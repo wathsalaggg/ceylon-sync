@@ -27,7 +27,7 @@
 - **Rationale:** Prevents credential leakage while enabling low-latency real-time voice interaction.
 
 ## ADR-007: Wage Engine Written From Spec During the Hackathon
-- **Decision:** Write the deterministic wage and money engine from scratch during the hackathon, from a written spec of the wage rules (day rate, kg norm, over-kilo rate, allowances, EPF 8%/12%, ETF 3%). No code is reused from other repositories.
+- **Decision:** Wage engine written during the hackathon from a written spec; wage rules are per-estate config. Write the deterministic wage and money engine from scratch during the hackathon from a written spec of the wage rules (day rate, kg norm, over-kilo rate, allowances, EPF 8%/12%, ETF 3%). No code is reused from other repositories.
 - **Rationale:** Keeps the whole codebase hackathon-original, and wage rules stay per-estate configuration rather than hardcoded logic.
 
 ## ADR-008: Gemini Access via Vertex AI and Application Default Credentials (ADC)
