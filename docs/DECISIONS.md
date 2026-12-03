@@ -29,3 +29,7 @@
 ## ADR-007: Pre-existing Wage Engine Port Disclosure (`agra-pwa`)
 - **Decision:** Port the deterministic wage and money calculation primitives from the author's earlier open-source repository `agra-pwa` (`https://github.com/wathsalaggg/agra-pwa`), documenting the reuse transparently in `README.md` and hackathon submissions.
 - **Rationale:** Reuses proven, domain-accurate Sri Lankan estate payroll logic while keeping 100% of AI, vision, voice, ADK, and new platform features built fresh during DevFest Sri Lanka 2026.
+
+## ADR-008: Gemini Access via Vertex AI and Application Default Credentials (ADC)
+- **Decision:** Access Gemini models exclusively through Vertex AI (`vertexai=True` in `google-genai`) using Google Cloud Application Default Credentials (`gcloud auth application-default login`). No API keys are stored in code or repository configurations. Centralize all model identifiers in `backend/app/ai/models.py`.
+- **Rationale:** Ensures enterprise-grade security, leverages existing Google Cloud project quotas and event access without leaking API keys, and prevents stale model deprecation by maintaining a single source of truth for model identifiers.

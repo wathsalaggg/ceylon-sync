@@ -53,10 +53,59 @@ docs/       Project brief and decision log
 
 ## Running it locally
 
-Setup instructions will be added once the backend and frontend are scaffolded. You will need:
+### 1. Prerequisites & Google Cloud ADC Authentication
+- Python 3.12+
+- Node.js 20+ & npm
+- Google Cloud CLI (`gcloud`) authenticated for Application Default Credentials (ADC):
+  ```bash
+  gcloud auth application-default login
+  ```
 
+### 2. Environment Configuration
+Copy `.env.example` to `.env` in the repository root and set your project ID (never commit `.env`):
 ```bash
-cp .env.example .env   # then add your GEMINI_API_KEY (never commit .env)
+cp .env.example .env
+```
+Ensure `.env` contains:
+```ini
+GOOGLE_GENAI_USE_VERTEXAI=true
+GOOGLE_CLOUD_PROJECT=your-gcp-project-id
+GOOGLE_CLOUD_LOCATION=global
+```
+
+### 3. Backend Setup & Run
+```bash
+cd backend
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+# Run test suite
+pytest
+
+# Start FastAPI server
+uvicorn app.main:app --reload
+```
+The health check is accessible at `http://127.0.0.1:8000/health`.
+
+### 4. Feasibility Extraction (Checkroll Vision)
+Place checkroll photos in `backend/samples/` and run:
+```bash
+cd backend
+source .venv/bin/activate
+python scripts/feasibility_extract.py samples/checkroll1.jpg [samples/checkroll2.jpg ...]
+```
+The output JSON will be printed with summary statistics and saved as `<image>.extract.json`.
+
+### 5. Frontend Setup & Run
+```bash
+cd frontend
+npm install
+npm run dev
+```
+Open `http://localhost:5173`. The hello page supports dynamic switching between Sinhala (සිංහල), Tamil (தமிழ்), and English. Build for production with:
+```bash
+npm run build
 ```
 
 ## How it is built
