@@ -45,3 +45,21 @@ Started: Friday, December 4, 2026
   - `9ff0c99 feat(backend): add POST /api/extract endpoint with review flagging and file validation`
 - **Open issues / Notes:** None. All 27 tests passing.
 
+---
+
+## Task C: Payroll API & Demo Estate Data
+- **Status:** Completed
+- **What was done:**
+  - Created `backend/app/data/demo_estate.json` with 12 clearly fictional workers (Sinhala and Tamil names) covering 31 days in March 2026, daily attendance, green leaf kilograms, and cash advance amounts.
+  - Implemented `backend/app/data/loader.py` with `WorkerDemoData` and `DemoEstateData` Pydantic models, `load_demo_estate()`, and `compute_demo_payroll()`.
+  - Added unit test suite `backend/tests/test_demo_estate.py` verifying fictional Sinhala and Tamil worker names and monthly payroll computation.
+  - Implemented `backend/app/api/payroll.py` providing:
+    - `POST /api/payroll`: accepts confirmed checkroll rows, optional wage rules, and advances, grouping by worker and returning calculated payslips and estate-wide summary metrics.
+    - `GET /api/demo/payroll`: serves precomputed demo estate payroll for the 12 fictional workers.
+  - Added test suite `backend/tests/test_payroll_api.py` testing demo payroll, multi-worker confirmed payroll calculation, and empty payload rejection.
+- **Commits:**
+  - `bcb89bf feat(backend): add fictional 12-worker demo estate dataset and loader`
+  - `35cadf4 feat(backend): add /api/payroll and /api/demo/payroll endpoints`
+- **Open issues / Notes:** None. All 32 tests passing.
+
+
