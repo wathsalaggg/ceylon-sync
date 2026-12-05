@@ -261,7 +261,7 @@
           "kg": 5.5,
           "price_cents_per_kg": 470000,
           "amount_cents": 2585000,
-          "paid_cents": 2585000,
+          "paid_cents": 0,
           "due_date": "2026-04-20"
         },
         {
@@ -270,7 +270,7 @@
           "kg": 26.0,
           "price_cents_per_kg": 310000,
           "amount_cents": 8060000,
-          "paid_cents": 8060000,
+          "paid_cents": 0,
           "due_date": "2026-04-20"
         },
         {
