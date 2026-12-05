@@ -108,6 +108,6 @@ def get_demo_estate_totals_by_date(
     totals: dict[str, float] = {}
     for worker in data.workers:
         for entry in worker.entries:
-            if entry.present and entry.kg > 0:
+            if entry.present and entry.kg is not None and entry.kg > 0:
                 totals[entry.date] = round(totals.get(entry.date, 0.0) + entry.kg, 2)
     return totals

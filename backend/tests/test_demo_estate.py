@@ -37,3 +37,26 @@ def test_compute_demo_payroll() -> None:
         assert slip.etf > 0
         assert slip.net >= 0
         assert len(slip.breakdown) >= 9
+
+
+def test_estate_totals_skip_present_rows_without_kg() -> None:
+    """A present worker with no kg recorded (e.g. non-plucking duty) must not crash totals."""
+    from app.core.wages import DailyEntry
+    from app.data.loader import DemoEstateData, WorkerDemoData, get_demo_estate_totals_by_date
+
+    data = DemoEstateData(
+        estate_id="T",
+        estate_name="Test",
+        month="2026-03",
+        workers=[
+            WorkerDemoData(
+                worker_no="W1",
+                name="Test",
+                entries=[
+                    DailyEntry(date="2026-03-01", present=True, kg=None),
+                    DailyEntry(date="2026-03-01", present=True, kg=10.5),
+                ],
+            )
+        ],
+    )
+    assert get_demo_estate_totals_by_date(data) == {"2026-03-01": 10.5}
