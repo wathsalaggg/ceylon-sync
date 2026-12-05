@@ -301,6 +301,24 @@ Started: Friday, December 4, 2026
 - **Commits:** `95d8090 feat(ai): flag smudged and corrected cells for human review and add grade field`
 - **Known Issues:** None. All 64 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
 
+---
+
+## Task P0.5: Below-Norm Pay Policy Engine (Task K)
+- **Status:** Completed
+- **What was done:**
+  - Added `BelowNormPolicy = Literal["full", "half", "pro_rata"]` to `backend/app/core/wages.py`.
+  - Added `WageRules.below_norm_policy` with default `"half"`.
+  - Configured `DEMO_WAGE_RULES` in `backend/app/core/demo_rules.py` with `below_norm_policy="half"`.
+  - Implemented deterministic wage calculation in `compute_payslip` for days below plucking norm:
+    - `"full"`: Plucker receives full daily basic wage.
+    - `"half"`: Plucker receives half-day basic wage (`daily_rate_cents // 2`).
+    - `"pro_rata"`: Plucker receives proportional basic wage (`kg / kg_norm * daily_rate_cents`).
+  - Added `below_norm_days` counter and audit descriptions to `Payslip.breakdown`.
+  - Added unit test suite in `backend/tests/test_wages.py` verifying `"full"`, `"half"`, `"pro_rata"`, and zero-kg plucking scenarios.
+- **Commits:** Pending
+- **Known Issues:** None. All 68 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
+
+
 
 
 

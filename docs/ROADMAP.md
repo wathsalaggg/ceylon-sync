@@ -23,7 +23,7 @@ He speaks, taps big pictures, and listens. He never has to type.
 - [x] **Live API with tools:** `/ws/live` must declare the same estate tools in `LiveConnectConfig`, run tool calls on the server, send results back, and forward `tool_calls` to the browser. If it's unreliable, put it behind the `LIVE_ENABLED` flag (default off) so push-to-talk stays the demo path.
 - [x] **Factory check (Task I):** review and commit the untracked `backend/app/ai/factory_extract.py`, `backend/app/core/reconcile.py`, `backend/app/data/demo_factory_slips.json` and `backend/tests/test_reconcile.py`. Add `POST /api/factory/check`, `GET /api/demo/factory/check` and a frontend Factory screen.
 - [x] **Flag corrections, not just unreadable cells:** the first real test (`docs/EVALUATION.md`) read a smudged 17.5 and a crossed-out 15.5→19.5 correctly, but did not flag them. Add `has_correction: bool` (crossed out, overwritten, smudged) to the extraction schema and prompt, and set `needs_review` when it is true. A changed number on a wage record must always be confirmed by a person. Add a `grade` field for cinnamon rows. Tests.
-- [ ] **Below-norm pay (Task K):** add `WageRules.below_norm_policy` = `"full" | "half" | "pro_rata"` (DEMO default `"half"`) to the engine, with tests.
+- [x] **Below-norm pay (Task K):** add `WageRules.below_norm_policy` = `"full" | "half" | "pro_rata"` (DEMO default `"half"`) to the engine, with tests.
 
 ## P1: two crops (tea + cinnamon)
 - [ ] **Crop profiles:** add a `CropProfile` (`tea`, `cinnamon`) to settings. Each estate or land has crops, and each block or land plot has one crop.

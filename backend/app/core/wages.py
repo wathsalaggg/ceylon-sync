@@ -6,10 +6,12 @@ without any AI involvement.
 """
 
 from decimal import Decimal, ROUND_HALF_UP
-from typing import Any, Sequence
+from typing import Any, Literal, Sequence
 from pydantic import BaseModel, Field
 
 from app.core.money import percent_of, to_display
+
+BelowNormPolicy = Literal["full", "half", "pro_rata"]
 
 
 class DailyEntry(BaseModel):
@@ -35,6 +37,10 @@ class WageRules(BaseModel):
     attendance_allowance_cents: int = Field(
         default=0, ge=0, description="Daily attendance allowance in integer cents"
     )
+    below_norm_policy: BelowNormPolicy = Field(
+        default="half",
+        description="Policy for days plucker fails to meet kg_norm: 'full' | 'half' | 'pro_rata'",
+    )
     epf_employee_pct: float = Field(
         default=8.0, ge=0.0, le=100.0, description="Employee EPF percentage (statutory 8%)"
     )
@@ -52,6 +58,11 @@ class Payslip(BaseModel):
     worker_no: str | None = Field(default=None, description="Worker badge / ID number")
     worker_name: str | None = Field(default=None, description="Worker name")
     days_present: int = Field(ge=0, description="Number of days worker was present")
+    below_norm_days: int = Field(
+        default=0,
+        ge=0,
+        description="Number of plucking days where plucked leaf was below kg_norm",
+    )
     total_kg: float = Field(ge=0.0, description="Total plucked green leaf in kilograms")
     over_kg: float = Field(ge=0.0, description="Total excess kilograms plucked above daily norms")
     basic_pay: int = Field(ge=0, description="Basic wage in integer cents")
@@ -104,11 +115,14 @@ def compute_payslip(
         Payslip model with integer cents and plain-English breakdown.
     """
     days_present = 0
+    below_norm_days = 0
     total_kg_dec = Decimal("0")
     over_kg_dec = Decimal("0")
     over_kilo_pay = 0
+    basic_pay = 0
 
     norm_dec = Decimal(str(rules.kg_norm))
+    daily_rate_dec = Decimal(str(rules.daily_rate_cents))
     over_rate_dec = Decimal(str(rules.over_kilo_rate_cents))
 
     for item in daily_entries:
@@ -125,21 +139,49 @@ def compute_payslip(
 
         days_present += 1
 
-        if raw_kg is not None and float(raw_kg) > 0.0:
-            kg_dec = Decimal(str(raw_kg))
-            total_kg_dec += kg_dec
+        # Non-plucking duty day (e.g. weeding, manuring): no kg recorded -> full daily rate
+        if raw_kg is None:
+            basic_pay += rules.daily_rate_cents
+            continue
 
-            if kg_dec > norm_dec:
-                day_over = kg_dec - norm_dec
+        kg_dec = Decimal(str(raw_kg))
+        total_kg_dec += kg_dec
+
+        if kg_dec >= norm_dec:
+            # Met or exceeded norm: full daily basic wage + over-kilo pay
+            basic_pay += rules.daily_rate_cents
+            day_over = kg_dec - norm_dec
+            if day_over > 0:
                 over_kg_dec += day_over
-                # Over-kilo pay per day using round-half-up
                 day_over_pay = (day_over * over_rate_dec).quantize(
                     Decimal("1"), rounding=ROUND_HALF_UP
                 )
                 over_kilo_pay += int(day_over_pay)
+        else:
+            # Below daily norm
+            below_norm_days += 1
+            if rules.below_norm_policy == "full":
+                basic_pay += rules.daily_rate_cents
+            elif rules.below_norm_policy == "half":
+                # Half-day basic pay
+                day_basic = (daily_rate_dec / Decimal("2")).quantize(
+                    Decimal("1"), rounding=ROUND_HALF_UP
+                )
+                basic_pay += int(day_basic)
+            elif rules.below_norm_policy == "pro_rata":
+                # Proportional to kg / norm, capped at daily_rate_cents
+                if norm_dec > 0 and kg_dec > 0:
+                    day_basic = min(
+                        daily_rate_dec,
+                        (kg_dec / norm_dec * daily_rate_dec).quantize(
+                            Decimal("1"), rounding=ROUND_HALF_UP
+                        ),
+                    )
+                    basic_pay += int(day_basic)
+                else:
+                    basic_pay += 0
 
     # 1. Earnings
-    basic_pay = days_present * rules.daily_rate_cents
     allowances = days_present * rules.attendance_allowance_cents
     gross = basic_pay + over_kilo_pay + allowances
 
@@ -167,10 +209,16 @@ def compute_payslip(
     over_kg_float = float(over_kg_dec)
 
     # 5. Plain English breakdown
+    basic_wage_desc = (
+        f"Basic wage: {days_present} days ({below_norm_days} day(s) below norm, policy: {rules.below_norm_policy}) = {to_display(basic_pay)}"
+        if below_norm_days > 0
+        else f"Basic wage: {days_present} days × {to_display(rules.daily_rate_cents)} = {to_display(basic_pay)}"
+    )
+
     breakdown = [
         f"Days present: {days_present} days",
         f"Total green leaf plucked: {total_kg_float:.2f} kg (excess above norm: {over_kg_float:.2f} kg)",
-        f"Basic wage: {days_present} days × {to_display(rules.daily_rate_cents)} = {to_display(basic_pay)}",
+        basic_wage_desc,
         f"Over-kilo incentive: {over_kg_float:.2f} kg × {to_display(rules.over_kilo_rate_cents)}/kg = {to_display(over_kilo_pay)}",
         f"Attendance allowance: {days_present} days × {to_display(rules.attendance_allowance_cents)} = {to_display(allowances)}",
         f"Gross earnings: {to_display(gross)}",
@@ -199,6 +247,7 @@ def compute_payslip(
         worker_no=worker_no,
         worker_name=worker_name,
         days_present=days_present,
+        below_norm_days=below_norm_days,
         total_kg=total_kg_float,
         over_kg=over_kg_float,
         basic_pay=basic_pay,

@@ -16,6 +16,7 @@ def standard_rules() -> WageRules:
         kg_norm=18.0,  # 18.0 kg daily norm
         over_kilo_rate_cents=8000,  # Rs 80.00 per over-kg
         attendance_allowance_cents=20000,  # Rs 200.00 per day
+        below_norm_policy="full",
         epf_employee_pct=8.0,
         epf_employer_pct=12.0,
         etf_pct=3.0,
@@ -206,3 +207,99 @@ def test_rounding_fractions_and_demo_rules() -> None:
     assert isinstance(payslip.net, int)
     assert isinstance(payslip.gross, int)
     assert isinstance(payslip.epf_employee, int)
+
+
+def test_below_norm_policy_full() -> None:
+    """When policy is 'full', below-norm plucking days still receive full daily rate."""
+    rules = WageRules(
+        daily_rate_cents=135000,
+        kg_norm=18.0,
+        over_kilo_rate_cents=8000,
+        attendance_allowance_cents=20000,
+        below_norm_policy="full",
+    )
+    entries = [
+        DailyEntry(date="2026-03-01", present=True, kg=12.0),  # 12.0 kg < 18.0 kg norm
+        DailyEntry(date="2026-03-02", present=True, kg=20.0),  # 20.0 kg >= 18.0 kg norm (+2 over)
+    ]
+    payslip = compute_payslip(entries, rules)
+    assert payslip.days_present == 2
+    assert payslip.below_norm_days == 1
+    assert payslip.basic_pay == 2 * 135000  # 270000 cents
+    assert payslip.over_kilo_pay == 2 * 8000  # 16000 cents
+    assert payslip.allowances == 2 * 20000  # 40000 cents
+    assert payslip.gross == 270000 + 16000 + 40000
+
+
+def test_below_norm_policy_half() -> None:
+    """When policy is 'half', below-norm plucking days receive half daily rate."""
+    rules = WageRules(
+        daily_rate_cents=135000,
+        kg_norm=18.0,
+        over_kilo_rate_cents=8000,
+        attendance_allowance_cents=20000,
+        below_norm_policy="half",
+    )
+    entries = [
+        DailyEntry(date="2026-03-01", present=True, kg=12.0),  # 12.0 kg < 18.0 kg norm -> 67500 cents
+        DailyEntry(date="2026-03-02", present=True, kg=20.0),  # 20.0 kg >= 18.0 kg norm -> 135000 cents
+    ]
+    payslip = compute_payslip(entries, rules)
+    assert payslip.days_present == 2
+    assert payslip.below_norm_days == 1
+    # Day 1: 135000 // 2 = 67500; Day 2: 135000 -> basic_pay = 202500
+    assert payslip.basic_pay == 67500 + 135000
+    assert payslip.over_kilo_pay == 2 * 8000  # 16000 cents
+    assert payslip.allowances == 2 * 20000  # 40000 cents (full attendance allowance)
+    assert payslip.gross == 202500 + 16000 + 40000
+    # Statutory EPF is calculated strictly on basic_pay: 202500 * 8% = 16200
+    assert payslip.epf_employee == 16200
+
+
+def test_below_norm_policy_pro_rata() -> None:
+    """When policy is 'pro_rata', below-norm days receive basic pay proportional to kg / norm."""
+    rules = WageRules(
+        daily_rate_cents=135000,
+        kg_norm=18.0,
+        over_kilo_rate_cents=8000,
+        attendance_allowance_cents=20000,
+        below_norm_policy="pro_rata",
+    )
+    entries = [
+        DailyEntry(date="2026-03-01", present=True, kg=12.0),  # 12/18 * 135000 = 90000 cents
+        DailyEntry(date="2026-03-02", present=True, kg=20.0),  # 135000 cents
+    ]
+    payslip = compute_payslip(entries, rules)
+    assert payslip.days_present == 2
+    assert payslip.below_norm_days == 1
+    # Day 1: 90000 cents; Day 2: 135000 cents -> 225000 cents
+    assert payslip.basic_pay == 90000 + 135000
+    assert payslip.over_kilo_pay == 2 * 8000
+    assert payslip.allowances == 2 * 20000
+    assert payslip.gross == 225000 + 16000 + 40000
+    # EPF on 225000 * 8% = 18000 cents
+    assert payslip.epf_employee == 18000
+
+
+def test_below_norm_zero_kg_plucking() -> None:
+    """Zero kg plucked on a plucking day with different below-norm policies."""
+    entries = [DailyEntry(date="2026-03-01", present=True, kg=0.0)]
+
+    # Half policy -> half day basic pay
+    half_rules = WageRules(daily_rate_cents=135000, kg_norm=18.0, over_kilo_rate_cents=8000, below_norm_policy="half")
+    slip_half = compute_payslip(entries, half_rules)
+    assert slip_half.basic_pay == 67500
+    assert slip_half.below_norm_days == 1
+
+    # Pro-rata policy -> 0 cents basic pay
+    pr_rules = WageRules(daily_rate_cents=135000, kg_norm=18.0, over_kilo_rate_cents=8000, below_norm_policy="pro_rata")
+    slip_pr = compute_payslip(entries, pr_rules)
+    assert slip_pr.basic_pay == 0
+    assert slip_pr.below_norm_days == 1
+
+    # Full policy -> full day basic pay
+    full_rules = WageRules(daily_rate_cents=135000, kg_norm=18.0, over_kilo_rate_cents=8000, below_norm_policy="full")
+    slip_full = compute_payslip(entries, full_rules)
+    assert slip_full.basic_pay == 135000
+    assert slip_full.below_norm_days == 1
+
