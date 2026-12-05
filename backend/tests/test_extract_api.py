@@ -47,11 +47,13 @@ def test_extract_success_and_flagging_logic() -> None:
     mock_gemini_client = MagicMock()
     mock_response = MagicMock()
 
-    # Provide 4 distinct rows:
+    # Provide 6 distinct rows:
     # 1. Normal (high confidence, reasonable kg) -> needs_review=False
     # 2. Low confidence (< 0.85) -> needs_review=True
     # 3. Present with null kg -> needs_review=True
     # 4. Out-of-range kg (72.0 kg) -> needs_review=True
+    # 5. Smudged value with has_correction=True -> needs_review=True
+    # 6. Crossed-out value with has_correction=True and grade="C5" -> needs_review=True
     mock_response.text = """{
         "rows": [
             {
@@ -61,7 +63,9 @@ def test_extract_success_and_flagging_logic() -> None:
                 "kg": 22.5,
                 "present": true,
                 "confidence": 0.95,
-                "raw_text": "101 කමල් 22.5"
+                "raw_text": "101 කමල් 22.5",
+                "has_correction": false,
+                "grade": null
             },
             {
                 "worker_no": "102",
@@ -70,7 +74,9 @@ def test_extract_success_and_flagging_logic() -> None:
                 "kg": 18.0,
                 "present": true,
                 "confidence": 0.72,
-                "raw_text": "102 සුනිල් 18?"
+                "raw_text": "102 සුනිල් 18?",
+                "has_correction": false,
+                "grade": null
             },
             {
                 "worker_no": "103",
@@ -79,7 +85,9 @@ def test_extract_success_and_flagging_logic() -> None:
                 "kg": null,
                 "present": true,
                 "confidence": 0.90,
-                "raw_text": "103 மலர் -"
+                "raw_text": "103 மலர் -",
+                "has_correction": false,
+                "grade": null
             },
             {
                 "worker_no": "104",
@@ -88,7 +96,31 @@ def test_extract_success_and_flagging_logic() -> None:
                 "kg": 72.0,
                 "present": true,
                 "confidence": 0.93,
-                "raw_text": "104 පෙරේරා 72"
+                "raw_text": "104 පෙරේරා 72",
+                "has_correction": false,
+                "grade": null
+            },
+            {
+                "worker_no": "105",
+                "name": "ශිරාණි",
+                "date": "2026-12-01",
+                "kg": 17.5,
+                "present": true,
+                "confidence": 0.92,
+                "raw_text": "105 ශිරාණි 17.5 (smudge)",
+                "has_correction": true,
+                "grade": null
+            },
+            {
+                "worker_no": "106",
+                "name": "ධම්මික",
+                "date": "2026-12-01",
+                "kg": 19.5,
+                "present": true,
+                "confidence": 0.94,
+                "raw_text": "106 ධම්මික 15.5->19.5 C5",
+                "has_correction": true,
+                "grade": "C5"
             }
         ]
     }"""
@@ -107,14 +139,16 @@ def test_extract_success_and_flagging_logic() -> None:
         assert response.status_code == 200
         data = response.json()
         assert "rows" in data
-        assert len(data["rows"]) == 4
-        assert data["flagged_count"] == 3
+        assert len(data["rows"]) == 6
+        assert data["flagged_count"] == 5
 
         rows = data["rows"]
         # Row 0: clean
         assert rows[0]["worker_no"] == "101"
         assert rows[0]["needs_review"] is False
         assert len(rows[0]["review_reasons"]) == 0
+        assert rows[0]["has_correction"] is False
+        assert rows[0]["grade"] is None
 
         # Row 1: low confidence
         assert rows[1]["worker_no"] == "102"
@@ -130,6 +164,19 @@ def test_extract_success_and_flagging_logic() -> None:
         assert rows[3]["worker_no"] == "104"
         assert rows[3]["needs_review"] is True
         assert any("outside" in r.lower() for r in rows[3]["review_reasons"])
+
+        # Row 4: smudged value flagged via has_correction
+        assert rows[4]["worker_no"] == "105"
+        assert rows[4]["needs_review"] is True
+        assert rows[4]["has_correction"] is True
+        assert any("correction" in r.lower() for r in rows[4]["review_reasons"])
+
+        # Row 5: crossed-out value flagged via has_correction and preserves grade
+        assert rows[5]["worker_no"] == "106"
+        assert rows[5]["needs_review"] is True
+        assert rows[5]["has_correction"] is True
+        assert rows[5]["grade"] == "C5"
+        assert any("correction" in r.lower() for r in rows[5]["review_reasons"])
     finally:
         app.dependency_overrides.clear()
 

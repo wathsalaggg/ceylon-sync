@@ -300,12 +300,22 @@ export function SnapReview({ onPayrollCalculated }: SnapReviewProps) {
 
                     {/* Name (editable) */}
                     <td className="p-3.5">
-                      <input
-                        type="text"
-                        value={row.name}
-                        onChange={(e) => handleCellChange(index, 'name', e.target.value)}
-                        className="bg-slate-800/70 border border-slate-700 rounded px-2 py-1 text-white text-xs sm:text-sm w-36 focus:outline-none focus:border-emerald-500"
-                      />
+                      <div className="flex items-center gap-1.5">
+                        <input
+                          type="text"
+                          value={row.name}
+                          onChange={(e) => handleCellChange(index, 'name', e.target.value)}
+                          className="bg-slate-800/70 border border-slate-700 rounded px-2 py-1 text-white text-xs sm:text-sm w-36 focus:outline-none focus:border-emerald-500"
+                        />
+                        {row.grade && (
+                          <span
+                            className="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/40 font-mono font-bold shrink-0"
+                            title={`Quality Grade: ${row.grade}`}
+                          >
+                            {row.grade}
+                          </span>
+                        )}
+                      </div>
                     </td>
 
                     {/* Date (editable) */}
@@ -330,7 +340,7 @@ export function SnapReview({ onPayrollCalculated }: SnapReviewProps) {
 
                     {/* Plucked Kg (highlighted yellow if flagged) */}
                     <td className="p-3.5">
-                      <div className="relative group/tip">
+                      <div className="relative group/tip flex items-center gap-1">
                         <input
                           type="number"
                           step="0.1"
@@ -349,6 +359,14 @@ export function SnapReview({ onPayrollCalculated }: SnapReviewProps) {
                               : 'bg-slate-800/70 text-slate-200 border border-slate-700 focus:border-emerald-500'
                           }`}
                         />
+                        {row.has_correction && (
+                          <span
+                            className="inline-flex items-center gap-0.5 text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-400/40 font-bold shrink-0"
+                            title={t('review.table.correction')}
+                          >
+                            ✏️
+                          </span>
+                        )}
                         {row.review_reasons.length > 0 && (
                           <div className="hidden group-hover/tip:block absolute z-20 bottom-full left-0 mb-1.5 w-60 p-2 rounded-lg bg-slate-900 border border-amber-500/60 shadow-xl text-xs text-amber-200 backdrop-blur-md">
                             <span className="font-semibold block mb-0.5 text-amber-400">

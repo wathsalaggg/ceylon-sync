@@ -53,6 +53,7 @@
       "reviewed": "Verified",
       "needsReview": "Needs Review",
       "reasons": "Audit Reason",
+      "correction": "Corrected / Smudged",
       "actions": "Actions"
     },
     "confirmButton": "Confirm All & Send to Payroll",

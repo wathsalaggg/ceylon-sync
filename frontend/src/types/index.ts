@@ -6,6 +6,8 @@ export interface CheckrollRow {
   present: boolean
   confidence: number
   raw_text: string
+  has_correction?: boolean
+  grade?: string | null
 }
 
 export interface ExtractedRow extends CheckrollRow {

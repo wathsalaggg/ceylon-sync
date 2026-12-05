@@ -50,6 +50,23 @@ def test_checkroll_row_confidence_bounds() -> None:
         )
 
 
+def test_checkroll_row_has_correction_and_grade() -> None:
+    """Verify has_correction and grade fields for smudged/corrected rows and cinnamon grades."""
+    row = CheckrollRow(
+        worker_no="W-104",
+        name="ධම්මික",
+        date="2026-12-01",
+        kg=19.5,
+        present=True,
+        confidence=0.94,
+        raw_text="104 ධම්මික 15.5->19.5 Alba",
+        has_correction=True,
+        grade="Alba",
+    )
+    assert row.has_correction is True
+    assert row.grade == "Alba"
+
+
 def test_checkroll_extraction_container() -> None:
     """Verify extraction container parses multiple rows."""
     data = {

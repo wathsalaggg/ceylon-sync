@@ -287,6 +287,21 @@ Started: Friday, December 4, 2026
 - **Commits:** `55a8eb3 feat: implement factory slip extraction and reconciliation with frontend screen`
 - **Known Issues:** None. All 63 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
 
+---
+
+## Task P0.4: Flag Corrections & Cinnamon Grade Schema
+- **Status:** Completed
+- **What was done:**
+  - Added `has_correction: bool = False` and `grade: str | None = None` to `CheckrollRow` and `ExtractedRow` in `backend/app/ai/extract.py`.
+  - Updated Gemini Vision OCR prompt (`PROMPT_TEXT`) to instruct the model to detect smudged, crossed-out, altered, or overwritten numbers and set `has_correction: true`, and extract cinnamon/tea quality grades into `grade`.
+  - Updated `compute_needs_review` to enforce that any row with `has_correction=True` triggers `needs_review=True` with audit reason `"Handwritten correction detected (crossed out, overwritten, or smudged value)"`.
+  - Updated `frontend/src/types/index.ts` with `has_correction` and `grade` attributes.
+  - Updated `frontend/src/components/SnapReview.tsx` to display visual correction indicators (`✏️`) and grade badges (`Alba`, `C5`, etc.) with multilingual i18n support in `en.json`, `si.json`, and `ta.json`.
+  - Updated test suites in `backend/tests/test_extract_api.py` and `backend/tests/test_feasibility_extract.py` to validate smudged/crossed-out correction flagging and grade preservation.
+- **Commits:** Pending
+- **Known Issues:** None. All 64 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
+
+
 
 
 

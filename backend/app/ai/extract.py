@@ -27,6 +27,14 @@ class CheckrollRow(BaseModel):
         description="Confidence score between 0.0 and 1.0 for this row's extraction",
     )
     raw_text: str = Field(default="", description="Raw handwritten text visible on this row")
+    has_correction: bool = Field(
+        default=False,
+        description="Whether this entry has a visible correction, smudge, strike-through, or overwritten number",
+    )
+    grade: str | None = Field(
+        default=None,
+        description="Quality grade of crop if recorded (e.g. Alba, C5, M5, H1 for cinnamon, or leaf grade)",
+    )
 
 
 class ExtractedRow(CheckrollRow):
@@ -64,7 +72,7 @@ class ExtractionResponse(BaseModel):
     )
 
 
-PROMPT_TEXT = """You are an expert document OCR engine specialized in handwritten Sri Lankan tea estate checkrolls.
+PROMPT_TEXT = """You are an expert document OCR engine specialized in handwritten Sri Lankan tea and cinnamon estate checkrolls.
 The attached image is a handwritten checkroll page that may contain Sinhala (සිංහල), Tamil (தமிழ்), or English.
 
 Instructions:
@@ -72,12 +80,14 @@ Instructions:
    - worker_no: Worker ID / badge number as string
    - name: Worker name as written (Sinhala, Tamil, or English)
    - date: Date (YYYY-MM-DD) or day number indicated on the page/column
-   - kg: Plucked green leaf kilograms (දළු කිලෝ / கொழுந்து கிலோ) as a number (float/int), or null if unreadable or not recorded.
+   - kg: Plucked leaf kilograms (දළු කිලෝ / கொழுந்து கிலோ) or peeled cinnamon weight as a number (float/int), or null if unreadable or not recorded.
    - present: Boolean true if present, false if marked absent.
    - confidence: Numeric score from 0.0 to 1.0 reflecting your legibility confidence.
    - raw_text: Exact raw text visible for this entry.
+   - has_correction: Boolean true if the number or cell has any strike-through, crossed-out value, overwriting, alteration, or smudge. Any modified or corrected wage record must be flagged.
+   - grade: Crop quality grade if indicated (e.g., Alba, C5, M5, H1, or tea grade), or null if not applicable.
 2. CRITICAL RESPONSIBLE AI RULE:
-   Do NOT guess unreadable or ambiguous cells. If a weight or number is obscured, smudged, or illegible, set kg to null and assign low confidence (e.g., < 0.50).
+   Do NOT guess unreadable or ambiguous cells. If a weight or number is obscured, smudged, or illegible, set kg to null and assign low confidence (e.g., < 0.50). If a number is crossed out and corrected (e.g., 15.5 -> 19.5), extract the final intended value but ALWAYS set has_correction to true.
 """
 
 
@@ -85,14 +95,19 @@ def compute_needs_review(
     confidence: float,
     kg: float | None,
     present: bool,
+    has_correction: bool = False,
 ) -> tuple[bool, list[str]]:
     """Determine if a row requires human review according to Ceylon Sync audit rules:
 
     1. confidence < 0.85
     2. kg is outside 0.0 to 60.0 kg
     3. kg is null while worker is marked present
+    4. has_correction is true (crossed-out, smudged, or overwritten number)
     """
     reasons: list[str] = []
+
+    if has_correction:
+        reasons.append("Handwritten correction detected (crossed out, overwritten, or smudged value)")
 
     if confidence < 0.85:
         reasons.append(f"Low AI confidence ({confidence:.2f} < 0.85)")
@@ -116,6 +131,7 @@ def flag_extraction_rows(rows: Sequence[CheckrollRow]) -> ExtractionResponse:
             confidence=r.confidence,
             kg=r.kg,
             present=r.present,
+            has_correction=r.has_correction,
         )
         if needs_review:
             flagged_count += 1
@@ -129,6 +145,8 @@ def flag_extraction_rows(rows: Sequence[CheckrollRow]) -> ExtractionResponse:
                 present=r.present,
                 confidence=r.confidence,
                 raw_text=r.raw_text,
+                has_correction=r.has_correction,
+                grade=r.grade,
                 needs_review=needs_review,
                 review_reasons=reasons,
             )
