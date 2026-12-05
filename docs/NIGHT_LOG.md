@@ -315,7 +315,7 @@ Started: Friday, December 4, 2026
     - `"pro_rata"`: Plucker receives proportional basic wage (`kg / kg_norm * daily_rate_cents`).
   - Added `below_norm_days` counter and audit descriptions to `Payslip.breakdown`.
   - Added unit test suite in `backend/tests/test_wages.py` verifying `"full"`, `"half"`, `"pro_rata"`, and zero-kg plucking scenarios.
-- **Commits:** Pending
+- **Commits:** `c3642d8 feat(core): add below-norm pay policies (full, half, pro_rata) to wage engine`
 - **Known Issues:** None. All 68 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
 
 
