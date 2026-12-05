@@ -1,13 +1,25 @@
-"""Tests for /api/ask endpoint and estate agent orchestration (mocked models)."""
+"""Tests for /api/ask endpoint and estate agent orchestration via Google ADK Runner (mocked models)."""
 
-from unittest.mock import MagicMock
+from unittest.mock import AsyncMock, MagicMock
 import pytest
 from fastapi.testclient import TestClient
+from google.genai import types
 
+from app.ai.estate_agent import ask_estate_agent
 from app.api.ask import get_agent_client
 from app.main import app
 
 client = TestClient(app)
+
+
+def make_mock_adk_client(responses: list[types.GenerateContentResponse]) -> MagicMock:
+    """Create a mock genai.Client with aio.models.generate_content returning prescribed responses."""
+    mock_client = MagicMock()
+    mock_client.vertexai = False
+    mock_client.aio = MagicMock()
+    mock_client.aio.models = MagicMock()
+    mock_client.aio.models.generate_content = AsyncMock(side_effect=responses)
+    return mock_client
 
 
 def test_ask_empty_question_rejected() -> None:
@@ -17,14 +29,18 @@ def test_ask_empty_question_rejected() -> None:
 
 
 def test_ask_direct_answer_no_tools() -> None:
-    mock_client = MagicMock()
-    mock_chat = MagicMock()
-    mock_response = MagicMock()
-    mock_response.text = "Hello! I am your estate office assistant."
-    mock_chat.send_message.return_value = mock_response
-    mock_chat.get_history.return_value = []
-    mock_client.chats.create.return_value = mock_chat
-
+    resp = types.GenerateContentResponse(
+        candidates=[
+            types.Candidate(
+                content=types.Content(
+                    role="model",
+                    parts=[types.Part.from_text(text="Hello! I am your estate office assistant.")],
+                ),
+                finish_reason=types.FinishReason.STOP,
+            )
+        ]
+    )
+    mock_client = make_mock_adk_client([resp])
     app.dependency_overrides[get_agent_client] = lambda: mock_client
 
     try:
@@ -41,41 +57,35 @@ def test_ask_direct_answer_no_tools() -> None:
 
 
 def test_ask_tool_calling_top_pluckers() -> None:
-    mock_client = MagicMock()
-    mock_chat = MagicMock()
-
-    # Create fake chat history with tool call and tool response
-    part_call = MagicMock()
-    part_call.function_call.name = "top_pluckers"
-    part_call.function_call.args = {"limit": 3}
-    part_call.function_response = None
-    part_call.text = None
-
-    part_resp = MagicMock()
-    part_resp.function_call = None
-    part_resp.function_response.name = "top_pluckers"
-    part_resp.function_response.response = {
-        "result": [
-            {"rank": 1, "worker_no": "W007", "name": "Selvakumar", "total_kg": 653.4},
-            {"rank": 2, "worker_no": "W004", "name": "Chamila", "total_kg": 628.9},
-            {"rank": 3, "worker_no": "W001", "name": "Kumara", "total_kg": 580.1},
+    # Turn 1: model returns function call to top_pluckers
+    part_call = types.Part.from_function_call(name="top_pluckers", args={"limit": 3})
+    call_resp = types.GenerateContentResponse(
+        candidates=[
+            types.Candidate(
+                content=types.Content(
+                    role="model",
+                    parts=[part_call],
+                ),
+                finish_reason=types.FinishReason.STOP,
+            )
         ]
-    }
-    part_resp.text = None
+    )
 
-    msg_call = MagicMock()
-    msg_call.parts = [part_call]
-    msg_resp = MagicMock()
-    msg_resp.parts = [part_resp]
+    # Turn 2: model produces final answer using ADK tool execution result
+    part_text = types.Part.from_text(text="The top plucker is Selvakumar with 653.4 kg.")
+    final_resp = types.GenerateContentResponse(
+        candidates=[
+            types.Candidate(
+                content=types.Content(
+                    role="model",
+                    parts=[part_text],
+                ),
+                finish_reason=types.FinishReason.STOP,
+            )
+        ]
+    )
 
-    mock_chat.get_history.return_value = [msg_call, msg_resp]
-
-    final_resp = MagicMock()
-    final_resp.text = "The top plucker is Selvakumar with 653.4 kg."
-    mock_chat.send_message.return_value = final_resp
-
-    mock_client.chats.create.return_value = mock_chat
-
+    mock_client = make_mock_adk_client([call_resp, final_resp])
     app.dependency_overrides[get_agent_client] = lambda: mock_client
 
     try:
@@ -89,15 +99,19 @@ def test_ask_tool_calling_top_pluckers() -> None:
         assert len(data["tool_calls"]) == 1
         assert data["tool_calls"][0]["name"] == "top_pluckers"
         assert data["tool_calls"][0]["args"] == {"limit": 3}
+        # Real estate_tools.top_pluckers executed and returned top 3 pluckers
         assert len(data["tool_calls"][0]["result"]) == 3
+        assert data["tool_calls"][0]["result"][0]["worker_no"] == "W007"
     finally:
         app.dependency_overrides.clear()
 
 
 def test_ask_upstream_gemini_error() -> None:
     mock_client = MagicMock()
-    mock_client.chats.create.side_effect = RuntimeError("Vertex AI rate limit")
-    mock_client.models.generate_content.side_effect = RuntimeError("Vertex AI rate limit")
+    mock_client.vertexai = False
+    mock_client.aio = MagicMock()
+    mock_client.aio.models = MagicMock()
+    mock_client.aio.models.generate_content = AsyncMock(side_effect=RuntimeError("Vertex AI rate limit"))
 
     app.dependency_overrides[get_agent_client] = lambda: mock_client
 
@@ -110,3 +124,38 @@ def test_ask_upstream_gemini_error() -> None:
         assert "estate agent request failed" in response.json()["detail"].lower()
     finally:
         app.dependency_overrides.clear()
+
+
+def test_ask_estate_agent_multi_turn_session() -> None:
+    resp1 = types.GenerateContentResponse(
+        candidates=[
+            types.Candidate(
+                content=types.Content(
+                    role="model",
+                    parts=[types.Part.from_text(text="Pedro Valley Estate has 12 registered workers.")],
+                ),
+                finish_reason=types.FinishReason.STOP,
+            )
+        ]
+    )
+    resp2 = types.GenerateContentResponse(
+        candidates=[
+            types.Candidate(
+                content=types.Content(
+                    role="model",
+                    parts=[types.Part.from_text(text="Block A and Block B are active.")],
+                ),
+                finish_reason=types.FinishReason.STOP,
+            )
+        ]
+    )
+
+    mock_client = make_mock_adk_client([resp1, resp2])
+
+    # Execute two turns with the same session_id
+    session_id = "test_session_123"
+    r1 = ask_estate_agent("How many workers?", client=mock_client, session_id=session_id)
+    assert "12 registered workers" in r1.answer
+
+    r2 = ask_estate_agent("Which blocks?", client=mock_client, session_id=session_id)
+    assert "Block A and Block B" in r2.answer

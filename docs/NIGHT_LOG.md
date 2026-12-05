@@ -240,6 +240,20 @@ Started: Friday, December 4, 2026
 2. **Factory Payment Slip Check:** Build the factory slip vision OCR model to cross-reference total green leaf delivered to the factory against plucked weights.
 3. **End-to-End Demo Video:** Record the DevFest demonstration showcasing checkroll photo snap -> human-in-the-loop review -> instant payroll computation -> Tamil/Sinhala spoken payslip audio playback.
 
+---
+
+## Task P0.1: ADK for real (Runner + InMemorySessionService)
+- **Status:** Completed
+- **What was done:**
+  - Migrated `ask_estate_agent` in `backend/app/ai/estate_agent.py` from raw `client.chats.create` to Google ADK `Runner` configured with `InMemorySessionService`.
+  - Registered `estate_adk_agent` with ADK runner, supporting automated tool dispatch, tool response collection, and transparency auditing from the event stream (`get_function_calls()`, `get_function_responses()`, and final response text parts).
+  - Maintained full contract compatibility for `POST /api/ask` and `POST /api/ask/voice`.
+  - Added support for multi-turn sessions via `session_id`.
+  - Updated `backend/tests/test_estate_agent.py` to test ADK Runner execution, tool calling transparency, error handling, and multi-turn session persistence.
+- **Commits:** Pending
+- **Known Issues:** None. 56 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
+
+
 
 
 
