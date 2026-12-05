@@ -163,7 +163,8 @@
           "present": true,
           "kg": 21.4
         }
-      ]
+      ],
+      "block": "A"
     },
     {
       "worker_no": "W002",
@@ -325,7 +326,8 @@
           "present": true,
           "kg": 20.3
         }
-      ]
+      ],
+      "block": "A"
     },
     {
       "worker_no": "W003",
@@ -487,7 +489,8 @@
           "present": false,
           "kg": null
         }
-      ]
+      ],
+      "block": "A"
     },
     {
       "worker_no": "W004",
@@ -649,7 +652,8 @@
           "present": true,
           "kg": 25.9
         }
-      ]
+      ],
+      "block": "A"
     },
     {
       "worker_no": "W005",
@@ -811,7 +815,8 @@
           "present": false,
           "kg": null
         }
-      ]
+      ],
+      "block": "B"
     },
     {
       "worker_no": "W006",
@@ -973,7 +978,8 @@
           "present": true,
           "kg": 20.4
         }
-      ]
+      ],
+      "block": "B"
     },
     {
       "worker_no": "W007",
@@ -1135,7 +1141,8 @@
           "present": true,
           "kg": 24.3
         }
-      ]
+      ],
+      "block": "B"
     },
     {
       "worker_no": "W008",
@@ -1297,7 +1304,8 @@
           "present": true,
           "kg": 22.2
         }
-      ]
+      ],
+      "block": "B"
     },
     {
       "worker_no": "W009",
@@ -1459,7 +1467,8 @@
           "present": true,
           "kg": 18.2
         }
-      ]
+      ],
+      "block": "C"
     },
     {
       "worker_no": "W010",
@@ -1621,7 +1630,8 @@
           "present": true,
           "kg": 22.5
         }
-      ]
+      ],
+      "block": "C"
     },
     {
       "worker_no": "W011",
@@ -1783,7 +1793,8 @@
           "present": true,
           "kg": 19.9
         }
-      ]
+      ],
+      "block": "C"
     },
     {
       "worker_no": "W012",
@@ -1945,7 +1956,8 @@
           "present": false,
           "kg": null
         }
-      ]
+      ],
+      "block": "C"
     }
   ]
 }

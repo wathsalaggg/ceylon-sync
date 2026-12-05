@@ -19,6 +19,7 @@ class WorkerDemoData(BaseModel):
     advances_cents: int = Field(
         default=0, ge=0, description="Cash advances taken in integer cents"
     )
+    block: str | None = Field(default=None, description="Field block the worker plucks in")
     entries: list[DailyEntry] = Field(
         default_factory=list,
         description="Daily checkroll entries for the month",
