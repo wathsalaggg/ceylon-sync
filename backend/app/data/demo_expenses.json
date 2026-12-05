@@ -1,0 +1,70 @@
+{
+  "note": "FICTIONAL demo expenses. Wages, advances and buyer payments are added from the other demo files.",
+  "month": "2026-03",
+  "entries": [
+    {
+      "date": "2026-03-03",
+      "direction": "out",
+      "category": "fertiliser",
+      "crop": "tea",
+      "description": "Fertiliser for blocks A-C (demo)",
+      "amount_cents": 8500000
+    },
+    {
+      "date": "2026-03-05",
+      "direction": "out",
+      "category": "transport",
+      "crop": "tea",
+      "description": "Leaf lorry hire, week 1 (demo)",
+      "amount_cents": 1200000
+    },
+    {
+      "date": "2026-03-12",
+      "direction": "out",
+      "category": "transport",
+      "crop": "tea",
+      "description": "Leaf lorry hire, week 2 (demo)",
+      "amount_cents": 1200000
+    },
+    {
+      "date": "2026-03-19",
+      "direction": "out",
+      "category": "transport",
+      "crop": "tea",
+      "description": "Leaf lorry hire, week 3 (demo)",
+      "amount_cents": 1200000
+    },
+    {
+      "date": "2026-03-26",
+      "direction": "out",
+      "category": "transport",
+      "crop": "tea",
+      "description": "Leaf lorry hire, week 4 (demo)",
+      "amount_cents": 1200000
+    },
+    {
+      "date": "2026-03-10",
+      "direction": "out",
+      "category": "tools",
+      "crop": "cinnamon",
+      "description": "Peeling knives and rods (demo)",
+      "amount_cents": 650000
+    },
+    {
+      "date": "2026-03-15",
+      "direction": "out",
+      "category": "other",
+      "crop": null,
+      "description": "Electricity and phone (demo)",
+      "amount_cents": 480000
+    },
+    {
+      "date": "2026-03-22",
+      "direction": "out",
+      "category": "fertiliser",
+      "crop": "cinnamon",
+      "description": "Organic manure for cinnamon land (demo)",
+      "amount_cents": 1800000
+    }
+  ]
+}
