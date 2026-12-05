@@ -4,7 +4,7 @@
   "language": "ta",
   "date": "2026-12-02",
   "block": "B",
-  "note": "Fictional names. Fast/messy handwriting. expect_flag rows are deliberate test cases.",
+  "note": "Fictional names. Fast/messy handwriting. expect_flag rows are deliberate test cases. Names for W011-W016 were written differently from the plan and are not yet verified by a Tamil reader (name=null: excluded from name accuracy).",
   "rows": [
     {
       "worker_no": "W009",
@@ -20,42 +20,48 @@
     },
     {
       "worker_no": "W011",
-      "name": "பார்வதி கணேசன்",
+      "name": null,
       "present": true,
       "kg": 17.5,
-      "expect_flag": "smudged kg"
+      "expect_flag": "smudged kg",
+      "name_verified": false
     },
     {
       "worker_no": "W012",
-      "name": "ராஜா சுப்பிரமணியம்",
+      "name": null,
       "present": false,
-      "kg": null
+      "kg": null,
+      "name_verified": false
     },
     {
       "worker_no": "W013",
-      "name": "மீனா கிருஷ்ணன்",
+      "name": null,
       "present": true,
-      "kg": 26.0
+      "kg": 26.0,
+      "name_verified": false
     },
     {
       "worker_no": "W014",
-      "name": "செல்வி ஆறுமுகம்",
+      "name": null,
       "present": true,
       "kg": 19.5,
-      "expect_flag": "crossed-out 15.5 corrected to 19.5"
+      "expect_flag": "crossed-out 15.5 corrected to 19.5",
+      "name_verified": false
     },
     {
       "worker_no": "W015",
-      "name": "கணேஷ் வேலு",
+      "name": null,
       "present": true,
-      "kg": 22.5
+      "kg": 22.5,
+      "name_verified": false
     },
     {
       "worker_no": "W016",
-      "name": "வள்ளி நடராஜா",
+      "name": null,
       "present": true,
       "kg": 63.0,
-      "expect_flag": "suspicious kg above 60"
+      "expect_flag": "suspicious kg above 60",
+      "name_verified": false
     }
   ]
 }

@@ -17,6 +17,6 @@ Model: `gemini-4-neon` via Vertex AI, with a strict JSON schema. Ground truth is
 - A smudged value (17.5) and a crossed-out correction (15.5 → 19.5) were **read correctly but not flagged**. Corrections on a wage record should always be confirmed by a person, so this is being fixed (see the roadmap).
 - A crossed-out stray word on the cinnamon page was correctly ignored (no invented row).
 
-**Names:** Sinhala names were read as written. Several Tamil names on page 2 were written differently from the planned list, so name accuracy for that page is checked by the team against the photo.
+**Names:** Sinhala names were read as written (page 1: 8/8 after correcting the truth file to what was actually written; cinnamon: 6/6). On the Tamil page, W011–W016 were written differently from the planned list and nobody on the team reads Tamil, so those 6 names are **not verified** and are left out of the name score. A Tamil reader must check them before any Tamil name accuracy is claimed.
 
 **Limitations:** 22 rows written by 2 people is a small test. Real kangani handwriting, faded pencil and torn pages still need testing.
