@@ -1,0 +1,315 @@
+{
+  "note": "FICTIONAL demo buyers. Names and prices are not real.",
+  "buyers": [
+    {
+      "buyer_id": "BUY-TEA-01",
+      "name": "Demo Tea Factory",
+      "type": "tea_factory",
+      "crop": "tea",
+      "phone": null,
+      "price_history": [
+        {
+          "month": "2026-01",
+          "grade": "green_leaf",
+          "price_cents_per_kg": 17000
+        },
+        {
+          "month": "2026-02",
+          "grade": "green_leaf",
+          "price_cents_per_kg": 17500
+        },
+        {
+          "month": "2026-03",
+          "grade": "green_leaf",
+          "price_cents_per_kg": 18000
+        }
+      ],
+      "payment_terms_days": 30,
+      "deliveries_source": "demo_factory_slips.json"
+    },
+    {
+      "buyer_id": "BUY-CIN-01",
+      "name": "Demo Spice Collector",
+      "type": "cinnamon_collector",
+      "crop": "cinnamon",
+      "phone": null,
+      "price_history": [
+        {
+          "month": "2026-02",
+          "grade": "C5",
+          "price_cents_per_kg": 290000
+        },
+        {
+          "month": "2026-02",
+          "grade": "H1",
+          "price_cents_per_kg": 193000
+        },
+        {
+          "month": "2026-02",
+          "grade": "M5",
+          "price_cents_per_kg": 233000
+        },
+        {
+          "month": "2026-02",
+          "grade": "Alba",
+          "price_cents_per_kg": 435000
+        },
+        {
+          "month": "2026-03",
+          "grade": "C5",
+          "price_cents_per_kg": 295000
+        },
+        {
+          "month": "2026-03",
+          "grade": "H1",
+          "price_cents_per_kg": 198000
+        },
+        {
+          "month": "2026-03",
+          "grade": "M5",
+          "price_cents_per_kg": 238000
+        },
+        {
+          "month": "2026-03",
+          "grade": "Alba",
+          "price_cents_per_kg": 440000
+        }
+      ],
+      "payment_terms_days": 0,
+      "deliveries": [
+        {
+          "date": "2026-03-07",
+          "grade": "H1",
+          "kg": 22.4,
+          "price_cents_per_kg": 198000,
+          "amount_cents": 4435200,
+          "paid_cents": 4435200,
+          "due_date": "2026-03-07"
+        },
+        {
+          "date": "2026-03-07",
+          "grade": "M5",
+          "kg": 8.3,
+          "price_cents_per_kg": 238000,
+          "amount_cents": 1975400,
+          "paid_cents": 1975400,
+          "due_date": "2026-03-07"
+        },
+        {
+          "date": "2026-03-14",
+          "grade": "H1",
+          "kg": 19.3,
+          "price_cents_per_kg": 198000,
+          "amount_cents": 3821400,
+          "paid_cents": 3821400,
+          "due_date": "2026-03-14"
+        },
+        {
+          "date": "2026-03-14",
+          "grade": "M5",
+          "kg": 11.8,
+          "price_cents_per_kg": 238000,
+          "amount_cents": 2808400,
+          "paid_cents": 2808400,
+          "due_date": "2026-03-14"
+        },
+        {
+          "date": "2026-03-21",
+          "grade": "H1",
+          "kg": 14.2,
+          "price_cents_per_kg": 198000,
+          "amount_cents": 2811600,
+          "paid_cents": 2811600,
+          "due_date": "2026-03-21"
+        },
+        {
+          "date": "2026-03-21",
+          "grade": "M5",
+          "kg": 11.5,
+          "price_cents_per_kg": 238000,
+          "amount_cents": 2737000,
+          "paid_cents": 2737000,
+          "due_date": "2026-03-21"
+        },
+        {
+          "date": "2026-03-28",
+          "grade": "H1",
+          "kg": 10.4,
+          "price_cents_per_kg": 198000,
+          "amount_cents": 2059200,
+          "paid_cents": 2059200,
+          "due_date": "2026-03-28"
+        },
+        {
+          "date": "2026-03-28",
+          "grade": "M5",
+          "kg": 27.9,
+          "price_cents_per_kg": 238000,
+          "amount_cents": 6640200,
+          "paid_cents": 6640200,
+          "due_date": "2026-03-28"
+        },
+        {
+          "date": "2026-03-31",
+          "grade": "H1",
+          "kg": 5.0,
+          "price_cents_per_kg": 198000,
+          "amount_cents": 990000,
+          "paid_cents": 990000,
+          "due_date": "2026-03-31"
+        },
+        {
+          "date": "2026-03-31",
+          "grade": "M5",
+          "kg": 6.9,
+          "price_cents_per_kg": 238000,
+          "amount_cents": 1642200,
+          "paid_cents": 1642200,
+          "due_date": "2026-03-31"
+        }
+      ]
+    },
+    {
+      "buyer_id": "BUY-CIN-02",
+      "name": "Demo Cinnamon Exporter",
+      "type": "cinnamon_exporter",
+      "crop": "cinnamon",
+      "phone": null,
+      "price_history": [
+        {
+          "month": "2026-02",
+          "grade": "C5",
+          "price_cents_per_kg": 300000
+        },
+        {
+          "month": "2026-02",
+          "grade": "H1",
+          "price_cents_per_kg": 195000
+        },
+        {
+          "month": "2026-02",
+          "grade": "M5",
+          "price_cents_per_kg": 235000
+        },
+        {
+          "month": "2026-02",
+          "grade": "Alba",
+          "price_cents_per_kg": 460000
+        },
+        {
+          "month": "2026-03",
+          "grade": "C5",
+          "price_cents_per_kg": 310000
+        },
+        {
+          "month": "2026-03",
+          "grade": "H1",
+          "price_cents_per_kg": 205000
+        },
+        {
+          "month": "2026-03",
+          "grade": "M5",
+          "price_cents_per_kg": 245000
+        },
+        {
+          "month": "2026-03",
+          "grade": "Alba",
+          "price_cents_per_kg": 470000
+        }
+      ],
+      "payment_terms_days": 30,
+      "deliveries": [
+        {
+          "date": "2026-03-07",
+          "grade": "Alba",
+          "kg": 2.2,
+          "price_cents_per_kg": 470000,
+          "amount_cents": 1034000,
+          "paid_cents": 1034000,
+          "due_date": "2026-04-06"
+        },
+        {
+          "date": "2026-03-07",
+          "grade": "C5",
+          "kg": 13.8,
+          "price_cents_per_kg": 310000,
+          "amount_cents": 4278000,
+          "paid_cents": 4278000,
+          "due_date": "2026-04-06"
+        },
+        {
+          "date": "2026-03-14",
+          "grade": "Alba",
+          "kg": 4.5,
+          "price_cents_per_kg": 470000,
+          "amount_cents": 2115000,
+          "paid_cents": 2115000,
+          "due_date": "2026-04-13"
+        },
+        {
+          "date": "2026-03-14",
+          "grade": "C5",
+          "kg": 16.4,
+          "price_cents_per_kg": 310000,
+          "amount_cents": 5084000,
+          "paid_cents": 5084000,
+          "due_date": "2026-04-13"
+        },
+        {
+          "date": "2026-03-21",
+          "grade": "Alba",
+          "kg": 5.5,
+          "price_cents_per_kg": 470000,
+          "amount_cents": 2585000,
+          "paid_cents": 2585000,
+          "due_date": "2026-04-20"
+        },
+        {
+          "date": "2026-03-21",
+          "grade": "C5",
+          "kg": 26.0,
+          "price_cents_per_kg": 310000,
+          "amount_cents": 8060000,
+          "paid_cents": 8060000,
+          "due_date": "2026-04-20"
+        },
+        {
+          "date": "2026-03-28",
+          "grade": "Alba",
+          "kg": 2.0,
+          "price_cents_per_kg": 470000,
+          "amount_cents": 940000,
+          "paid_cents": 0,
+          "due_date": "2026-04-27"
+        },
+        {
+          "date": "2026-03-28",
+          "grade": "C5",
+          "kg": 24.0,
+          "price_cents_per_kg": 310000,
+          "amount_cents": 7440000,
+          "paid_cents": 0,
+          "due_date": "2026-04-27"
+        },
+        {
+          "date": "2026-03-31",
+          "grade": "Alba",
+          "kg": 3.2,
+          "price_cents_per_kg": 470000,
+          "amount_cents": 1504000,
+          "paid_cents": 0,
+          "due_date": "2026-04-30"
+        },
+        {
+          "date": "2026-03-31",
+          "grade": "C5",
+          "kg": 3.5,
+          "price_cents_per_kg": 310000,
+          "amount_cents": 1085000,
+          "paid_cents": 0,
+          "due_date": "2026-04-30"
+        }
+      ]
+    }
+  ]
+}
