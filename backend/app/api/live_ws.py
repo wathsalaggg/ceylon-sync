@@ -2,28 +2,40 @@
 
 import asyncio
 import json
-from fastapi import APIRouter, WebSocket, WebSocketDisconnect
+import os
+from fastapi import APIRouter, Depends, WebSocket, WebSocketDisconnect
 from google.genai import types
 
 from app.ai.client import get_client
-from app.ai.estate_agent import ESTATE_TOOL_FUNCTIONS
+from app.ai.estate_agent import AGENT_INSTRUCTION, ESTATE_TOOL_FUNCTIONS, TOOL_REGISTRY
 from app.ai.models import LIVE_MODEL
 
 router = APIRouter(tags=["live-ws"])
 
 
+def is_live_enabled() -> bool:
+    """Return whether Gemini Live API WebSocket proxy is enabled."""
+    return os.environ.get("LIVE_ENABLED", "false").lower() in ("true", "1", "yes")
+
+
+def get_live_client():
+    """Dependency provider for Gemini client."""
+    return get_client()
+
+
 @router.websocket("/ws/live")
-async def websocket_live_proxy(websocket: WebSocket) -> None:
+async def websocket_live_proxy(
+    websocket: WebSocket,
+    client=Depends(get_live_client),
+) -> None:
     """Proxy audio and events between frontend browser and Gemini Live API."""
     await websocket.accept()
 
-    try:
-        client = get_client()
-    except Exception as exc:
+    if not is_live_enabled():
         await websocket.send_json(
             {
                 "type": "error",
-                "message": f"Failed to initialize Vertex AI client: {exc}",
+                "message": "Gemini Live API is currently disabled (LIVE_ENABLED=false). Push-to-talk is the active demo path.",
                 "fallback": "push-to-talk",
             }
         )
@@ -32,6 +44,10 @@ async def websocket_live_proxy(websocket: WebSocket) -> None:
 
     config = types.LiveConnectConfig(
         response_modalities=["AUDIO"],
+        system_instruction=types.Content(
+            parts=[types.Part.from_text(text=AGENT_INSTRUCTION)]
+        ),
+        tools=ESTATE_TOOL_FUNCTIONS,
     )
 
     try:
@@ -62,11 +78,56 @@ async def websocket_live_proxy(websocket: WebSocket) -> None:
                     pass
 
             async def send_to_browser():
-                """Stream responses from Gemini Live back to the browser."""
+                """Stream responses and tool calls from Gemini Live back to the browser."""
                 try:
                     async for response in session.receive():
-                        server_content = response.server_content
-                        if server_content and server_content.model_turn:
+                        # Handle tool calls from Gemini Live
+                        tool_call = getattr(response, "tool_call", None)
+                        if tool_call and getattr(tool_call, "function_calls", None):
+                            function_responses = []
+                            for fc in tool_call.function_calls:
+                                fn = TOOL_REGISTRY.get(fc.name)
+                                args = (
+                                    fc.args
+                                    if isinstance(fc.args, dict)
+                                    else dict(fc.args or {})
+                                )
+                                if fn is not None:
+                                    try:
+                                        result = fn(**args)
+                                    except Exception as err:
+                                        result = {"error": str(err)}
+                                else:
+                                    result = {"error": f"Unknown tool: {fc.name}"}
+
+                                # Forward tool execution transparency to browser
+                                await websocket.send_json(
+                                    {
+                                        "type": "tool_call",
+                                        "name": fc.name,
+                                        "args": args,
+                                        "result": result,
+                                    }
+                                )
+
+                                function_responses.append(
+                                    types.FunctionResponse(
+                                        id=fc.id,
+                                        name=fc.name,
+                                        response={"result": result},
+                                    )
+                                )
+
+                            # Send tool responses back to Gemini Live
+                            await session.send(
+                                input=types.LiveClientToolResponse(
+                                    function_responses=function_responses
+                                )
+                            )
+
+                        # Handle audio and text server content
+                        server_content = getattr(response, "server_content", None)
+                        if server_content and getattr(server_content, "model_turn", None):
                             for part in server_content.model_turn.parts:
                                 if part.inline_data and part.inline_data.data:
                                     await websocket.send_bytes(part.inline_data.data)

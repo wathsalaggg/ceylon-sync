@@ -253,6 +253,20 @@ Started: Friday, December 4, 2026
 - **Commits:** `57a3477 feat(ai): run estate agent through google-adk Runner and event stream`
 - **Known Issues:** None. 56 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
 
+---
+
+## Task P0.2: Live API with Estate Tools (/ws/live)
+- **Status:** Completed
+- **What was done:**
+  - Configured `types.LiveConnectConfig` in `backend/app/api/live_ws.py` with `tools=ESTATE_TOOL_FUNCTIONS` and estate system instructions.
+  - Implemented server-side tool execution dispatch for `tool_call` events arriving over the bidirectional live stream, returning `LiveClientToolResponse` with ground-truth function results.
+  - Forwarded `{type: "tool_call", name, args, result}` transparency records to the client browser over WebSocket for UI audit display.
+  - Placed the WebSocket proxy behind `LIVE_ENABLED` environment flag (defaulting to off) with automatic fallback message guiding clients to Push-to-Talk.
+  - Created unit test suite in `backend/tests/test_live_ws.py` testing default disabled fallback and active tool-calling dispatch.
+- **Commits:** Pending
+- **Known Issues:** None. All 58 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
+
+
 
 
 
