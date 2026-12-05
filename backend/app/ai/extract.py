@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 
 from app.ai.client import get_client
 from app.ai.models import VISION_MODEL
+from app.core.crops import get_crop_profile
 
 
 class CheckrollRow(BaseModel):
@@ -70,6 +71,7 @@ class ExtractionResponse(BaseModel):
         ge=0,
         description="Count of rows that require human review",
     )
+    crop: str = Field(default="tea", description="Crop the page was read as: tea or cinnamon")
 
 
 PROMPT_TEXT = """You are an expert document OCR engine specialized in handwritten Sri Lankan tea and cinnamon estate checkrolls.
@@ -91,11 +93,29 @@ Instructions:
 """
 
 
+CROP_HINTS = {
+    "tea": "This page is a TEA checkroll: kg is plucked green leaf for the day (usually 5-35 kg). grade is normally null.",
+    "cinnamon": (
+        "This page is a CINNAMON peeling record: kg is dried cinnamon produced (usually under 5 kg) "
+        "and each row has a grade such as Alba, C5, C4, M5, M4, H1, H2, Quillings, Featherings or Chips. "
+        "Copy the grade exactly as written."
+    ),
+}
+
+
+def build_prompt(crop: str = "tea") -> str:
+    """Return the extraction prompt with a crop-specific hint."""
+    get_crop_profile(crop)  # validates the crop
+    return f"{PROMPT_TEXT}\n3. CROP: {CROP_HINTS[crop]}\n"
+
+
 def compute_needs_review(
     confidence: float,
     kg: float | None,
     present: bool,
     has_correction: bool = False,
+    crop: str = "tea",
+    grade: str | None = None,
 ) -> tuple[bool, list[str]]:
     """Determine if a row requires human review according to Ceylon Sync audit rules:
 
@@ -115,13 +135,22 @@ def compute_needs_review(
     if present and kg is None:
         reasons.append("Worker marked present but plucked kg is missing or unreadable")
 
-    if kg is not None and (kg < 0.0 or kg > 60.0):
-        reasons.append(f"Plucked weight ({kg} kg) outside normal daily range (0–60 kg)")
+    profile = get_crop_profile(crop)
+    if kg is not None and (kg < 0.0 or kg > profile.daily_kg_max):
+        reasons.append(
+            f"Weight ({kg} kg) outside normal daily range (0–{profile.daily_kg_max:g} kg) for {crop}"
+        )
+
+    if crop == "cinnamon" and present and kg is not None:
+        if not grade:
+            reasons.append("Cinnamon row has no grade")
+        elif grade not in profile.grades:
+            reasons.append(f"Unknown cinnamon grade '{grade}'")
 
     return len(reasons) > 0, reasons
 
 
-def flag_extraction_rows(rows: Sequence[CheckrollRow]) -> ExtractionResponse:
+def flag_extraction_rows(rows: Sequence[CheckrollRow], crop: str = "tea") -> ExtractionResponse:
     """Evaluate and flag a collection of CheckrollRow items for human review."""
     extracted_rows: list[ExtractedRow] = []
     flagged_count = 0
@@ -132,6 +161,8 @@ def flag_extraction_rows(rows: Sequence[CheckrollRow]) -> ExtractionResponse:
             kg=r.kg,
             present=r.present,
             has_correction=r.has_correction,
+            crop=crop,
+            grade=r.grade,
         )
         if needs_review:
             flagged_count += 1
@@ -152,7 +183,7 @@ def flag_extraction_rows(rows: Sequence[CheckrollRow]) -> ExtractionResponse:
             )
         )
 
-    return ExtractionResponse(rows=extracted_rows, flagged_count=flagged_count)
+    return ExtractionResponse(rows=extracted_rows, flagged_count=flagged_count, crop=crop)
 
 
 def get_image_mime_type(path_or_filename: str | Path) -> str:
@@ -177,6 +208,7 @@ def process_image_bytes(
     image_bytes: bytes,
     mime_type: str = "image/jpeg",
     client=None,
+    crop: str = "tea",
 ) -> CheckrollExtraction:
     """Send image bytes to Gemini Vision to extract structured checkroll data."""
     if not image_bytes:
@@ -197,7 +229,7 @@ def process_image_bytes(
 
     response = client.models.generate_content(
         model=VISION_MODEL,
-        contents=[image_part, PROMPT_TEXT],
+        contents=[image_part, build_prompt(crop)],
         config=config,
     )
 
@@ -208,11 +240,11 @@ def process_image_bytes(
     return CheckrollExtraction.model_validate_json(response_text)
 
 
-def process_image(image_path: Path, client=None) -> CheckrollExtraction:
+def process_image(image_path: Path, client=None, crop: str = "tea") -> CheckrollExtraction:
     """Call Gemini Vision model to extract checkroll data from a file path."""
     if not image_path.is_file():
         raise FileNotFoundError(f"Image file not found: {image_path}")
 
     mime_type = get_image_mime_type(image_path)
     image_bytes = image_path.read_bytes()
-    return process_image_bytes(image_bytes=image_bytes, mime_type=mime_type, client=client)
+    return process_image_bytes(image_bytes=image_bytes, mime_type=mime_type, client=client, crop=crop)
