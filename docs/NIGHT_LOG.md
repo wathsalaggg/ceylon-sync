@@ -298,7 +298,7 @@ Started: Friday, December 4, 2026
   - Updated `frontend/src/types/index.ts` with `has_correction` and `grade` attributes.
   - Updated `frontend/src/components/SnapReview.tsx` to display visual correction indicators (`✏️`) and grade badges (`Alba`, `C5`, etc.) with multilingual i18n support in `en.json`, `si.json`, and `ta.json`.
   - Updated test suites in `backend/tests/test_extract_api.py` and `backend/tests/test_feasibility_extract.py` to validate smudged/crossed-out correction flagging and grade preservation.
-- **Commits:** Pending
+- **Commits:** `95d8090 feat(ai): flag smudged and corrected cells for human review and add grade field`
 - **Known Issues:** None. All 64 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
 
 
