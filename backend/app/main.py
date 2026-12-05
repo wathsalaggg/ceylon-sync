@@ -9,6 +9,7 @@ from app.api.buyers import router as buyers_router
 from app.api.crops import router as crops_router
 from app.api.extract import router as extract_router
 from app.api.factory import router as factory_router
+from app.api.insights import router as insights_router
 from app.api.live_ws import router as live_ws_router
 from app.api.money import router as money_router
 from app.api.payroll import router as payroll_router
@@ -38,6 +39,7 @@ app.include_router(factory_router)
 app.include_router(crops_router)
 app.include_router(buyers_router)
 app.include_router(money_router)
+app.include_router(insights_router)
 
 
 @app.get("/health")
