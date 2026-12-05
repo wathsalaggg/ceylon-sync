@@ -22,7 +22,7 @@ def get_factory_vision_client():
 @router.get(
     "/demo/factory/check",
     response_model=ReconciliationReport,
-    summary="Get harvest-to-factory reconciliation audit for Pedro Valley Demo Estate",
+    summary="Get harvest-to-factory reconciliation audit for Ceylon Sync Demo Estate",
 )
 def get_demo_factory_check() -> ReconciliationReport:
     """Return precomputed harvest-to-factory reconciliation for demo estate and factory slips."""
@@ -33,7 +33,7 @@ def get_demo_factory_check() -> ReconciliationReport:
         return reconcile_estate_and_factory(
             estate_totals_by_date=estate_totals,
             factory_records=factory_data.get("slips", []),
-            factory_name=factory_data.get("factory_name", "Pedro Valley Tea Processing Factory"),
+            factory_name=factory_data.get("factory_name", "Demo Tea Factory"),
             month=factory_data.get("month", "2026-03"),
             default_rate_cents=18000,
             tolerance_kg=0.5,

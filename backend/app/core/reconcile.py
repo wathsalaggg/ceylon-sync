@@ -56,7 +56,7 @@ def reconcile_estate_and_factory(
     estate_totals_by_date: dict[str, float],
     factory_records: list[dict[str, Any]],
     default_rate_cents: int = 18000,
-    factory_name: str = "Pedro Valley Tea Processing Factory",
+    factory_name: str = "Demo Tea Factory",
     month: str = "2026-03",
     tolerance_kg: float = 0.5,
 ) -> ReconciliationReport:

@@ -132,7 +132,7 @@ def test_ask_estate_agent_multi_turn_session() -> None:
             types.Candidate(
                 content=types.Content(
                     role="model",
-                    parts=[types.Part.from_text(text="Pedro Valley Estate has 12 registered workers.")],
+                    parts=[types.Part.from_text(text="Ceylon Sync Demo Estate has 12 registered workers.")],
                 ),
                 finish_reason=types.FinishReason.STOP,
             )

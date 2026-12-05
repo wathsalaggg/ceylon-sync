@@ -15,7 +15,7 @@ def test_get_demo_factory_check_success() -> None:
     response = client.get("/api/demo/factory/check")
     assert response.status_code == 200
     data = response.json()
-    assert data["factory_name"] == "Pedro Valley Tea Processing Factory"
+    assert data["factory_name"] == "Demo Tea Factory"
     assert data["total_estate_kg"] == 5708.0
     assert data["total_factory_kg"] == 5624.5
     assert data["total_missing_kg"] == 83.5
@@ -62,7 +62,7 @@ def test_post_factory_check_mock_vision_extraction() -> None:
     mock_resp = MagicMock()
     mock_resp.text = json.dumps(
         {
-            "factory_name": "Pedro Valley Tea Processing Factory",
+            "factory_name": "Demo Tea Factory",
             "slip_no": "REC-001",
             "slips": [
                 {
@@ -87,7 +87,7 @@ def test_post_factory_check_mock_vision_extraction() -> None:
         )
         assert response.status_code == 200
         data = response.json()
-        assert data["factory_name"] == "Pedro Valley Tea Processing Factory"
+        assert data["factory_name"] == "Demo Tea Factory"
         assert len(data["records"]) >= 1
     finally:
         app.dependency_overrides.clear()

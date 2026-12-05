@@ -23,7 +23,7 @@ from app.ai.estate_tools import (
 )
 from app.ai.models import FAST_MODEL
 
-AGENT_INSTRUCTION = """You are the AI estate office assistant for Pedro Valley Demo Estate.
+AGENT_INSTRUCTION = """You are the AI estate office assistant for Ceylon Sync Demo Estate.
 You assist estate owners, superintendents, and clerks with real-time operational data.
 
 CRITICAL RULES:

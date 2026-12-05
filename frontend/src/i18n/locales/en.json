@@ -121,7 +121,7 @@
   "factory": {
     "title": "Factory Payment Slip Reconciliation",
     "subtitle": "Cross-reference daily estate green leaf harvests against factory delivery receipts to spot shortages and prevent underpayment.",
-    "loadDemo": "Load Pedro Valley Factory Slips",
+    "loadDemo": "Load demo factory slips",
     "uploadSlip": "Upload Factory Slip",
     "dragDrop": "Click to select or drag and drop factory slip receipt photo (JPEG, PNG)",
     "checking": "Analyzing factory receipt and reconciling against harvest...",
