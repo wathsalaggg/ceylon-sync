@@ -284,7 +284,7 @@ Started: Friday, December 4, 2026
     - `frontend/src/components/FactoryView.tsx`: Comprehensive delivery reconciliation audit view with shortage discrepancy banner, 5 metric cards, and daily comparison table.
     - Updated navigation and App router with `factory` tab.
     - Added full multilingual i18n support (`en`, `si`, `ta`) across all factory strings.
-- **Commits:** Pending
+- **Commits:** `55a8eb3 feat: implement factory slip extraction and reconciliation with frontend screen`
 - **Known Issues:** None. All 63 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
 
 
