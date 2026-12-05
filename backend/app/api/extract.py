@@ -1,6 +1,8 @@
 """Checkroll image extraction API endpoint."""
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile, status
+from typing import Literal
+
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 
 from app.ai.client import get_client
 from app.ai.extract import (
@@ -30,6 +32,7 @@ def get_vision_client():
 async def extract_checkroll(
     file: UploadFile = File(..., description="Handwritten checkroll photo"),
     client=Depends(get_vision_client),
+    crop: Literal["tea", "cinnamon"] = Query("tea", description="Which crop's checkroll this is"),
 ) -> ExtractionResponse:
     """Extract structured checkroll rows from an uploaded image.
 
@@ -85,6 +88,7 @@ async def extract_checkroll(
             image_bytes=content,
             mime_type=mime_type,
             client=client,
+            crop=crop,
         )
     except Exception as exc:
         raise HTTPException(
@@ -93,4 +97,4 @@ async def extract_checkroll(
         ) from exc
 
     # 5. Apply human-in-the-loop review rules
-    return flag_extraction_rows(raw_extraction.rows)
+    return flag_extraction_rows(raw_extraction.rows, crop=crop)
