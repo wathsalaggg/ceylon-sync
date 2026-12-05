@@ -1,0 +1,52 @@
+{
+  "crop": "cinnamon",
+  "page": "cinnamon_page1.jpg",
+  "language": "si",
+  "date": "2026-12-03",
+  "block": "Land 1",
+  "note": "Fictional names. Kg = dried cinnamon (quills / pieces) produced per peeler for the day; grade per row.",
+  "rows": [
+    {
+      "worker_no": "C001",
+      "name": "ගුණපාල සිරිවර්ධන",
+      "present": true,
+      "grade": "C5",
+      "kg": 2.2
+    },
+    {
+      "worker_no": "C002",
+      "name": "ධර්මදාස විජේසිංහ",
+      "present": true,
+      "grade": "H1",
+      "kg": 2.4
+    },
+    {
+      "worker_no": "C003",
+      "name": "සෝමලතා ගමගේ",
+      "present": true,
+      "grade": "Alba",
+      "kg": 1.1
+    },
+    {
+      "worker_no": "C004",
+      "name": "ජයන්ත මුණසිංහ",
+      "present": true,
+      "grade": "M5",
+      "kg": 1.8
+    },
+    {
+      "worker_no": "C005",
+      "name": "පියසේන වීරසිංහ",
+      "present": false,
+      "grade": null,
+      "kg": null
+    },
+    {
+      "worker_no": "C006",
+      "name": "ලීලාවතී කරුණාරත්න",
+      "present": true,
+      "grade": "C5",
+      "kg": 2.0
+    }
+  ]
+}

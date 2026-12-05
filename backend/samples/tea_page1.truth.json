@@ -1,0 +1,58 @@
+{
+  "crop": "tea",
+  "page": "tea_page1.jpg",
+  "language": "si",
+  "date": "2026-12-01",
+  "block": "A",
+  "note": "Fictional names. Neat handwriting.",
+  "rows": [
+    {
+      "worker_no": "W001",
+      "name": "කමල් පෙරේරා",
+      "present": true,
+      "kg": 18.5
+    },
+    {
+      "worker_no": "W002",
+      "name": "නිමලා සිල්වා",
+      "present": true,
+      "kg": 22.0
+    },
+    {
+      "worker_no": "W003",
+      "name": "සුනිල් බණ්ඩාර",
+      "present": false,
+      "kg": null
+    },
+    {
+      "worker_no": "W004",
+      "name": "චමිලා ජයවර්ධන",
+      "present": true,
+      "kg": 25.5
+    },
+    {
+      "worker_no": "W005",
+      "name": "රංජිත් කුමාර",
+      "present": true,
+      "kg": 16.0
+    },
+    {
+      "worker_no": "W006",
+      "name": "ප්‍රියංකා දිසානායක",
+      "present": true,
+      "kg": 20.5
+    },
+    {
+      "worker_no": "W007",
+      "name": "අජිත් රත්නායක",
+      "present": true,
+      "kg": 19.0
+    },
+    {
+      "worker_no": "W008",
+      "name": "සමන්ති හේරත්",
+      "present": true,
+      "kg": 23.5
+    }
+  ]
+}

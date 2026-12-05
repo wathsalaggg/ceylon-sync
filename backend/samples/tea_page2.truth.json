@@ -1,0 +1,61 @@
+{
+  "crop": "tea",
+  "page": "tea_page2.jpg",
+  "language": "ta",
+  "date": "2026-12-02",
+  "block": "B",
+  "note": "Fictional names. Fast/messy handwriting. expect_flag rows are deliberate test cases.",
+  "rows": [
+    {
+      "worker_no": "W009",
+      "name": "லட்சுமி ராமசாமி",
+      "present": true,
+      "kg": 24.0
+    },
+    {
+      "worker_no": "W010",
+      "name": "முருகன் செல்வம்",
+      "present": true,
+      "kg": 21.5
+    },
+    {
+      "worker_no": "W011",
+      "name": "பார்வதி கணேசன்",
+      "present": true,
+      "kg": 17.5,
+      "expect_flag": "smudged kg"
+    },
+    {
+      "worker_no": "W012",
+      "name": "ராஜா சுப்பிரமணியம்",
+      "present": false,
+      "kg": null
+    },
+    {
+      "worker_no": "W013",
+      "name": "மீனா கிருஷ்ணன்",
+      "present": true,
+      "kg": 26.0
+    },
+    {
+      "worker_no": "W014",
+      "name": "செல்வி ஆறுமுகம்",
+      "present": true,
+      "kg": 19.5,
+      "expect_flag": "crossed-out 15.5 corrected to 19.5"
+    },
+    {
+      "worker_no": "W015",
+      "name": "கணேஷ் வேலு",
+      "present": true,
+      "kg": 22.5
+    },
+    {
+      "worker_no": "W016",
+      "name": "வள்ளி நடராஜா",
+      "present": true,
+      "kg": 63.0,
+      "expect_flag": "suspicious kg above 60"
+    }
+  ]
+}
