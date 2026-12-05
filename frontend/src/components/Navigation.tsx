@@ -1,6 +1,6 @@
 import { useTranslation } from 'react-i18next'
 
-export type TabKey = 'home' | 'review' | 'payroll' | 'talk'
+export type TabKey = 'home' | 'review' | 'payroll' | 'factory' | 'talk'
 
 interface NavigationProps {
   activeTab: TabKey
@@ -71,6 +71,18 @@ export function Navigation({ activeTab, onSelectTab }: NavigationProps) {
             }`}
           >
             {t('nav.payroll')}
+          </button>
+          <button
+            type="button"
+            onClick={() => onSelectTab('factory')}
+            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+              activeTab === 'factory'
+                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
+                : 'text-slate-300 hover:text-white hover:bg-slate-800'
+            }`}
+          >
+            <span>🏭</span>
+            <span>{t('nav.factory')}</span>
           </button>
           <button
             type="button"

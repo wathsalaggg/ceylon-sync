@@ -84,3 +84,30 @@ def compute_demo_payroll(
         payslips.append(payslip)
 
     return payslips
+
+
+_DEFAULT_FACTORY_DATA_PATH = Path(__file__).resolve().parent / "demo_factory_slips.json"
+
+
+@lru_cache(maxsize=1)
+def load_demo_factory_slips(file_path: Path | None = None) -> dict:
+    """Load and validate demo factory payment slips dataset."""
+    path = file_path or _DEFAULT_FACTORY_DATA_PATH
+    if not path.is_file():
+        raise FileNotFoundError(f"Demo factory slips file not found at: {path}")
+
+    raw_text = path.read_text(encoding="utf-8")
+    return json.loads(raw_text)
+
+
+def get_demo_estate_totals_by_date(
+    estate_data: DemoEstateData | None = None,
+) -> dict[str, float]:
+    """Calculate daily total plucked green leaf kilograms for the demo estate."""
+    data = estate_data or load_demo_estate()
+    totals: dict[str, float] = {}
+    for worker in data.workers:
+        for entry in worker.entries:
+            if entry.present and entry.kg > 0:
+                totals[entry.date] = round(totals.get(entry.date, 0.0) + entry.kg, 2)
+    return totals

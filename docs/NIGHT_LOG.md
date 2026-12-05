@@ -266,6 +266,28 @@ Started: Friday, December 4, 2026
 - **Commits:** `4d579f2 feat(ai): wire estate tools into Live API WebSocket proxy and add tests`
 - **Known Issues:** None. All 58 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
 
+---
+
+## Task P0.3: Factory Payment Slip Reconcile (Task I)
+- **Status:** Completed
+- **What was done:**
+  - Reviewed and integrated:
+    - `backend/app/ai/factory_extract.py`: Gemini Vision extraction for factory leaf delivery receipts (`FactorySlipExtraction`, `FactorySlipItem`).
+    - `backend/app/core/reconcile.py`: Deterministic harvest-to-factory reconciliation engine calculating leaf shortages and financial losses in integer cents (`DailyReconciliation`, `ReconciliationReport`).
+    - `backend/app/data/demo_factory_slips.json`: 26 daily leaf acceptance records for Pedro Valley Tea Processing Factory.
+    - `backend/app/data/loader.py`: Added `load_demo_factory_slips` and `get_demo_estate_totals_by_date`.
+    - `backend/app/api/factory.py`: Implemented `GET /api/demo/factory/check` and `POST /api/factory/check` (supporting image upload or JSON slip records).
+    - Mounted `factory_router` in `backend/app/main.py`.
+    - Tested engine and endpoints in `backend/tests/test_reconcile.py` and `backend/tests/test_factory_api.py`.
+  - Built frontend Factory screen:
+    - `frontend/src/types/index.ts`: Added `DailyReconciliation` and `ReconciliationReport` interfaces.
+    - `frontend/src/components/FactoryView.tsx`: Comprehensive delivery reconciliation audit view with shortage discrepancy banner, 5 metric cards, and daily comparison table.
+    - Updated navigation and App router with `factory` tab.
+    - Added full multilingual i18n support (`en`, `si`, `ta`) across all factory strings.
+- **Commits:** Pending
+- **Known Issues:** None. All 63 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
+
+
 
 
 

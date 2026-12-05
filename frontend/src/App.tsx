@@ -5,6 +5,7 @@ import type { TabKey } from './components/Navigation'
 import { HomeHero } from './components/HomeHero'
 import { SnapReview } from './components/SnapReview'
 import { PayrollView } from './components/PayrollView'
+import { FactoryView } from './components/FactoryView'
 import { TalkView } from './components/TalkView'
 import type { PayrollSummaryResponse } from './types'
 
@@ -35,6 +36,7 @@ export default function App() {
             onUpdatePayroll={setPayrollData}
           />
         )}
+        {activeTab === 'factory' && <FactoryView />}
         {activeTab === 'talk' && <TalkView />}
       </main>
 

@@ -12,6 +12,7 @@
     "home": "Home",
     "snapReview": "Snap & Review",
     "payroll": "Payroll",
+    "factory": "Factory Check",
     "talk": "Talk to Estate"
   },
   "languages": {
@@ -115,5 +116,37 @@
     "sampleQ3": "What is the total leaf harvest and best day?",
     "errorMic": "Microphone permission is required to speak.",
     "errorVoice": "Failed to process question. Please try again."
+  },
+  "factory": {
+    "title": "Factory Payment Slip Reconciliation",
+    "subtitle": "Cross-reference daily estate green leaf harvests against factory delivery receipts to spot shortages and prevent underpayment.",
+    "loadDemo": "Load Pedro Valley Factory Slips",
+    "uploadSlip": "Upload Factory Slip",
+    "dragDrop": "Click to select or drag and drop factory slip receipt photo (JPEG, PNG)",
+    "checking": "Analyzing factory receipt and reconciling against harvest...",
+    "summaryTitle": "Delivery Audit Summary",
+    "factoryName": "Receiving Factory",
+    "reportingMonth": "Reporting Month",
+    "totalEstateKg": "Estate Plucked Leaf",
+    "totalFactoryKg": "Factory Accepted Leaf",
+    "missingKg": "Total Missing Leaf",
+    "estimatedLoss": "Estimated Financial Loss",
+    "discrepancies": "Shortage Days",
+    "toleranceNote": "Tolerance: ±0.5 kg moisture loss permitted per day",
+    "table": {
+      "date": "Date",
+      "estateKg": "Estate Kg",
+      "factoryKg": "Factory Kg",
+      "diffKg": "Difference",
+      "missingKg": "Missing Kg",
+      "rate": "Factory Rate",
+      "loss": "Estimated Loss",
+      "status": "Status",
+      "matched": "Matched",
+      "shortage": "Shortage",
+      "excess": "Bonus / Excess"
+    },
+    "noDiscrepancy": "All deliveries match factory receipts within moisture tolerance.",
+    "shortageAlert": "Discrepancy detected: {{count}} day(s) have unpaid leaf shortages totaling {{missing}} kg."
   }
 }

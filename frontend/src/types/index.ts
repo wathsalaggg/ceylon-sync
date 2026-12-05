@@ -68,3 +68,28 @@ export interface AskVoiceResponse {
   tool_calls: ToolCallRecord[]
   audio_b64: string
 }
+
+export interface DailyReconciliation {
+  date: string
+  estate_kg: number
+  factory_kg: number
+  difference_kg: number
+  missing_kg: number
+  rate_cents: number
+  estimated_loss_cents: number
+  is_discrepancy: boolean
+  status: 'matched' | 'shortage' | 'excess' | string
+}
+
+export interface ReconciliationReport {
+  factory_name: string
+  month: string
+  total_estate_kg: number
+  total_factory_kg: number
+  total_missing_kg: number
+  total_estimated_underpayment_cents: number
+  total_estimated_underpayment_display: string
+  total_delivery_days: number
+  discrepancy_count: number
+  records: DailyReconciliation[]
+}

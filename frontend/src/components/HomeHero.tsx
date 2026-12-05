@@ -52,6 +52,15 @@ export function HomeHero({ onNavigate }: HomeHeroProps) {
           <span>🧮</span>
           <span>{t('nav.payroll')}</span>
         </button>
+
+        <button
+          type="button"
+          onClick={() => onNavigate('factory')}
+          className="px-6 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 font-semibold border border-teal-700/50 shadow-md transition-all duration-150 cursor-pointer flex items-center gap-2"
+        >
+          <span>🏭</span>
+          <span>{t('nav.factory')}</span>
+        </button>
       </div>
 
       {/* 4 Feature Pillars */}
