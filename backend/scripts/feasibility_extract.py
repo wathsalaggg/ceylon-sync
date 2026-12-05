@@ -36,6 +36,12 @@ def main() -> None:
         nargs="+",
         help="Path(s) to checkroll image file(s)",
     )
+    parser.add_argument(
+        "--crop",
+        choices=["tea", "cinnamon"],
+        default="tea",
+        help="Which crop's checkroll the pages are (default: tea)",
+    )
     args = parser.parse_args()
 
     # Initialize client with graceful error handling
@@ -58,7 +64,7 @@ def main() -> None:
 
         start_time = time.perf_counter()
         try:
-            extraction = process_image(img_path, client)
+            extraction = process_image(img_path, client, crop=args.crop)
         except Exception as exc:
             sys.stderr.write(f"[ERROR] Failed to extract {img_path}: {exc}\n")
             sys.stderr.write("If this is an authentication issue, run: gcloud auth application-default login\n\n")
