@@ -233,7 +233,8 @@
     "costs": "Costs",
     "leftOver": "Left over",
     "buyersOwe": "Buyers still owe",
-    "secondHalf": "Second half of the month vs first half"
+    "secondHalf": "Second half of the month vs first half",
+    "blockName": "Block {{block}}"
   },
   "cinnamon": {
     "title": "Cinnamon payroll",
