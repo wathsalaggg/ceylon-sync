@@ -250,7 +250,7 @@ Started: Friday, December 4, 2026
   - Maintained full contract compatibility for `POST /api/ask` and `POST /api/ask/voice`.
   - Added support for multi-turn sessions via `session_id`.
   - Updated `backend/tests/test_estate_agent.py` to test ADK Runner execution, tool calling transparency, error handling, and multi-turn session persistence.
-- **Commits:** Pending
+- **Commits:** `57a3477 feat(ai): run estate agent through google-adk Runner and event stream`
 - **Known Issues:** None. 56 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
 
 
