@@ -24,3 +24,18 @@ def demo_cinnamon_harvest() -> CinnamonHarvest:
 @router.get("/demo/forecast", response_model=MonthForecast, summary="Next month estimate with ranges")
 def demo_forecast() -> MonthForecast:
     return forecast_month(load_demo_history())
+
+
+from typing import Literal  # noqa: E402
+
+from fastapi import Query  # noqa: E402
+
+from app.ai.weekly_insights import InsightsResponse, write_insights  # noqa: E402
+
+
+@router.get("/demo/insights", response_model=InsightsResponse, summary="3 things to know this week")
+def demo_insights(
+    lang: Literal["si", "ta", "en"] = Query("en"),
+    ai: bool = Query(True, description="Let Gemini write the sentences (numbers are still checked by code)"),
+) -> InsightsResponse:
+    return write_insights(lang=lang, use_ai=ai)
