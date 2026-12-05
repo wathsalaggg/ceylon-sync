@@ -1,0 +1,1184 @@
+{
+  "land_id": "LAND-DEMO-01",
+  "land_name": "Ceylon Sync Demo Cinnamon Land",
+  "crop": "cinnamon",
+  "month": "2026-03",
+  "note": "FICTIONAL demo data. Names, rates and prices are not real.",
+  "rules": {
+    "pay_model": "piece_rate",
+    "grade_rates_cents": {
+      "Alba": 120000,
+      "C5": 70000,
+      "M5": 55000,
+      "H1": 45000
+    },
+    "sale_prices_cents": {
+      "Alba": 450000,
+      "C5": 300000,
+      "M5": 240000,
+      "H1": 200000
+    },
+    "share_pct": 50,
+    "epf_applicable": false
+  },
+  "peelers": [
+    {
+      "worker_no": "C001",
+      "name": "ගුණපාල සිරිවර්ධන",
+      "advances_cents": 20000,
+      "entries": [
+        {
+          "date": "2026-03-01",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-02",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-03",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.4
+        },
+        {
+          "date": "2026-03-04",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-05",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.9
+        },
+        {
+          "date": "2026-03-06",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.2
+        },
+        {
+          "date": "2026-03-07",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.9
+        },
+        {
+          "date": "2026-03-08",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-09",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-10",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.3
+        },
+        {
+          "date": "2026-03-11",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.3
+        },
+        {
+          "date": "2026-03-12",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.3
+        },
+        {
+          "date": "2026-03-13",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.0
+        },
+        {
+          "date": "2026-03-14",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-15",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-16",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.5
+        },
+        {
+          "date": "2026-03-17",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-18",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-19",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.6
+        },
+        {
+          "date": "2026-03-20",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-21",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-22",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-23",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-24",
+          "present": true,
+          "grade": "Alba",
+          "kg": 0.9
+        },
+        {
+          "date": "2026-03-25",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-26",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-27",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-28",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-29",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-30",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.7
+        },
+        {
+          "date": "2026-03-31",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.3
+        }
+      ]
+    },
+    {
+      "worker_no": "C002",
+      "name": "ධර්මදාස විජේසිංහ",
+      "advances_cents": 0,
+      "entries": [
+        {
+          "date": "2026-03-01",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-02",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-03",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.8
+        },
+        {
+          "date": "2026-03-04",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.7
+        },
+        {
+          "date": "2026-03-05",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-06",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.7
+        },
+        {
+          "date": "2026-03-07",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.5
+        },
+        {
+          "date": "2026-03-08",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-09",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.8
+        },
+        {
+          "date": "2026-03-10",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.9
+        },
+        {
+          "date": "2026-03-11",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.5
+        },
+        {
+          "date": "2026-03-12",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-13",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.7
+        },
+        {
+          "date": "2026-03-14",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-15",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-16",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-17",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.2
+        },
+        {
+          "date": "2026-03-18",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.0
+        },
+        {
+          "date": "2026-03-19",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-20",
+          "present": true,
+          "grade": "Alba",
+          "kg": 0.7
+        },
+        {
+          "date": "2026-03-21",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-22",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-23",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-24",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.5
+        },
+        {
+          "date": "2026-03-25",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.5
+        },
+        {
+          "date": "2026-03-26",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-27",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.5
+        },
+        {
+          "date": "2026-03-28",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-29",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-30",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-31",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.7
+        }
+      ]
+    },
+    {
+      "worker_no": "C003",
+      "name": "සෝමලතා ගමගේ",
+      "advances_cents": 15000,
+      "entries": [
+        {
+          "date": "2026-03-01",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-02",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.3
+        },
+        {
+          "date": "2026-03-03",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-04",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-05",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.6
+        },
+        {
+          "date": "2026-03-06",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.0
+        },
+        {
+          "date": "2026-03-07",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.5
+        },
+        {
+          "date": "2026-03-08",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-09",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.5
+        },
+        {
+          "date": "2026-03-10",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-11",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.5
+        },
+        {
+          "date": "2026-03-12",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-13",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.5
+        },
+        {
+          "date": "2026-03-14",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-15",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-16",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.7
+        },
+        {
+          "date": "2026-03-17",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-18",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.8
+        },
+        {
+          "date": "2026-03-19",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.5
+        },
+        {
+          "date": "2026-03-20",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.6
+        },
+        {
+          "date": "2026-03-21",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-22",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-23",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-24",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.7
+        },
+        {
+          "date": "2026-03-25",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.8
+        },
+        {
+          "date": "2026-03-26",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.3
+        },
+        {
+          "date": "2026-03-27",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-28",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-29",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-30",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.4
+        },
+        {
+          "date": "2026-03-31",
+          "present": true,
+          "grade": "Alba",
+          "kg": 0.8
+        }
+      ]
+    },
+    {
+      "worker_no": "C004",
+      "name": "ජයන්ත මුණසිංහ",
+      "advances_cents": 0,
+      "entries": [
+        {
+          "date": "2026-03-01",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-02",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.9
+        },
+        {
+          "date": "2026-03-03",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-04",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.3
+        },
+        {
+          "date": "2026-03-05",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.9
+        },
+        {
+          "date": "2026-03-06",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-07",
+          "present": true,
+          "grade": "Alba",
+          "kg": 0.7
+        },
+        {
+          "date": "2026-03-08",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-09",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.2
+        },
+        {
+          "date": "2026-03-10",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.8
+        },
+        {
+          "date": "2026-03-11",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.5
+        },
+        {
+          "date": "2026-03-12",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-13",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.2
+        },
+        {
+          "date": "2026-03-14",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-15",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-16",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-17",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.9
+        },
+        {
+          "date": "2026-03-18",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.2
+        },
+        {
+          "date": "2026-03-19",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-20",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.3
+        },
+        {
+          "date": "2026-03-21",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-22",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-23",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-24",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.5
+        },
+        {
+          "date": "2026-03-25",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.7
+        },
+        {
+          "date": "2026-03-26",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-27",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.5
+        },
+        {
+          "date": "2026-03-28",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.2
+        },
+        {
+          "date": "2026-03-29",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-30",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.9
+        },
+        {
+          "date": "2026-03-31",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.2
+        }
+      ]
+    },
+    {
+      "worker_no": "C005",
+      "name": "පියසේන වීරසිංහ",
+      "advances_cents": 50000,
+      "entries": [
+        {
+          "date": "2026-03-01",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-02",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-03",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-04",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-05",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-06",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.6
+        },
+        {
+          "date": "2026-03-07",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-08",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-09",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-10",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.6
+        },
+        {
+          "date": "2026-03-11",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.0
+        },
+        {
+          "date": "2026-03-12",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-13",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.0
+        },
+        {
+          "date": "2026-03-14",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-15",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-16",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-17",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.5
+        },
+        {
+          "date": "2026-03-18",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.6
+        },
+        {
+          "date": "2026-03-19",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-20",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-21",
+          "present": true,
+          "grade": "Alba",
+          "kg": 1.3
+        },
+        {
+          "date": "2026-03-22",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-23",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.5
+        },
+        {
+          "date": "2026-03-24",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-25",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.3
+        },
+        {
+          "date": "2026-03-26",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-27",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.5
+        },
+        {
+          "date": "2026-03-28",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-29",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-30",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-31",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.2
+        }
+      ]
+    },
+    {
+      "worker_no": "C006",
+      "name": "ලීලාවතී කරුණාරත්න",
+      "advances_cents": 0,
+      "entries": [
+        {
+          "date": "2026-03-01",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-02",
+          "present": true,
+          "grade": "Alba",
+          "kg": 0.6
+        },
+        {
+          "date": "2026-03-03",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.9
+        },
+        {
+          "date": "2026-03-04",
+          "present": true,
+          "grade": "Alba",
+          "kg": 0.9
+        },
+        {
+          "date": "2026-03-05",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-06",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-07",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.4
+        },
+        {
+          "date": "2026-03-08",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-09",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-10",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.3
+        },
+        {
+          "date": "2026-03-11",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.6
+        },
+        {
+          "date": "2026-03-12",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.2
+        },
+        {
+          "date": "2026-03-13",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-14",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.7
+        },
+        {
+          "date": "2026-03-15",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-16",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.6
+        },
+        {
+          "date": "2026-03-17",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.8
+        },
+        {
+          "date": "2026-03-18",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.3
+        },
+        {
+          "date": "2026-03-19",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.4
+        },
+        {
+          "date": "2026-03-20",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.6
+        },
+        {
+          "date": "2026-03-21",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-22",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-23",
+          "present": true,
+          "grade": "C5",
+          "kg": 2.6
+        },
+        {
+          "date": "2026-03-24",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.2
+        },
+        {
+          "date": "2026-03-25",
+          "present": true,
+          "grade": "H1",
+          "kg": 2.0
+        },
+        {
+          "date": "2026-03-26",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.2
+        },
+        {
+          "date": "2026-03-27",
+          "present": true,
+          "grade": "M5",
+          "kg": 2.1
+        },
+        {
+          "date": "2026-03-28",
+          "present": true,
+          "grade": "H1",
+          "kg": 1.1
+        },
+        {
+          "date": "2026-03-29",
+          "present": false,
+          "grade": null,
+          "kg": null
+        },
+        {
+          "date": "2026-03-30",
+          "present": true,
+          "grade": "C5",
+          "kg": 1.8
+        },
+        {
+          "date": "2026-03-31",
+          "present": true,
+          "grade": "M5",
+          "kg": 1.4
+        }
+      ]
+    }
+  ]
+}
