@@ -1,0 +1,113 @@
+{
+  "note": "FICTIONAL 12-month history for forecasts. March 2026 matches the demo ledger. Not real data.",
+  "months": [
+    {
+      "month": "2025-04",
+      "tea_kg": 5933.4,
+      "cinnamon_kg": 241.7,
+      "tea_income_cents": 93661846,
+      "cinnamon_income_cents": 57681996,
+      "wage_bill_cents": 63816894,
+      "other_expenses_cents": 18233978
+    },
+    {
+      "month": "2025-05",
+      "tea_kg": 6201.2,
+      "cinnamon_kg": 358.8,
+      "tea_income_cents": 98990528,
+      "cinnamon_income_cents": 86597154,
+      "wage_bill_cents": 73306868,
+      "other_expenses_cents": 16320640
+    },
+    {
+      "month": "2025-06",
+      "tea_kg": 4992.7,
+      "cinnamon_kg": 389.0,
+      "tea_income_cents": 80584606,
+      "cinnamon_income_cents": 94932998,
+      "wage_bill_cents": 65260698,
+      "other_expenses_cents": 16562049
+    },
+    {
+      "month": "2025-07",
+      "tea_kg": 4565.8,
+      "cinnamon_kg": 329.1,
+      "tea_income_cents": 74503523,
+      "cinnamon_income_cents": 81208417,
+      "wage_bill_cents": 58409815,
+      "other_expenses_cents": 14707471
+    },
+    {
+      "month": "2025-08",
+      "tea_kg": 3947.4,
+      "cinnamon_kg": 285.3,
+      "tea_income_cents": 65112235,
+      "cinnamon_income_cents": 71157423,
+      "wage_bill_cents": 50805774,
+      "other_expenses_cents": 16923077
+    },
+    {
+      "month": "2025-09",
+      "tea_kg": 5149.0,
+      "cinnamon_kg": 261.8,
+      "tea_income_cents": 85846874,
+      "cinnamon_income_cents": 66008749,
+      "wage_bill_cents": 59980818,
+      "other_expenses_cents": 18464307
+    },
+    {
+      "month": "2025-10",
+      "tea_kg": 5813.4,
+      "cinnamon_kg": 335.9,
+      "tea_income_cents": 97955443,
+      "cinnamon_income_cents": 85593150,
+      "wage_bill_cents": 70507540,
+      "other_expenses_cents": 13878645
+    },
+    {
+      "month": "2025-11",
+      "tea_kg": 4642.7,
+      "cinnamon_kg": 360.2,
+      "tea_income_cents": 79052809,
+      "cinnamon_income_cents": 92749160,
+      "wage_bill_cents": 62184913,
+      "other_expenses_cents": 13322280
+    },
+    {
+      "month": "2025-12",
+      "tea_kg": 4246.8,
+      "cinnamon_kg": 283.1,
+      "tea_income_cents": 73063716,
+      "cinnamon_income_cents": 73647392,
+      "wage_bill_cents": 54336492,
+      "other_expenses_cents": 13154884
+    },
+    {
+      "month": "2026-01",
+      "tea_kg": 4650.0,
+      "cinnamon_kg": 206.5,
+      "tea_income_cents": 80825552,
+      "cinnamon_income_cents": 54265906,
+      "wage_bill_cents": 53443394,
+      "other_expenses_cents": 17769407
+    },
+    {
+      "month": "2026-02",
+      "tea_kg": 5201.0,
+      "cinnamon_kg": 184.1,
+      "tea_income_cents": 91326004,
+      "cinnamon_income_cents": 48888140,
+      "wage_bill_cents": 57190598,
+      "other_expenses_cents": 15822961
+    },
+    {
+      "month": "2026-03",
+      "tea_kg": 5708.0,
+      "cinnamon_kg": 238.8,
+      "tea_income_cents": 101241000,
+      "cinnamon_income_cents": 64045600,
+      "wage_bill_cents": 65358325,
+      "other_expenses_cents": 16230000
+    }
+  ]
+}
