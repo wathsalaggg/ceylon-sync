@@ -263,7 +263,7 @@ Started: Friday, December 4, 2026
   - Forwarded `{type: "tool_call", name, args, result}` transparency records to the client browser over WebSocket for UI audit display.
   - Placed the WebSocket proxy behind `LIVE_ENABLED` environment flag (defaulting to off) with automatic fallback message guiding clients to Push-to-Talk.
   - Created unit test suite in `backend/tests/test_live_ws.py` testing default disabled fallback and active tool-calling dispatch.
-- **Commits:** Pending
+- **Commits:** `4d579f2 feat(ai): wire estate tools into Live API WebSocket proxy and add tests`
 - **Known Issues:** None. All 58 backend tests pass (`pytest`), frontend passes lint and build. Zero real Gemini calls used.
 
 
