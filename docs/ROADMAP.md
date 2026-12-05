@@ -26,10 +26,10 @@ He speaks, taps big pictures, and listens. He never has to type.
 - [x] **Below-norm pay (Task K):** add `WageRules.below_norm_policy` = `"full" | "half" | "pro_rata"` (DEMO default `"half"`) to the engine, with tests.
 
 ## P1: two crops (tea + cinnamon)
-- [ ] **Crop profiles:** add a `CropProfile` (`tea`, `cinnamon`) to settings. Each estate or land has crops, and each block or land plot has one crop.
-- [ ] **Cinnamon pay models** (deterministic, configurable, DEMO values): (a) a per-kg piece rate by grade (Alba, C5, M5, H1, plus others configurable), and (b) a share-of-sale model where the peeler gets a configurable % of sale value (for example 50%). Use integer cents, with tests for both.
-- [ ] **Cinnamon checkroll extraction:** a schema with `grade` per row, crop-aware prompts, and the same confidence flags. `POST /api/extract?crop=tea|cinnamon`.
-- [ ] **Cinnamon demo data:** fictional peelers, one month of daily kg by grade, and 2 fictional buyers (a collector and an exporter) with grade prices.
+- [x] **Crop profiles:** add a `CropProfile` (`tea`, `cinnamon`) to settings. Each estate or land has crops, and each block or land plot has one crop.
+- [x] **Cinnamon pay models** (deterministic, configurable, DEMO values): (a) a per-kg piece rate by grade (Alba, C5, M5, H1, plus others configurable), and (b) a share-of-sale model where the peeler gets a configurable % of sale value (for example 50%). Use integer cents, with tests for both.
+- [x] **Cinnamon checkroll extraction:** a schema with `grade` per row, crop-aware prompts, and the same confidence flags. `POST /api/extract?crop=tea|cinnamon`.
+- [x] **Cinnamon demo data:** fictional peelers, one month of daily kg by grade, and 2 fictional buyers (a collector and an exporter) with grade prices.
 - [ ] **Crop switch in the UI:** large tea and cinnamon picture buttons. Every screen respects the selected crop.
 
 ## P2: "Seeya mode" (grandpa mode), a simple mode for elders (default for new users)
@@ -42,16 +42,16 @@ He speaks, taps big pictures, and listens. He never has to type.
 - [ ] `docs/USABILITY_TEST.md`: a 5-task test script for an elder user (what to ask, what to observe, success criteria), with an empty results table for humans to fill in.
 
 ## P3: money flow and business view
-- [ ] **Cash book:** a ledger of income (factory and buyer payments) and expenses (wages, advances, fertiliser, transport, other). Integer cents, an API and tests. Fictional demo entries.
+- [x] **Cash book:** a ledger of income (factory and buyer payments) and expenses (wages, advances, fertiliser, transport, other). Integer cents, an API and tests. Fictional demo entries.
 - [ ] **Money flow screen:** a picture of "money in → money out → left over" this month (a simple flow chart or stacked bars), with a spoken one-line summary whose numbers come from code.
-- [ ] **Buyers:** a directory (tea factory, cinnamon collector, exporter), price history per kg and grade, deliveries, payments due or overdue, and underpayments from the factory check.
-- [ ] **Harvest analytics:** daily kg by worker and by block (tea) or plot and grade (cinnamon), trends, best and weakest blocks, and an attendance calendar.
+- [x] **Buyers:** a directory (tea factory, cinnamon collector, exporter), price history per kg and grade, deliveries, payments due or overdue, and underpayments from the factory check.
+- [x] **Harvest analytics:** daily kg by worker and by block (tea) or plot and grade (cinnamon), trends, best and weakest blocks, and an attendance calendar.
 - [ ] **Work hours:** optional time-in and time-out on checkroll rows (extract them if the page has them), hours per worker, and a flag for very long days.
 
 ## P4: predictions and insights (estimates, clearly labelled)
-- [ ] **Deterministic forecasts:** next 4 weeks of harvest kg, income, wage bill and cash balance, using a moving average plus simple seasonality. Show ranges, not single numbers, and give their tests.
-- [ ] **"3 things to know this week":** Gemini writes 3 short insights **only from tool numbers** (for example "Block B yield down 18% vs last month"). Each insight shows which numbers it came from, and code checks that every number in the text exists in the tool output.
-- [ ] **Agent tools for all of the above** (cash flow, buyers, forecasts, cinnamon), so the owner can ask by voice: "How much will I earn next month?" or "Which buyer pays best for C5?"
+- [x] **Deterministic forecasts:** next 4 weeks of harvest kg, income, wage bill and cash balance, using a moving average plus simple seasonality. Show ranges, not single numbers, and give their tests.
+- [x] **"3 things to know this week":** Gemini writes 3 short insights **only from tool numbers** (for example "Block B yield down 18% vs last month"). Each insight shows which numbers it came from, and code checks that every number in the text exists in the tool output.
+- [x] **Agent tools for all of the above** (cash flow, buyers, forecasts, cinnamon), so the owner can ask by voice: "How much will I earn next month?" or "Which buyer pays best for C5?"
 
 ## P5: evaluation and submission quality
 - [ ] **`backend/eval/eval_extraction.py`:** compares `<image>.extract.json` with `backend/samples/<name>.truth.json` (the format is already there). It reports per-field accuracy (worker_no, name, present, kg, grade), % flagged, **% wrong-but-confident** (confidence ≥ 0.85 and wrong) and whether every `expect_flag` row was flagged.
