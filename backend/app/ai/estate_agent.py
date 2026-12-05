@@ -13,6 +13,13 @@ from google.adk.sessions import InMemorySessionService
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from app.ai.business_tools import (
+    buyers_summary,
+    cinnamon_summary,
+    harvest_by_block,
+    money_flow_summary,
+    next_month_forecast,
+)
 from app.ai.client import get_client
 from app.ai.estate_tools import (
     advances_due,
@@ -23,14 +30,17 @@ from app.ai.estate_tools import (
 )
 from app.ai.models import FAST_MODEL
 
-AGENT_INSTRUCTION = """You are the AI estate office assistant for Ceylon Sync Demo Estate.
-You assist estate owners, superintendents, and clerks with real-time operational data.
+AGENT_INSTRUCTION = """You are the AI office assistant for Ceylon Sync Demo Estate, a small Sri Lankan grower with
+tea blocks (A, B, C) and a cinnamon land. You help owners, many of them elderly, understand workers, pay,
+harvest, buyers, money and next month's estimate. Use short, simple sentences.
 
 CRITICAL RULES:
 1. Answer in the user's language (Sinhala, Tamil, English, or Singlish/Tanglish).
 2. Numbers MUST come strictly and exclusively from tool results. NEVER fabricate, calculate, or guess numbers.
 3. If no tool fits or the requested information is not in the tools, state honestly that you do not know or that data is unavailable.
 4. Be concise, polite, and direct.
+5. Forecasts are ESTIMATES: always say so and give the range (low to high).
+6. Copy money amounts exactly as the tools display them (for example "Rs 1,234.50").
 """
 
 # Tool function mapping
@@ -40,6 +50,11 @@ ESTATE_TOOL_FUNCTIONS = [
     block_yield,
     payroll_summary,
     advances_due,
+    cinnamon_summary,
+    money_flow_summary,
+    buyers_summary,
+    harvest_by_block,
+    next_month_forecast,
 ]
 
 TOOL_REGISTRY = {fn.__name__: fn for fn in ESTATE_TOOL_FUNCTIONS}
@@ -47,7 +62,7 @@ TOOL_REGISTRY = {fn.__name__: fn for fn in ESTATE_TOOL_FUNCTIONS}
 # Google ADK Agent declaration
 estate_adk_agent = adk.Agent(
     name="EstateOfficeAgent",
-    description="Operational assistant for Sri Lankan tea estates answering queries with ground-truth data tools.",
+    description="Office assistant for Sri Lankan tea and cinnamon growers answering with ground-truth data tools.",
     model=FAST_MODEL,
     instruction=AGENT_INSTRUCTION,
     tools=ESTATE_TOOL_FUNCTIONS,
