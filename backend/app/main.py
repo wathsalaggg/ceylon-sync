@@ -14,6 +14,7 @@ from app.api.live_ws import router as live_ws_router
 from app.api.money import router as money_router
 from app.api.payroll import router as payroll_router
 from app.api.payslip_audio import router as audio_router
+from app.api.speak import router as speak_router
 
 app = FastAPI(
     title="Ceylon Sync API",
@@ -40,6 +41,7 @@ app.include_router(crops_router)
 app.include_router(buyers_router)
 app.include_router(money_router)
 app.include_router(insights_router)
+app.include_router(speak_router)
 
 
 @app.get("/health")
