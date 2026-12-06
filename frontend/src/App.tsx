@@ -7,6 +7,8 @@ import { SnapReview } from './components/SnapReview'
 import { PayrollView } from './components/PayrollView'
 import { FactoryView } from './components/FactoryView'
 import { TalkView } from './components/TalkView'
+import { BusinessView } from './components/BusinessView'
+import { CinnamonView } from './components/CinnamonView'
 import type { PayrollSummaryResponse } from './types'
 
 export default function App() {
@@ -36,6 +38,8 @@ export default function App() {
             onUpdatePayroll={setPayrollData}
           />
         )}
+        {activeTab === 'cinnamon' && <CinnamonView />}
+        {activeTab === 'business' && <BusinessView />}
         {activeTab === 'factory' && <FactoryView />}
         {activeTab === 'talk' && <TalkView />}
       </main>

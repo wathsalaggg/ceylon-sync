@@ -1,6 +1,16 @@
 import { useTranslation } from 'react-i18next'
 
-export type TabKey = 'home' | 'review' | 'payroll' | 'factory' | 'talk'
+export type TabKey = 'home' | 'review' | 'payroll' | 'cinnamon' | 'business' | 'factory' | 'talk'
+
+const TABS: { key: TabKey; label: string; icon?: string }[] = [
+  { key: 'home', label: 'nav.home' },
+  { key: 'review', label: 'nav.snapReview' },
+  { key: 'payroll', label: 'nav.payroll' },
+  { key: 'cinnamon', label: 'nav.cinnamon', icon: '🌿' },
+  { key: 'business', label: 'nav.business', icon: '📈' },
+  { key: 'factory', label: 'nav.factory', icon: '🏭' },
+  { key: 'talk', label: 'nav.talk', icon: '🗣️' },
+]
 
 interface NavigationProps {
   activeTab: TabKey
@@ -38,64 +48,23 @@ export function Navigation({ activeTab, onSelectTab }: NavigationProps) {
         </div>
 
         {/* Center Navigation Tabs */}
-        <nav className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-emerald-900/60 shadow-inner">
-          <button
-            type="button"
-            onClick={() => onSelectTab('home')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
-              activeTab === 'home'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-          >
-            {t('nav.home')}
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectTab('review')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
-              activeTab === 'review'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-          >
-            {t('nav.snapReview')}
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectTab('payroll')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer ${
-              activeTab === 'payroll'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-          >
-            {t('nav.payroll')}
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectTab('factory')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'factory'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-          >
-            <span>🏭</span>
-            <span>{t('nav.factory')}</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onSelectTab('talk')}
-            className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
-              activeTab === 'talk'
-                ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                : 'text-slate-300 hover:text-white hover:bg-slate-800'
-            }`}
-          >
-            <span>🗣️</span>
-            <span>{t('nav.talk')}</span>
-          </button>
+        <nav className="flex flex-wrap items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-emerald-900/60 shadow-inner">
+          {TABS.map((tab) => (
+            <button
+              key={tab.key}
+              type="button"
+              onClick={() => onSelectTab(tab.key)}
+              aria-current={activeTab === tab.key ? 'page' : undefined}
+              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
+                activeTab === tab.key
+                  ? 'bg-emerald-600 text-white shadow-sm font-semibold'
+                  : 'text-slate-300 hover:text-white hover:bg-slate-800'
+              }`}
+            >
+              {tab.icon && <span aria-hidden="true">{tab.icon}</span>}
+              <span>{t(tab.label)}</span>
+            </button>
+          ))}
         </nav>
 
         {/* Language Switcher */}
