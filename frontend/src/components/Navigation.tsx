@@ -15,6 +15,7 @@ const TABS: { key: TabKey; label: string; icon?: string }[] = [
 interface NavigationProps {
   activeTab: TabKey
   onSelectTab: (tab: TabKey) => void
+  onSimpleMode: () => void
 }
 
 const SUPPORTED_LANGUAGES = [
@@ -23,7 +24,7 @@ const SUPPORTED_LANGUAGES = [
   { code: 'en', label: 'English' },
 ] as const
 
-export function Navigation({ activeTab, onSelectTab }: NavigationProps) {
+export function Navigation({ activeTab, onSelectTab, onSimpleMode }: NavigationProps) {
   const { t, i18n } = useTranslation()
   const currentLanguage = i18n.resolvedLanguage ?? i18n.language ?? 'en'
 
@@ -66,6 +67,14 @@ export function Navigation({ activeTab, onSelectTab }: NavigationProps) {
             </button>
           ))}
         </nav>
+
+        <button
+          type="button"
+          onClick={onSimpleMode}
+          className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 cursor-pointer"
+        >
+          👴 {t('mode.simple')}
+        </button>
 
         {/* Language Switcher */}
         <nav

@@ -9,22 +9,29 @@ import { FactoryView } from './components/FactoryView'
 import { TalkView } from './components/TalkView'
 import { BusinessView } from './components/BusinessView'
 import { CinnamonView } from './components/CinnamonView'
+import { FirstRunLanguage } from './components/FirstRunLanguage'
+import { SeeyaApp } from './components/seeya/SeeyaApp'
+import { useAppMode } from './hooks/useAppMode'
 import type { PayrollSummaryResponse } from './types'
 
 export default function App() {
   const { t } = useTranslation()
   const [activeTab, setActiveTab] = useState<TabKey>('home')
   const [payrollData, setPayrollData] = useState<PayrollSummaryResponse | null>(null)
+  const { mode, setMode, langChosen, markLangChosen } = useAppMode()
 
   const handlePayrollCalculated = (summary: PayrollSummaryResponse) => {
     setPayrollData(summary)
     setActiveTab('payroll')
   }
 
+  if (!langChosen) return <FirstRunLanguage onDone={markLangChosen} />
+  if (mode === 'simple') return <SeeyaApp onAdvanced={() => setMode('advanced')} />
+
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 text-slate-100 flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
       {/* Navigation Bar */}
-      <Navigation activeTab={activeTab} onSelectTab={setActiveTab} />
+      <Navigation activeTab={activeTab} onSelectTab={setActiveTab} onSimpleMode={() => setMode('simple')} />
 
       {/* Main View Area */}
       <main className="flex-1 flex flex-col">
