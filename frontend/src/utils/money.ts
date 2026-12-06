@@ -14,3 +14,15 @@ export function formatRupees(cents: number): string {
   const formatted = `Rs ${formattedRupees}.${formattedFraction}`
   return isNegative ? `-${formatted}` : formatted
 }
+
+/**
+ * Amount in words-friendly form for text-to-speech, e.g. 2398050 -> "රුපියල් 23,980.50".
+ * Exact (no rounding): cents are spoken only when they are not zero.
+ */
+export function spokenRupees(cents: number, rupeesWord: string): string {
+  const abs = Math.abs(Math.round(cents))
+  const rupees = Math.floor(abs / 100).toLocaleString('en-US')
+  const rest = abs % 100
+  const amount = rest ? `${rupees}.${rest.toString().padStart(2, '0')}` : rupees
+  return `${cents < 0 ? '-' : ''}${rupeesWord} ${amount}`
+}
