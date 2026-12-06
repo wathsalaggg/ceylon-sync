@@ -4,7 +4,7 @@
 2. The 3 most important facts are chosen by fixed priority rules.
 3. Gemini (FAST_MODEL) rewrites them as short, friendly sentences in Sinhala, Tamil or English.
 4. Code checks that every number in Gemini's text is one of the fact's numbers.
-   If not, that insight falls back to the plain English fact text.
+   If not, that insight falls back to the plain fact text, which code writes in si/ta/en.
 """
 
 import json
@@ -32,6 +32,7 @@ class Fact(BaseModel):
     fact_id: str
     priority: int = Field(description="Lower = more important")
     text: str = Field(description="Plain English fact; the fallback wording")
+    texts: dict[str, str] = Field(default_factory=dict, description="Code-written fallback wording by language")
     numbers: list[str] = Field(description="The only numbers the wording may contain")
     source: str = Field(description="Which tool/report the numbers came from")
 
@@ -67,6 +68,8 @@ def build_facts() -> list[Fact]:
             facts.append(Fact(
                 fact_id=f"overdue-{b.buyer_id}", priority=1,
                 text=f"{b.name} has not paid {_rs(s.overdue_cents)}, which is {days} days overdue.",
+                texts={"si": f"{b.name} තවම {_rs(s.overdue_cents)} ගෙව්වේ නැහැ. දින {days}ක් පරක්කුයි.",
+                       "ta": f"{b.name} இன்னும் {_rs(s.overdue_cents)} செலுத்தவில்லை. {days} நாட்கள் தாமதம்."},
                 numbers=[_rs(s.overdue_cents), str(days)], source="buyers report"))
 
     harvest = tea_harvest_report(load_demo_estate())
@@ -76,6 +79,14 @@ def build_facts() -> list[Fact]:
             fact_id="weak-block", priority=2,
             text=(f"Block {weak.block} picks {weak.kg_per_worker_day:g} kg per worker per day, "
                   f"{abs(weak.vs_estate_pct):g}% below the estate average of {harvest.kg_per_worker_day:g} kg."),
+            texts={
+                "si": (f"{weak.block} කොටසේ එක් වැඩකරුවෙක් දවසකට කිලෝ {weak.kg_per_worker_day:g} කඩනවා. "
+                       f"ඒක ඉඩමේ සාමාන්‍යය වන කිලෝ {harvest.kg_per_worker_day:g}ට වඩා "
+                       f"{abs(weak.vs_estate_pct):g}%ක් අඩුයි."),
+                "ta": (f"{weak.block} பிரிவில் ஒரு தொழிலாளர் நாளொன்றுக்கு {weak.kg_per_worker_day:g} கிலோ பறிக்கிறார். "
+                       f"இது தோட்டச் சராசரியான {harvest.kg_per_worker_day:g} கிலோவை விட "
+                       f"{abs(weak.vs_estate_pct):g}% குறைவு."),
+            },
             numbers=[weak.block, f"{weak.kg_per_worker_day:g}", f"{abs(weak.vs_estate_pct):g}",
                      f"{harvest.kg_per_worker_day:g}"],
             source="tea harvest report"))
@@ -85,6 +96,8 @@ def build_facts() -> list[Fact]:
     facts.append(Fact(
         fact_id="left-over", priority=3,
         text=f"This month {_rs(flow.money_in_cents)} came in and {_rs(flow.left_over_cents)} is left over after all costs.",
+        texts={"si": f"මේ මාසේ {_rs(flow.money_in_cents)} ලැබුණා. හැම වියදමක්ම ගෙවලා {_rs(flow.left_over_cents)} ඉතුරුයි.",
+               "ta": f"இந்த மாதம் {_rs(flow.money_in_cents)} வந்தது. எல்லாச் செலவுகளுக்கும் பிறகு {_rs(flow.left_over_cents)} மீதம் உள்ளது."},
         numbers=[_rs(flow.money_in_cents), _rs(flow.left_over_cents)], source="cash book"))
 
     f = forecast_month(load_demo_history())
@@ -92,6 +105,8 @@ def build_facts() -> list[Fact]:
     facts.append(Fact(
         fact_id="forecast", priority=4,
         text=f"Next month you may have between {_rs(lo)} and {_rs(hi)} left over (an estimate).",
+        texts={"si": f"ලබන මාසේ {_rs(lo)} සහ {_rs(hi)} අතර ඉතුරු වෙන්න පුළුවන් (ඇස්තමේන්තුවක්).",
+               "ta": f"அடுத்த மாதம் {_rs(lo)} முதல் {_rs(hi)} வரை மீதம் இருக்கலாம் (மதிப்பீடு)."},
         numbers=[_rs(lo), _rs(hi)], source="forecast"))
 
     for bp in best_prices(buyers, crop="cinnamon"):
@@ -99,6 +114,8 @@ def build_facts() -> list[Fact]:
             facts.append(Fact(
                 fact_id="best-c5", priority=5,
                 text=f"{bp.buyer_name} pays the most for C5 cinnamon: {bp.price_display} per kg.",
+                texts={"si": f"C5 කුරුඳු කිලෝවකට වැඩිම මිල {bp.price_display} දෙන්නේ {bp.buyer_name}.",
+                       "ta": f"C5 கறுவாவுக்கு கிலோவுக்கு அதிக விலை {bp.price_display} தருவது {bp.buyer_name}."},
                 numbers=[bp.price_display, "5"], source="buyers price list"))
     return sorted(facts, key=lambda x: x.priority)
 
@@ -144,6 +161,7 @@ def write_insights(lang: str = "en", use_ai: bool = True, client=None, limit: in
     for f in facts:
         text = written.get(f.fact_id, "")
         ok = bool(text) and numbers_are_grounded(text, f.numbers)
-        insights.append(Insight(fact_id=f.fact_id, text=text if ok else f.text, source=f.source,
+        fallback = f.texts.get(lang, f.text)
+        insights.append(Insight(fact_id=f.fact_id, text=text if ok else fallback, source=f.source,
                                 numbers=f.numbers, ai_written=ok))
     return InsightsResponse(lang=lang, insights=insights)
