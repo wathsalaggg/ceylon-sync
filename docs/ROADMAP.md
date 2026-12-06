@@ -30,20 +30,20 @@ He speaks, taps big pictures, and listens. He never has to type.
 - [x] **Cinnamon pay models** (deterministic, configurable, DEMO values): (a) a per-kg piece rate by grade (Alba, C5, M5, H1, plus others configurable), and (b) a share-of-sale model where the peeler gets a configurable % of sale value (for example 50%). Use integer cents, with tests for both.
 - [x] **Cinnamon checkroll extraction:** a schema with `grade` per row, crop-aware prompts, and the same confidence flags. `POST /api/extract?crop=tea|cinnamon`.
 - [x] **Cinnamon demo data:** fictional peelers, one month of daily kg by grade, and 2 fictional buyers (a collector and an exporter) with grade prices.
-- [ ] **Crop switch in the UI:** large tea and cinnamon picture buttons. Every screen respects the selected crop.
+- [x] **Crop switch in the UI:** large tea and cinnamon picture buttons. Every screen respects the selected crop.
 
 ## P2: "Seeya mode" (grandpa mode), a simple mode for elders (default for new users)
-- [ ] **Home with 4 giant picture buttons:** 📷 Photo of the book · 💰 Pay · 🗣️ Ask · 📈 How is my business. Each has a big icon plus a one-word label.
-- [ ] **Every screen speaks:** a 🔊 button reads the screen aloud in Sinhala or Tamil. Use cached TTS audio files (generated later by a human, so put placeholder hooks with a clear TODO). Use the browser `speechSynthesis` as fallback.
-- [ ] **One action per screen**, with large ✓ / ✗ confirmation, no small text, minimum font 20px, high contrast, tap targets at least 56px, and correct rendering at 360px width.
-- [ ] **No typing needed anywhere:** voice or tap for everything. The keyboard stays optional.
-- [ ] **Sinhala is the default language**, chosen once on the first screen with big flags or words. An "Advanced mode" toggle shows the full screens.
+- [x] **Home with 4 giant picture buttons:** 📷 Photo of the book · 💰 Pay · 🗣️ Ask · 📈 How is my business. Each has a big icon plus a one-word label.
+- [x] **Every screen speaks:** a 🔊 button reads the screen aloud in Sinhala or Tamil. Use cached TTS audio files (generated later by a human, so put placeholder hooks with a clear TODO). Use the browser `speechSynthesis` as fallback.
+- [x] **One action per screen**, with large ✓ / ✗ confirmation, no small text, minimum font 20px, high contrast, tap targets at least 56px, and correct rendering at 360px width.
+- [x] **No typing needed anywhere:** voice or tap for everything. The keyboard stays optional.
+- [x] **Sinhala is the default language**, chosen once on the first screen with big flags or words. An "Advanced mode" toggle shows the full screens.
 - [ ] **PWA:** installable, works offline for viewing the last data, and queues photos while offline.
-- [ ] `docs/USABILITY_TEST.md`: a 5-task test script for an elder user (what to ask, what to observe, success criteria), with an empty results table for humans to fill in.
+- [x] `docs/USABILITY_TEST.md`: a 5-task test script for an elder user (what to ask, what to observe, success criteria), with an empty results table for humans to fill in.
 
 ## P3: money flow and business view
 - [x] **Cash book:** a ledger of income (factory and buyer payments) and expenses (wages, advances, fertiliser, transport, other). Integer cents, an API and tests. Fictional demo entries.
-- [ ] **Money flow screen:** a picture of "money in → money out → left over" this month (a simple flow chart or stacked bars), with a spoken one-line summary whose numbers come from code.
+- [x] **Money flow screen:** a picture of "money in → money out → left over" this month (a simple flow chart or stacked bars), with a spoken one-line summary whose numbers come from code.
 - [x] **Buyers:** a directory (tea factory, cinnamon collector, exporter), price history per kg and grade, deliveries, payments due or overdue, and underpayments from the factory check.
 - [x] **Harvest analytics:** daily kg by worker and by block (tea) or plot and grade (cinnamon), trends, best and weakest blocks, and an attendance calendar.
 - [ ] **Work hours:** optional time-in and time-out on checkroll rows (extract them if the page has them), hours per worker, and a flag for very long days.
