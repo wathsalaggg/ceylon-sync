@@ -60,6 +60,7 @@ const SAMPLE_CHECKROLL_ROWS: ExtractedRow[] = [
 
 export function SnapReview({ onPayrollCalculated }: SnapReviewProps) {
   const { t } = useTranslation()
+  const [crop, setCrop] = useState<'tea' | 'cinnamon'>('tea')
   const [rows, setRows] = useState<ExtractedRow[]>([])
   const [isExtracting, setIsExtracting] = useState(false)
   const [isSending, setIsSending] = useState(false)
@@ -76,7 +77,7 @@ export function SnapReview({ onPayrollCalculated }: SnapReviewProps) {
     formData.append('file', file)
 
     try {
-      const response = await fetch('/api/extract', {
+      const response = await fetch(`/api/extract?crop=${crop}`, {
         method: 'POST',
         body: formData,
       })
@@ -188,6 +189,23 @@ export function SnapReview({ onPayrollCalculated }: SnapReviewProps) {
 
       {/* Upload & Action Bar */}
       <div className="bg-slate-900/70 border border-emerald-800/40 rounded-2xl p-6 mb-8 backdrop-blur-sm">
+        <div role="radiogroup" aria-label={t('crop.choose')} className="flex items-center gap-2 mb-4">
+          <span className="text-sm text-slate-300 mr-1">{t('crop.choose')}</span>
+          {(['tea', 'cinnamon'] as const).map((c) => (
+            <button
+              key={c}
+              type="button"
+              role="radio"
+              aria-checked={crop === c}
+              onClick={() => setCrop(c)}
+              className={`px-4 py-2 rounded-xl text-sm font-medium ${
+                crop === c ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+              }`}
+            >
+              {c === 'tea' ? '🍃' : '🌿'} {t(`crop.${c}`)}
+            </button>
+          ))}
+        </div>
         <div className="flex flex-col md:flex-row items-center justify-between gap-4">
           <label className="flex flex-col sm:flex-row items-center gap-3 cursor-pointer group">
             <span className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium shadow-md transition-colors flex items-center gap-2">
