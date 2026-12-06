@@ -141,18 +141,18 @@ export function BusinessView() {
 
       <div className="grid md:grid-cols-2 gap-6">
         <Card title={`${t('business.moneyFlow')} · ${flow.month}`}>
-          <div className="grid grid-cols-3 gap-2 text-center mb-5">
-            <div className="rounded-xl bg-emerald-900/40 p-3">
-              <p className="text-xs text-slate-400">{t('seeya.moneyIn')}</p>
-              <p className="font-mono text-emerald-300 text-sm sm:text-base">{formatRupees(flow.money_in_cents)}</p>
+          <div className="space-y-2 mb-5">
+            <div className="rounded-xl bg-emerald-900/40 px-4 py-3 flex items-center justify-between gap-3">
+              <p className="text-sm text-slate-300">{t('seeya.moneyIn')}</p>
+              <p className="font-mono text-emerald-300 text-base sm:text-lg whitespace-nowrap">{formatRupees(flow.money_in_cents)}</p>
             </div>
-            <div className="rounded-xl bg-rose-900/30 p-3">
-              <p className="text-xs text-slate-400">{t('seeya.moneyOut')}</p>
-              <p className="font-mono text-rose-300 text-sm sm:text-base">{formatRupees(flow.money_out_cents)}</p>
+            <div className="rounded-xl bg-rose-900/30 px-4 py-3 flex items-center justify-between gap-3">
+              <p className="text-sm text-slate-300">{t('seeya.moneyOut')}</p>
+              <p className="font-mono text-rose-300 text-base sm:text-lg whitespace-nowrap">{formatRupees(flow.money_out_cents)}</p>
             </div>
-            <div className="rounded-xl bg-slate-800 p-3">
-              <p className="text-xs text-slate-400">{t('seeya.leftOver')}</p>
-              <p className="font-mono text-white text-sm sm:text-base">{formatRupees(flow.left_over_cents)}</p>
+            <div className="rounded-xl bg-slate-800 px-4 py-3 flex items-center justify-between gap-3">
+              <p className="text-sm text-slate-300">{t('seeya.leftOver')}</p>
+              <p className="font-mono text-white text-base sm:text-lg whitespace-nowrap">{formatRupees(flow.left_over_cents)}</p>
             </div>
           </div>
           <h3 className="text-sm text-slate-400 mb-2">{t('seeya.moneyIn')}</h3>
