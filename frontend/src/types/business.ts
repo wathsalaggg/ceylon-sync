@@ -141,6 +141,7 @@ export interface CinnamonPayrollResponse {
   month: string | null
   pay_model: 'piece_rate' | 'share'
   payslips: CinnamonPayslip[]
+  rules?: Record<string, unknown>
   total_kg: number
   total_gross_cents: number
   total_net_cents: number
