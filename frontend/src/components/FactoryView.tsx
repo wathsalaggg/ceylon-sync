@@ -18,13 +18,12 @@ export function FactoryView() {
     try {
       const response = await fetch('/api/demo/factory/check')
       if (!response.ok) {
-        throw new Error('Failed to load demo factory reconciliation')
+        throw new Error('demo factory check failed')
       }
       const data: ReconciliationReport = await response.json()
       setReport(data)
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Error loading demo data'
-      setErrorMessage(msg)
+    } catch {
+      setErrorMessage(t('factory.errorLoad'))
     } finally {
       setIsLoading(false)
     }
@@ -47,15 +46,13 @@ export function FactoryView() {
       })
 
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.detail || 'Factory slip reconciliation failed')
+        throw new Error('factory check failed')
       }
 
       const data: ReconciliationReport = await response.json()
       setReport(data)
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Error checking factory slip'
-      setErrorMessage(msg)
+    } catch {
+      setErrorMessage(t('factory.errorCheck'))
     } finally {
       setIsLoading(false)
       if (fileInputRef.current) {
@@ -70,7 +67,7 @@ export function FactoryView() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-emerald-900/40">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-2xl" role="img" aria-label="Factory">
+            <span className="text-2xl" aria-hidden="true">
               🏭
             </span>
             <h1 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">

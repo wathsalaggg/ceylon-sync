@@ -124,9 +124,8 @@ export function TalkView() {
       if (data.audio_b64) {
         playAudioB64(data.audio_b64)
       }
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : t('talk.errorVoice')
-      setErrorMessage(message)
+    } catch {
+      setErrorMessage(t('talk.errorVoice'))
     } finally {
       setIsProcessing(false)
     }
@@ -157,9 +156,8 @@ export function TalkView() {
       setAnswer(data.answer)
       setToolCalls(data.tool_calls || [])
       setTypedQuestion('')
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : t('talk.errorVoice')
-      setErrorMessage(message)
+    } catch {
+      setErrorMessage(t('talk.errorVoice'))
     } finally {
       setIsProcessing(false)
     }

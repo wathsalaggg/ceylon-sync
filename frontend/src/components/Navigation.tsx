@@ -40,7 +40,7 @@ export function Navigation({ activeTab, onSelectTab, onSimpleMode }: NavigationP
           onClick={() => onSelectTab('home')}
           className="flex items-center space-x-3 cursor-pointer select-none group"
         >
-          <span className="text-2xl transition-transform group-hover:scale-110" role="img" aria-label="Tea leaf">
+          <span className="text-2xl transition-transform group-hover:scale-110" aria-hidden="true">
             🍃
           </span>
           <span className="font-bold text-xl tracking-tight text-emerald-400 group-hover:text-emerald-300 transition-colors">

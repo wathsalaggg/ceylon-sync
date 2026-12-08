@@ -62,7 +62,9 @@
     "confirmDisabled": "Please resolve all flagged cells to enable confirmation",
     "errorUpload": "Failed to extract checkroll data. Please check your image and try again.",
     "noData": "No checkroll data loaded yet. Upload an image above to start.",
-    "errorPayroll": "Could not work out the payroll. Please try again."
+    "errorPayroll": "Could not work out the payroll. Please try again.",
+    "gradeTitle": "Quality grade: {{grade}}",
+    "processing": "Working out the payroll…"
   },
   "payroll": {
     "title": "Estate Payroll",
@@ -100,7 +102,9 @@
     },
     "emptyNotice": "No payroll calculated yet. You can load demo estate data or process a checkroll in Snap & Review.",
     "breakdownTitle": "Payslip Itemized Breakdown",
-    "close": "Close"
+    "close": "Close",
+    "errorLoad": "Could not load the payroll. Please try again.",
+    "errorAudio": "Could not play this payslip. Please try again."
   },
   "talk": {
     "title": "Talk to Your Estate",
@@ -151,7 +155,9 @@
       "excess": "Bonus / Excess"
     },
     "noDiscrepancy": "All deliveries match factory receipts within moisture tolerance.",
-    "shortageAlert": "Discrepancy detected: {{count}} day(s) have unpaid leaf shortages totaling {{missing}} kg."
+    "shortageAlert": "Discrepancy detected: {{count}} day(s) have unpaid leaf shortages totaling {{missing}} kg.",
+    "errorLoad": "Could not load the factory check. Please try again.",
+    "errorCheck": "Could not check this factory slip. Please try a clearer photo."
   },
   "crop": {
     "tea": "Tea",

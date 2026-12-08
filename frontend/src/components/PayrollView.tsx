@@ -30,13 +30,12 @@ export function PayrollView({ payrollData, onUpdatePayroll }: PayrollViewProps) 
     try {
       const response = await fetch('/api/demo/payroll')
       if (!response.ok) {
-        throw new Error('Failed to load demo estate payroll')
+        throw new Error('demo payroll failed')
       }
       const data: PayrollSummaryResponse = await response.json()
       onUpdatePayroll(data)
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Error loading demo data'
-      setErrorMessage(message)
+    } catch {
+      setErrorMessage(t('payroll.errorLoad'))
     } finally {
       setIsLoadingDemo(false)
     }
@@ -53,7 +52,7 @@ export function PayrollView({ payrollData, onUpdatePayroll }: PayrollViewProps) 
       })
 
       if (!response.ok) {
-        throw new Error(`Audio request failed with status ${response.status}`)
+        throw new Error('payslip audio failed')
       }
 
       const blob = await response.blob()
@@ -69,14 +68,13 @@ export function PayrollView({ payrollData, onUpdatePayroll }: PayrollViewProps) 
       audio.onerror = () => {
         setIsPlaying(false)
         setAudioWorkerNo(null)
-        setAudioError('Playback failed. Please try again.')
+        setAudioError(t('payroll.errorAudio'))
         URL.revokeObjectURL(url)
       }
 
       await audio.play()
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Failed to play audio'
-      setAudioError(message)
+    } catch {
+      setAudioError(t('payroll.errorAudio'))
       setIsPlaying(false)
       setAudioWorkerNo(null)
     }

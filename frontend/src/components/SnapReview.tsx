@@ -86,8 +86,7 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
       })
 
       if (!response.ok) {
-        const errorData = await response.json().catch(() => ({}))
-        throw new Error(errorData.detail || t('review.errorUpload'))
+        throw new Error('extract failed')
       }
 
       const data: ExtractionResponse = await response.json()
@@ -97,9 +96,8 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
         is_resolved: !r.needs_review,
       }))
       setRows(preparedRows)
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : t('review.errorUpload')
-      setErrorMessage(message)
+    } catch {
+      setErrorMessage(t('review.errorUpload'))
     } finally {
       setIsExtracting(false)
     }
@@ -334,7 +332,7 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
                         {row.grade && (
                           <span
                             className="text-[10px] px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 border border-teal-500/40 font-mono font-bold shrink-0"
-                            title={`Quality Grade: ${row.grade}`}
+                            title={t('review.gradeTitle', { grade: row.grade })}
                           >
                             {row.grade}
                           </span>
@@ -485,7 +483,7 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
             {isSending ? (
               <>
                 <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                <span>Processing...</span>
+                <span>{t('review.processing')}</span>
               </>
             ) : (
               <>
