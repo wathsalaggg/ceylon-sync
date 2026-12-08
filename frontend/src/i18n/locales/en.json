@@ -61,7 +61,8 @@
     "confirmButton": "Confirm All & Send to Payroll",
     "confirmDisabled": "Please resolve all flagged cells to enable confirmation",
     "errorUpload": "Failed to extract checkroll data. Please check your image and try again.",
-    "noData": "No checkroll data loaded yet. Upload an image above to start."
+    "noData": "No checkroll data loaded yet. Upload an image above to start.",
+    "errorPayroll": "Could not work out the payroll. Please try again."
   },
   "payroll": {
     "title": "Estate Payroll",
@@ -269,6 +270,7 @@
     "peeler": "Peeler",
     "grades": "Grades",
     "needsReview": "{{count}} payslips have a grade with no rate set",
-    "days": "Days"
+    "days": "Days",
+    "showDemo": "Show the demo land"
   }
 }

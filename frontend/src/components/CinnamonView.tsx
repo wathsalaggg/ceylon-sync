@@ -6,10 +6,16 @@ import type { CinnamonPayrollResponse } from '../types/business'
 
 type PayModel = 'piece_rate' | 'share'
 
-export function CinnamonView() {
+interface CinnamonViewProps {
+  /** Payroll worked out from a reviewed checkroll photo; shown instead of the demo land. */
+  photoPayroll?: CinnamonPayrollResponse | null
+  onShowDemo?: () => void
+}
+
+export function CinnamonView({ photoPayroll = null, onShowDemo }: CinnamonViewProps) {
   const { t } = useTranslation()
   const [model, setModel] = useState<PayModel>('piece_rate')
-  const [data, setData] = useState<CinnamonPayrollResponse | null>(null)
+  const [demoData, setDemoData] = useState<CinnamonPayrollResponse | null>(null)
   const [error, setError] = useState<string | null>(null)
 
   useEffect(() => {
@@ -17,7 +23,7 @@ export function CinnamonView() {
     getJSON<CinnamonPayrollResponse>(`/api/demo/cinnamon/payroll?pay_model=${model}`)
       .then((r) => {
         if (!cancelled) {
-          setData(r)
+          setDemoData(r)
           setError(null)
         }
       })
@@ -29,6 +35,8 @@ export function CinnamonView() {
     }
   }, [model, t])
 
+  const data = photoPayroll ?? demoData
+
   return (
     <div className="max-w-6xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6">
       <header>
@@ -36,24 +44,34 @@ export function CinnamonView() {
         <p className="text-slate-400 mt-1">{t('cinnamon.subtitle')}</p>
       </header>
 
-      <div role="radiogroup" className="inline-flex rounded-xl bg-slate-900 p-1 border border-emerald-900/60">
-        {(['piece_rate', 'share'] as const).map((m) => (
-          <button
-            key={m}
-            type="button"
-            role="radio"
-            aria-checked={model === m}
-            onClick={() => setModel(m)}
-            className={`px-4 py-2 rounded-lg text-sm font-medium ${
-              model === m ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-800'
-            }`}
-          >
-            {m === 'piece_rate' ? t('cinnamon.pieceRate') : t('cinnamon.share')}
-          </button>
-        ))}
-      </div>
+      {photoPayroll ? (
+        <button
+          type="button"
+          onClick={onShowDemo}
+          className="px-4 py-2 rounded-lg text-sm font-medium bg-slate-800 text-slate-200 hover:bg-slate-700"
+        >
+          {t('cinnamon.showDemo')}
+        </button>
+      ) : (
+        <div role="radiogroup" className="inline-flex rounded-xl bg-slate-900 p-1 border border-emerald-900/60">
+          {(['piece_rate', 'share'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              role="radio"
+              aria-checked={model === m}
+              onClick={() => setModel(m)}
+              className={`px-4 py-2 rounded-lg text-sm font-medium ${
+                model === m ? 'bg-emerald-600 text-white' : 'text-slate-300 hover:bg-slate-800'
+              }`}
+            >
+              {m === 'piece_rate' ? t('cinnamon.pieceRate') : t('cinnamon.share')}
+            </button>
+          ))}
+        </div>
+      )}
 
-      {error && <p className="text-rose-300">{error}</p>}
+      {error && !data && <p className="text-rose-300">{error}</p>}
       {!data && !error && <p className="text-slate-400">{t('seeya.loading')}</p>}
 
       {data && (

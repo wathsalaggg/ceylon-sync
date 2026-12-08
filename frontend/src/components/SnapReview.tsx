@@ -1,10 +1,13 @@
 import { useState } from 'react'
 import type { ChangeEvent } from 'react'
 import { useTranslation } from 'react-i18next'
+import { getJSON, postJSON } from '../api'
 import type { ExtractedRow, ExtractionResponse, PayrollSummaryResponse } from '../types'
+import type { CinnamonPayrollResponse } from '../types/business'
 
 interface SnapReviewProps {
   onPayrollCalculated: (payroll: PayrollSummaryResponse) => void
+  onCinnamonPayrollCalculated: (payroll: CinnamonPayrollResponse) => void
 }
 
 const SAMPLE_CHECKROLL_ROWS: ExtractedRow[] = [
@@ -58,7 +61,7 @@ const SAMPLE_CHECKROLL_ROWS: ExtractedRow[] = [
   },
 ]
 
-export function SnapReview({ onPayrollCalculated }: SnapReviewProps) {
+export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }: SnapReviewProps) {
   const { t } = useTranslation()
   const [crop, setCrop] = useState<'tea' | 'cinnamon'>('tea')
   const [rows, setRows] = useState<ExtractedRow[]>([])
@@ -140,35 +143,38 @@ export function SnapReview({ onPayrollCalculated }: SnapReviewProps) {
     setIsSending(true)
     setErrorMessage(null)
 
-    const payload = {
-      rows: rows.map((r) => ({
-        worker_no: r.worker_no,
-        name: r.name,
-        date: r.date,
-        kg: r.kg,
-        present: r.present,
-        confidence: r.confidence,
-        raw_text: r.raw_text,
-      })),
-    }
-
     try {
-      const response = await fetch('/api/payroll', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(payload),
-      })
-
-      if (!response.ok) {
-        const errJson = await response.json().catch(() => ({}))
-        throw new Error(errJson.detail || 'Failed to process payroll')
+      if (crop === 'cinnamon') {
+        // Cinnamon peelers are paid by grade with the land's own rules, not the tea wage engine.
+        const land = await getJSON<CinnamonPayrollResponse>('/api/demo/cinnamon/payroll')
+        const peelers = new Map<string, { worker_no: string; name: string; entries: object[] }>()
+        for (const r of rows) {
+          const peeler = peelers.get(r.worker_no) ?? { worker_no: r.worker_no, name: r.name, entries: [] }
+          peeler.entries.push({ date: r.date, present: r.present, grade: r.grade ?? null, kg: r.kg })
+          peelers.set(r.worker_no, peeler)
+        }
+        const cinnamon = await postJSON<CinnamonPayrollResponse>('/api/cinnamon/payroll', {
+          peelers: [...peelers.values()],
+          rules: land.rules,
+        })
+        onCinnamonPayrollCalculated(cinnamon)
+        return
       }
 
-      const summary: PayrollSummaryResponse = await response.json()
+      const summary = await postJSON<PayrollSummaryResponse>('/api/payroll', {
+        rows: rows.map((r) => ({
+          worker_no: r.worker_no,
+          name: r.name,
+          date: r.date,
+          kg: r.kg,
+          present: r.present,
+          confidence: r.confidence,
+          raw_text: r.raw_text,
+        })),
+      })
       onPayrollCalculated(summary)
-    } catch (err: unknown) {
-      const message = err instanceof Error ? err.message : 'Failed to send to payroll'
-      setErrorMessage(message)
+    } catch {
+      setErrorMessage(t('review.errorPayroll'))
     } finally {
       setIsSending(false)
     }

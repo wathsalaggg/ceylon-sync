@@ -13,16 +13,23 @@ import { FirstRunLanguage } from './components/FirstRunLanguage'
 import { SeeyaApp } from './components/seeya/SeeyaApp'
 import { useAppMode } from './hooks/useAppMode'
 import type { PayrollSummaryResponse } from './types'
+import type { CinnamonPayrollResponse } from './types/business'
 
 export default function App() {
   const { t } = useTranslation()
   const [activeTab, setActiveTab] = useState<TabKey>('home')
   const [payrollData, setPayrollData] = useState<PayrollSummaryResponse | null>(null)
+  const [cinnamonPhotoPayroll, setCinnamonPhotoPayroll] = useState<CinnamonPayrollResponse | null>(null)
   const { mode, setMode, langChosen, markLangChosen } = useAppMode()
 
   const handlePayrollCalculated = (summary: PayrollSummaryResponse) => {
     setPayrollData(summary)
     setActiveTab('payroll')
+  }
+
+  const handleCinnamonPayrollCalculated = (payroll: CinnamonPayrollResponse) => {
+    setCinnamonPhotoPayroll(payroll)
+    setActiveTab('cinnamon')
   }
 
   if (!langChosen) return <FirstRunLanguage onDone={markLangChosen} />
@@ -37,7 +44,10 @@ export default function App() {
       <main className="flex-1 flex flex-col">
         {activeTab === 'home' && <HomeHero onNavigate={setActiveTab} />}
         {activeTab === 'review' && (
-          <SnapReview onPayrollCalculated={handlePayrollCalculated} />
+          <SnapReview
+            onPayrollCalculated={handlePayrollCalculated}
+            onCinnamonPayrollCalculated={handleCinnamonPayrollCalculated}
+          />
         )}
         {activeTab === 'payroll' && (
           <PayrollView
@@ -45,7 +55,9 @@ export default function App() {
             onUpdatePayroll={setPayrollData}
           />
         )}
-        {activeTab === 'cinnamon' && <CinnamonView />}
+        {activeTab === 'cinnamon' && (
+          <CinnamonView photoPayroll={cinnamonPhotoPayroll} onShowDemo={() => setCinnamonPhotoPayroll(null)} />
+        )}
         {activeTab === 'business' && <BusinessView />}
         {activeTab === 'factory' && <FactoryView />}
         {activeTab === 'talk' && <TalkView />}
