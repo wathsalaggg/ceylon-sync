@@ -2,12 +2,13 @@
 
 Flow:
 1. FAST_MODEL drafts a natural spoken explanation in Sinhala or Tamil using strictly computed numbers.
-2. Verification checks that all financial amount strings appear in the text; if not, falls back to a deterministic template.
+2. Verification checks that every amount appears and no other number does; if not, falls back to a deterministic template.
 3. TTS_MODEL converts the text to spoken audio.
 4. Audio is converted to standard 24kHz 16-bit mono WAV and cached in backend/.cache/.
 """
 
 import io
+import re
 from pathlib import Path
 import wave
 from google.genai import types
@@ -39,27 +40,30 @@ def ensure_wav(
     return out.getvalue()
 
 
-def get_amount_variants(cents: int) -> list[str]:
-    """Generate expected numeric string representations for an integer-cents amount."""
-    rupees = cents // 100
-    fraction = cents % 100
-    if fraction == 0:
-        return [f"{rupees:,}", str(rupees), f"{rupees:,.2f}", f"{rupees}.00"]
-    return [f"{rupees:,}.{fraction:02d}", f"{rupees}.{fraction:02d}"]
+_NUM = re.compile(r"\d[\d,]*(?:\.\d+)?")
+
+
+def _norm_number(raw: str) -> str:
+    """Normalise a number string: drop thousands commas and trailing decimal zeros."""
+    n = raw.replace(",", "")
+    return n.rstrip("0").rstrip(".") if "." in n else n
+
+
+def _amount_forms(cents: int) -> set[str]:
+    """Normalised ways an amount may be spoken: whole rupees, or rupees with cents."""
+    return {_norm_number(f"{cents // 100}"), _norm_number(f"{cents // 100}.{cents % 100:02d}")}
 
 
 def verify_explanation_amounts(text: str, payslip: Payslip) -> bool:
-    """Verify that every computed monetary amount appears in the generated explanation.
+    """Verify the generated explanation against the computed payslip.
 
-    If any number was omitted, hallucinated, or altered, this returns False.
+    Every required amount must appear as a whole number in the text, and the text
+    may contain no number that is not one of the payslip's own figures. So an
+    omitted, altered or invented number returns False.
     """
-    required_cents = [
-        payslip.basic_pay,
-        payslip.gross,
-        payslip.epf_employee,
-        payslip.net,
-    ]
+    found = {_norm_number(m) for m in _NUM.findall(text)}
 
+    required_cents = [payslip.basic_pay, payslip.gross, payslip.epf_employee, payslip.net]
     if payslip.advance_deducted > 0:
         required_cents.append(payslip.advance_deducted)
     if payslip.over_kilo_pay > 0:
@@ -68,13 +72,24 @@ def verify_explanation_amounts(text: str, payslip: Payslip) -> bool:
         required_cents.append(payslip.allowances)
 
     for amt in required_cents:
-        if amt == 0:
-            continue
-        variants = get_amount_variants(amt)
-        if not any(v in text for v in variants):
+        if amt and not (_amount_forms(amt) & found):
             return False
 
-    return True
+    allowed: set[str] = set()
+    for cents in (
+        payslip.basic_pay, payslip.over_kilo_pay, payslip.allowances, payslip.gross,
+        payslip.epf_employee, payslip.advances, payslip.advance_deducted,
+        payslip.advance_carried_forward, payslip.net,
+    ):
+        allowed |= _amount_forms(cents)
+    for value in (payslip.days_present, payslip.below_norm_days, 8, 12, 3):
+        allowed.add(str(value))
+    for kg in (payslip.total_kg, payslip.over_kg):
+        allowed |= {_norm_number(f"{kg:.1f}"), _norm_number(f"{kg:.2f}")}
+    if payslip.worker_no:
+        allowed |= {_norm_number(m) for m in _NUM.findall(payslip.worker_no)}
+
+    return found <= allowed
 
 
 def get_deterministic_explanation(payslip: Payslip, lang: str) -> str:

@@ -140,3 +140,15 @@ def test_payslip_audio_api_endpoint(tmp_path: Path) -> None:
         assert bad_lang.status_code == 422
     finally:
         app.dependency_overrides.clear()
+
+
+def test_verify_rejects_altered_or_extra_numbers(sample_payslip: Payslip) -> None:
+    base = "basic 27,000, over kilo 3,200, allowance 4,000, gross 34,200, EPF 2,160, advance 5,000, net 27,040."
+    assert verify_explanation_amounts(base, sample_payslip) is True
+    # Every amount padded with a wrong leading digit used to pass a substring check.
+    padded = "basic 927,000, over kilo 93,200, allowance 94,000, gross 934,200, EPF 92,160, advance 95,000, net 927,040."
+    assert verify_explanation_amounts(padded, sample_payslip) is False
+    # An invented extra number is rejected.
+    assert verify_explanation_amounts(base + " Bonus 1,500.", sample_payslip) is False
+    # Days, kg and EPF percent are fine to mention.
+    assert verify_explanation_amounts(base + " 20 days, 400.0 kg, EPF 8%.", sample_payslip) is True
