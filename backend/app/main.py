@@ -1,5 +1,7 @@
 """Main FastAPI application entrypoint for Ceylon Sync."""
 
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -22,10 +24,15 @@ app = FastAPI(
     version="0.1.0",
 )
 
+# The frontend reaches /api through the Vite proxy (and a Firebase rewrite when deployed),
+# so only local dev origins need CORS. Override with a comma-separated CORS_ORIGINS.
+_DEFAULT_ORIGINS = "http://localhost:5173,http://127.0.0.1:5173"
+CORS_ORIGINS = [o.strip() for o in os.getenv("CORS_ORIGINS", _DEFAULT_ORIGINS).split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    allow_origins=CORS_ORIGINS,
+    allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
 )
