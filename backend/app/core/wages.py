@@ -114,6 +114,9 @@ def compute_payslip(
     Returns:
         Payslip model with integer cents and plain-English breakdown.
     """
+    if advances_cents < 0:
+        raise ValueError("advances_cents cannot be negative")
+
     days_present = 0
     below_norm_days = 0
     total_kg_dec = Decimal("0")

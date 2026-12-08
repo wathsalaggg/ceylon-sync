@@ -303,3 +303,8 @@ def test_below_norm_zero_kg_plucking() -> None:
     assert slip_full.basic_pay == 135000
     assert slip_full.below_norm_days == 1
 
+
+
+def test_negative_advances_are_rejected() -> None:
+    with pytest.raises(ValueError):
+        compute_payslip([{"present": True, "kg": 20.0}], DEMO_WAGE_RULES, advances_cents=-100)
