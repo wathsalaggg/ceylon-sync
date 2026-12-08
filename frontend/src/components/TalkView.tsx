@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AskVoiceResponse, ToolCallRecord } from '../types'
 
@@ -17,8 +17,24 @@ export function TalkView() {
 
   const mediaRecorderRef = useRef<MediaRecorder | null>(null)
   const audioChunksRef = useRef<Blob[]>([])
+  const mountedRef = useRef(true)
+
+  // Leaving the tab turns the mic off and drops any recording that wasn't sent.
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+      const recorder = mediaRecorderRef.current
+      if (recorder && recorder.state !== 'inactive') {
+        recorder.onstop = null
+        recorder.stop()
+      }
+      recorder?.stream.getTracks().forEach((track) => track.stop())
+    }
+  }, [])
 
   const playAudioB64 = (b64: string) => {
+    if (!mountedRef.current) return
     try {
       const binaryString = atob(b64)
       const len = binaryString.length

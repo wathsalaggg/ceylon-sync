@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { postJSON } from '../../api'
 import { useAutoSay, useLang } from '../../hooks/useLang'
@@ -18,15 +18,34 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
   const [error, setError] = useState('')
   const recorderRef = useRef<MediaRecorder | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+  const mountedRef = useRef(true)
   useAutoSay(t('seeya.askTitle'))
 
+  // Leaving the screen turns the mic off, drops any unsent recording and silences the answer.
+  useEffect(() => {
+    mountedRef.current = true
+    return () => {
+      mountedRef.current = false
+      const recorder = recorderRef.current
+      if (recorder && recorder.state !== 'inactive') {
+        recorder.onstop = null
+        recorder.stop()
+      }
+      recorder?.stream.getTracks().forEach((track) => track.stop())
+      audioRef.current?.pause()
+      stop()
+    }
+  }, [stop])
+
   const fail = (message: string) => {
+    if (!mountedRef.current) return
     setError(message)
     setPhase('error')
     void speak(message, lang)
   }
 
   const showAnswer = (text: string, audioB64?: string) => {
+    if (!mountedRef.current) return
     setAnswer(text)
     setPhase('answered')
     if (audioB64) {
