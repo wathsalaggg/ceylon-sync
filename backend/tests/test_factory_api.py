@@ -91,3 +91,17 @@ def test_post_factory_check_mock_vision_extraction() -> None:
         assert len(data["records"]) >= 1
     finally:
         app.dependency_overrides.clear()
+
+
+@pytest.mark.parametrize(
+    "bad",
+    ["5", '{"no_slips": []}', '[{"foo": 1}]', '["x"]', '[{"date": "2026-03-02", "kg_accepted": -1}]'],
+)
+def test_post_factory_check_rejects_bad_records(bad: str) -> None:
+    response = client.post("/api/factory/check", data={"records_json": bad})
+    assert response.status_code == 422
+
+
+def test_post_factory_check_rejects_invalid_json() -> None:
+    response = client.post("/api/factory/check", data={"records_json": "[{"})
+    assert response.status_code == 400

@@ -1,7 +1,10 @@
 """API endpoints for factory payment slip extraction and harvest reconciliation."""
 
 import json
+from datetime import date
+
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, TypeAdapter, ValidationError
 
 from app.ai.client import get_client
 from app.ai.factory_extract import extract_factory_slip_bytes
@@ -12,6 +15,31 @@ router = APIRouter(prefix="/api", tags=["factory"])
 
 MAX_SLIP_SIZE_BYTES = 10 * 1024 * 1024  # 10 MB limit
 ALLOWED_EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp", ".heic", ".heif"}
+
+
+class FactoryRecordInput(BaseModel):
+    """One factory delivery record sent as JSON instead of a slip photo."""
+
+    model_config = ConfigDict(extra="allow")
+
+    date: date
+    kg_accepted: float = Field(ge=0.0)
+    rate_cents: NonNegativeInt | None = None
+
+
+_RECORDS = TypeAdapter(list[FactoryRecordInput])
+
+
+def _parse_records(raw: object) -> list[dict]:
+    """Validate factory records and return them as plain dicts with ISO date strings."""
+    try:
+        records = _RECORDS.validate_python(raw)
+    except ValidationError as exc:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
+            detail="records_json must be a list of {date: YYYY-MM-DD, kg_accepted: number >= 0} records.",
+        ) from exc
+    return [r.model_dump(mode="json", exclude_none=True) for r in records]
 
 
 def get_factory_vision_client():
@@ -121,17 +149,16 @@ async def check_factory_slip(
     elif records_json:
         try:
             parsed = json.loads(records_json)
-            if isinstance(parsed, list):
-                factory_records = parsed
-            elif isinstance(parsed, dict) and "slips" in parsed:
-                factory_records = parsed["slips"]
-                factory_name = parsed.get("factory_name", factory_name)
-                month = parsed.get("month", month)
         except json.JSONDecodeError as exc:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail=f"Invalid records_json format: {exc}",
+                detail="records_json is not valid JSON.",
             ) from exc
+        if isinstance(parsed, dict) and "slips" in parsed:
+            factory_name = str(parsed.get("factory_name") or factory_name)
+            month = str(parsed.get("month") or month)
+            parsed = parsed["slips"]
+        factory_records = _parse_records(parsed)
     else:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
