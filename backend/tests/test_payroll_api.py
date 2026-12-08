@@ -107,3 +107,19 @@ def test_post_payroll_empty_rows_rejected() -> None:
     response = client.post("/api/payroll", json={"rows": []})
     assert response.status_code == 400
     assert "empty" in response.json()["detail"].lower()
+
+
+def test_post_payroll_negative_inputs_return_422() -> None:
+    row = {"worker_no": "W1", "name": "A", "date": "2026-03-01", "kg": 20.0, "present": True}
+    bad_kg = client.post("/api/payroll", json={"rows": [{**row, "kg": -5.0}]})
+    assert bad_kg.status_code == 422
+    bad_advance = client.post("/api/payroll", json={"rows": [row], "advances": {"W1": -100}})
+    assert bad_advance.status_code == 422
+
+
+def test_post_cinnamon_payroll_negative_rate_returns_422() -> None:
+    payload = {
+        "peelers": [{"worker_no": "P1", "name": "B", "entries": [{"date": "2026-03-01", "kg": 2.0, "grade": "C5"}]}],
+        "rules": {"pay_model": "piece_rate", "grade_rates_cents": {"C5": -100}},
+    }
+    assert client.post("/api/cinnamon/payroll", json=payload).status_code == 422

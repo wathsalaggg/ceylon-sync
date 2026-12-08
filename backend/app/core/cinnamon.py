@@ -13,7 +13,7 @@ from collections import defaultdict
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Literal, Sequence
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, NonNegativeInt
 
 from app.core.money import percent_of, to_display
 
@@ -33,11 +33,11 @@ class CinnamonRules(BaseModel):
     """Configurable pay rules for one cinnamon land. Values are set per land."""
 
     pay_model: CinnamonPayModel = Field(default="piece_rate")
-    grade_rates_cents: dict[str, int] = Field(
+    grade_rates_cents: dict[str, NonNegativeInt] = Field(
         default_factory=dict,
         description="piece_rate model: pay per kg in integer cents, by grade",
     )
-    sale_prices_cents: dict[str, int] = Field(
+    sale_prices_cents: dict[str, NonNegativeInt] = Field(
         default_factory=dict,
         description="share model: buyer price per kg in integer cents, by grade",
     )

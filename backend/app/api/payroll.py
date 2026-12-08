@@ -2,7 +2,7 @@
 
 from collections import defaultdict
 from fastapi import APIRouter, HTTPException, Query, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, NonNegativeInt
 
 from app.core.demo_rules import DEMO_WAGE_RULES
 from app.core.wages import DailyEntry, Payslip, WageRules, compute_payslip
@@ -17,7 +17,7 @@ class ConfirmedRow(BaseModel):
     worker_no: str = Field(description="Worker ID / badge number")
     name: str = Field(description="Worker name")
     date: str = Field(description="Date string (YYYY-MM-DD) or day number")
-    kg: float | None = Field(default=None, description="Plucked kilograms")
+    kg: float | None = Field(default=None, ge=0.0, description="Plucked kilograms")
     present: bool = Field(default=True, description="Whether worker was present")
     confidence: float = Field(default=1.0, description="Verification confidence")
     raw_text: str = Field(default="", description="Original handwritten text")
@@ -33,7 +33,7 @@ class PayrollCalculateRequest(BaseModel):
         default=None,
         description="Optional estate wage rules. Uses demo defaults if not specified.",
     )
-    advances: dict[str, int] = Field(
+    advances: dict[str, NonNegativeInt] = Field(
         default_factory=dict,
         description="Optional dictionary mapping worker_no to cash advance amount in integer cents",
     )
