@@ -9,7 +9,7 @@ from decimal import Decimal, ROUND_HALF_UP
 import re
 
 # Currency prefixes and symbols that can be parsed
-_PREFIX_PATTERN = re.compile(r"^(?:rs\.?|lkr|රු|ரூ)\s*", re.IGNORECASE)
+_PREFIX_PATTERN = re.compile(r"^(?:rs|lkr|රු|ரூ)\.?\s*", re.IGNORECASE)
 
 
 def from_rupees_str(val: str) -> int:
@@ -41,6 +41,9 @@ def from_rupees_str(val: str) -> int:
         raise ValueError(f"No numeric value found in '{val}'")
 
     # Match numeric format: optional sign, digits, optional decimal point and up to 2 decimal digits
+    # A trailing dot with no cents ("1750.") is common on handwritten slips.
+    if cleaned.endswith("."):
+        cleaned = cleaned[:-1]
     match = re.fullmatch(r"[-+]?\d+(?:\.\d{1,2})?", cleaned)
     if not match:
         raise ValueError(f"Invalid rupee currency string format: '{val}'")

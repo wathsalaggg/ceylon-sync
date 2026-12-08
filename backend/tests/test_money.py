@@ -68,3 +68,10 @@ def test_percent_of_round_half_up() -> None:
     assert percent_of(350, 5) == 18
     # Decimal input
     assert percent_of(10000, Decimal("8.5")) == 850
+
+
+def test_from_rupees_str_handles_dotted_prefixes_and_trailing_dot() -> None:
+    assert from_rupees_str("රු. 1,750") == 175000
+    assert from_rupees_str("ரூ. 2,500.25") == 250025
+    assert from_rupees_str("LKR. 100") == 10000
+    assert from_rupees_str("Rs. 1750.") == 175000
