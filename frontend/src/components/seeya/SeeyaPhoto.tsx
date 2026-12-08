@@ -36,6 +36,10 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
       }`
     : ''
   const flaggedCount = queue.length
+  // A present row with no kg (or a cinnamon row with no grade) can't be confirmed as-is:
+  // the wage engine would pay a full day for it. Send ✓ to the number pad instead.
+  const missingValue = !!current && current.present && (current.kg == null || (crop === 'cinnamon' && !current.grade))
+  const typedKg = typed ? Number.parseFloat(typed) : null
   const readSay = `${t('seeya.readDone', { count: rows.length })} ${
     flaggedCount ? t('seeya.needCheck', { count: flaggedCount }) : t('seeya.allGood')
   }`
@@ -210,7 +214,15 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
           <div className="grid grid-cols-2 gap-4">
             <button
               type="button"
-              onClick={() => update({})}
+              onClick={() => {
+                if (missingValue) {
+                  setTyped('')
+                  setGrade(current.grade ?? null)
+                  setStep('fix')
+                } else {
+                  update({})
+                }
+              }}
               className="min-h-28 rounded-3xl bg-emerald-600 text-6xl font-bold active:scale-95 transition"
               aria-label={t('seeya.yes')}
             >
@@ -282,7 +294,11 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
             <button
               type="button"
               onClick={saveTyped}
-              disabled={(!typed && current.kg == null) || (crop === 'cinnamon' && !grade)}
+              disabled={
+                (typedKg == null && current.kg == null) ||
+                (typedKg != null && !Number.isFinite(typedKg)) ||
+                (crop === 'cinnamon' && !grade)
+              }
               className="min-h-16 rounded-2xl bg-emerald-600 text-2xl font-bold disabled:opacity-40"
             >
               ✓ {t('seeya.save')}
