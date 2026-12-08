@@ -103,3 +103,38 @@ def test_live_ws_tool_call_execution(monkeypatch: pytest.MonkeyPatch) -> None:
             assert tool_resp.function_responses[0].id == "call_abc123"
     finally:
         app.dependency_overrides.clear()
+
+
+def _text_response(text: str) -> MagicMock:
+    part = MagicMock()
+    part.inline_data = None
+    part.text = text
+    resp = MagicMock()
+    resp.tool_call = None
+    resp.server_content.model_turn.parts = [part]
+    return resp
+
+
+def test_live_ws_keeps_listening_after_first_turn(monkeypatch: pytest.MonkeyPatch) -> None:
+    """session.receive() ends after each model turn; the proxy must keep going for the next turn."""
+    monkeypatch.setenv("LIVE_ENABLED", "true")
+    turns = [[_text_response("first answer")], [_text_response("second answer")]]
+
+    async def mock_receive():
+        for resp in turns.pop(0) if turns else []:
+            yield resp
+
+    mock_session = MagicMock()
+    mock_session.receive = mock_receive
+    mock_session.send = AsyncMock()
+    mock_client = MagicMock()
+    mock_client.aio.live.connect.return_value.__aenter__ = AsyncMock(return_value=mock_session)
+    mock_client.aio.live.connect.return_value.__aexit__ = AsyncMock(return_value=None)
+    app.dependency_overrides[get_live_client] = lambda: mock_client
+    try:
+        with client.websocket_connect("/ws/live") as ws:
+            assert ws.receive_json()["type"] == "connected"
+            assert ws.receive_json()["text"] == "first answer"
+            assert ws.receive_json()["text"] == "second answer"
+    finally:
+        app.dependency_overrides.clear()
