@@ -1,27 +1,75 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useId, useSyncExternalStore } from 'react'
 
 const BROWSER_VOICE: Record<string, string> = { si: 'si-LK', ta: 'ta-LK', en: 'en-GB' }
 
 /**
+ * One player for the whole app, so two voices never talk at once.
+ * `request` goes up on every speak/stop, so a slow /api/speak reply that arrives
+ * after the user moved on is dropped instead of played over the next screen.
+ */
+const player = {
+  audio: null as HTMLAudioElement | null,
+  url: null as string | null,
+  request: 0,
+  speaker: null as string | null,
+}
+const listeners = new Set<() => void>()
+
+function setSpeaker(id: string | null) {
+  player.speaker = id
+  listeners.forEach((notify) => notify())
+}
+
+function subscribe(notify: () => void) {
+  listeners.add(notify)
+  return () => {
+    listeners.delete(notify)
+  }
+}
+
+function releaseAudio() {
+  player.audio?.pause()
+  player.audio = null
+  if (player.url) URL.revokeObjectURL(player.url)
+  player.url = null
+}
+
+function stopAll() {
+  player.request += 1
+  releaseAudio()
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel()
+  setSpeaker(null)
+}
+
+/**
  * Read text aloud. Uses the backend's cached Gemini voice first (natural Sinhala/Tamil),
  * then falls back to the browser's built-in speech if the backend is unavailable.
+ * `speaking` is true only while this caller's text is playing; it stops when the caller unmounts.
  */
 export function useSpeak() {
-  const [speaking, setSpeaking] = useState(false)
-  const audioRef = useRef<HTMLAudioElement | null>(null)
+  const id = useId()
+  const speaking = useSyncExternalStore(subscribe, () => player.speaker === id)
 
-  const stop = useCallback(() => {
-    audioRef.current?.pause()
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel()
-    setSpeaking(false)
-  }, [])
+  const stop = useCallback(() => stopAll(), [])
+
+  // When the screen or button that started the speech goes away, the speech stops too.
+  useEffect(
+    () => () => {
+      if (player.speaker === id) stopAll()
+    },
+    [id],
+  )
 
   const speak = useCallback(
     async (text: string, lang: string) => {
-      stop()
+      stopAll()
       if (!text.trim()) return
+      const request = player.request
       const code = lang.slice(0, 2)
-      setSpeaking(true)
+      const finished = () => {
+        if (player.request === request) setSpeaker(null)
+      }
+      setSpeaker(id)
       try {
         const response = await fetch('/api/speak', {
           method: 'POST',
@@ -29,27 +77,31 @@ export function useSpeak() {
           body: JSON.stringify({ text: text.slice(0, 400), lang: ['si', 'ta', 'en'].includes(code) ? code : 'en' }),
         })
         if (!response.ok) throw new Error('speak failed')
-        const url = URL.createObjectURL(await response.blob())
-        const audio = new Audio(url)
-        audioRef.current = audio
-        audio.onended = () => {
-          setSpeaking(false)
-          URL.revokeObjectURL(url)
+        const blob = await response.blob()
+        if (player.request !== request) return
+        player.url = URL.createObjectURL(blob)
+        player.audio = new Audio(player.url)
+        player.audio.onended = () => {
+          if (player.request !== request) return
+          releaseAudio()
+          finished()
         }
-        await audio.play()
+        await player.audio.play()
       } catch {
+        if (player.request !== request) return
+        releaseAudio()
         if ('speechSynthesis' in window) {
           const utterance = new SpeechSynthesisUtterance(text)
           utterance.lang = BROWSER_VOICE[code] ?? 'en-GB'
           utterance.rate = 0.9
-          utterance.onend = () => setSpeaking(false)
+          utterance.onend = finished
           window.speechSynthesis.speak(utterance)
         } else {
-          setSpeaking(false)
+          finished()
         }
       }
     },
-    [stop],
+    [id],
   )
 
   return { speak, stop, speaking }
