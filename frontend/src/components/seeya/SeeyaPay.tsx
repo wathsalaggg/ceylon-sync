@@ -53,7 +53,9 @@ export function SeeyaPay({ onBack, fromPhoto }: { onBack: () => void; fromPhoto:
   const { t } = useTranslation()
   const [crop, setCrop] = useState<Crop>(fromPhoto?.crop ?? 'tea')
   const [demo, setDemo] = useState<SeeyaPayroll | null>(null)
-  const [failed, setFailed] = useState(false)
+  // Remember which crop failed, so switching crop shows "loading" again rather than an old error.
+  const [failedCrop, setFailedCrop] = useState<string | null>(null)
+  const failed = failedCrop === crop
   const usePhoto = fromPhoto !== null && fromPhoto.crop === crop
 
   useEffect(() => {
@@ -67,7 +69,7 @@ export function SeeyaPay({ onBack, fromPhoto }: { onBack: () => void; fromPhoto:
           )
     load
       .then((d) => !cancelled && setDemo(d))
-      .catch(() => !cancelled && setFailed(true))
+      .catch(() => !cancelled && setFailedCrop(crop))
     return () => {
       cancelled = true
     }

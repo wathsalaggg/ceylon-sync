@@ -19,9 +19,13 @@ export function SeeyaBusiness({ onBack }: { onBack: () => void }) {
   const [failed, setFailed] = useState(false)
 
   useEffect(() => {
+    let cancelled = false
     Promise.all([getJSON<MoneyFlow>('/api/demo/money-flow'), getJSON<MonthForecast>('/api/demo/forecast')])
-      .then(([flow, forecast]) => setData({ flow, forecast }))
-      .catch(() => setFailed(true))
+      .then(([flow, forecast]) => !cancelled && setData({ flow, forecast }))
+      .catch(() => !cancelled && setFailed(true))
+    return () => {
+      cancelled = true
+    }
   }, [])
 
   useEffect(() => {
