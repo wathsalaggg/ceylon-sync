@@ -54,3 +54,10 @@ def test_insight_endpoints() -> None:
     assert c.get("/api/demo/harvest/tea").status_code == 200
     assert c.get("/api/demo/harvest/cinnamon").json()["total_kg"] > 0
     assert c.get("/api/demo/forecast").json()["is_estimate"] is True
+
+
+def test_demo_money_forecast_is_integer_cents() -> None:
+    f = forecast_month(load_demo_history())
+    for s in (f.income_cents, f.costs_cents, f.left_over_cents):
+        assert all(type(v) is int for v in (s.point, s.low, s.high))
+    assert f.left_over_cents.point == f.income_cents.point - f.costs_cents.point
