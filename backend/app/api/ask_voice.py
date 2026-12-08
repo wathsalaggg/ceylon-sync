@@ -1,6 +1,7 @@
 """API endpoint for voice interaction with the estate agent."""
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi.concurrency import run_in_threadpool
 
 from app.ai.client import get_client
 from app.ai.voice_agent import AskVoiceResponse, ask_estate_voice
@@ -54,7 +55,8 @@ async def ask_voice(
         mime_type = "audio/webm"
 
     try:
-        return ask_estate_voice(
+        return await run_in_threadpool(
+            ask_estate_voice,
             audio_bytes=content,
             mime_type=mime_type,
             lang=lang,

@@ -3,6 +3,7 @@
 from typing import Literal
 
 from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi.concurrency import run_in_threadpool
 
 from app.ai.client import get_client
 from app.ai.extract import (
@@ -84,7 +85,8 @@ async def extract_checkroll(
 
     # 4. Extract data using Gemini Vision
     try:
-        raw_extraction = process_image_bytes(
+        raw_extraction = await run_in_threadpool(
+            process_image_bytes,
             image_bytes=content,
             mime_type=mime_type,
             client=client,

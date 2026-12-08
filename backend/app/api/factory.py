@@ -4,6 +4,7 @@ import json
 from datetime import date
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile, status
+from fastapi.concurrency import run_in_threadpool
 from pydantic import BaseModel, ConfigDict, Field, NonNegativeInt, TypeAdapter, ValidationError
 
 from app.ai.client import get_client
@@ -119,7 +120,8 @@ async def check_factory_slip(
         mime_type = file.content_type or "image/jpeg"
 
         try:
-            extraction = extract_factory_slip_bytes(
+            extraction = await run_in_threadpool(
+                extract_factory_slip_bytes,
                 image_bytes=image_bytes,
                 mime_type=mime_type,
                 client=client,
