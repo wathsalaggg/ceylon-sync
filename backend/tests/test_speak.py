@@ -48,3 +48,12 @@ def test_speak_reports_tts_failure(tmp_path) -> None:
     finally:
         app.dependency_overrides.clear()
     assert r.status_code == 502
+
+
+def test_speak_rejects_blank_text() -> None:
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    response = TestClient(app).post("/api/speak", json={"text": "   ", "lang": "si"})
+    assert response.status_code == 422

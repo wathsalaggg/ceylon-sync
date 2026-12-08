@@ -6,10 +6,10 @@ Used by "Seeya mode" so elderly users can listen to every screen. Each unique
 
 import hashlib
 from pathlib import Path
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, StringConstraints
 
 from app.ai.client import get_client
 from app.ai.payslip_voice import generate_tts_wav
@@ -21,7 +21,7 @@ MAX_CHARS = 400
 
 
 class SpeakRequest(BaseModel):
-    text: str = Field(min_length=1, max_length=MAX_CHARS)
+    text: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=MAX_CHARS)]
     lang: Literal["si", "ta", "en"] = "si"
 
 
