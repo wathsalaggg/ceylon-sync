@@ -16,16 +16,20 @@ else:
     load_dotenv()
 
 
+class GeminiNotConfiguredError(RuntimeError):
+    """Raised when the Vertex AI client can't be created (missing project or credentials)."""
+
+
 @lru_cache(maxsize=1)
 def get_client() -> genai.Client:
     """Return a cached Google GenAI Client configured for Vertex AI with ADC.
 
     Raises:
-        RuntimeError: If GOOGLE_CLOUD_PROJECT is not set or Application Default Credentials fail.
+        GeminiNotConfiguredError (a RuntimeError): If GOOGLE_CLOUD_PROJECT is not set or Application Default Credentials fail.
     """
     project = os.environ.get("GOOGLE_CLOUD_PROJECT")
     if not project:
-        raise RuntimeError(
+        raise GeminiNotConfiguredError(
             "GOOGLE_CLOUD_PROJECT is not set. Please set GOOGLE_CLOUD_PROJECT in .env or run: "
             "gcloud auth application-default login"
         )
@@ -39,12 +43,12 @@ def get_client() -> genai.Client:
             location=location,
         )
     except DefaultCredentialsError as exc:
-        raise RuntimeError(
+        raise GeminiNotConfiguredError(
             "Google Application Default Credentials (ADC) not found or invalid. "
             "Please run: gcloud auth application-default login"
         ) from exc
     except Exception as exc:
-        raise RuntimeError(
+        raise GeminiNotConfiguredError(
             f"Failed to initialize Vertex AI client: {exc}. "
             "Please ensure ADC is configured by running: gcloud auth application-default login"
         ) from exc

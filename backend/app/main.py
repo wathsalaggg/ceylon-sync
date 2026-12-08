@@ -2,8 +2,11 @@
 
 import os
 
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+
+from app.ai.client import GeminiNotConfiguredError
 
 from app.api.ask import router as ask_router
 from app.api.ask_voice import router as ask_voice_router
@@ -36,6 +39,14 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+
+@app.exception_handler(GeminiNotConfiguredError)
+async def gemini_not_configured(_request: Request, exc: GeminiNotConfiguredError) -> JSONResponse:
+    """AI features need Google Cloud set up; say so with a 503 instead of a bare 500."""
+    return JSONResponse(status_code=503, content={"detail": "AI service is not configured on this server."})
+
 
 app.include_router(extract_router)
 app.include_router(payroll_router)

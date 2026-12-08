@@ -22,3 +22,16 @@ def test_client_missing_project_raises_runtime_error() -> None:
         with pytest.raises(RuntimeError, match="GOOGLE_CLOUD_PROJECT is not set"):
             get_client()
     get_client.cache_clear()
+
+
+def test_api_returns_503_when_gemini_not_configured() -> None:
+    from fastapi.testclient import TestClient
+
+    from app.main import app
+
+    get_client.cache_clear()
+    with patch.dict(os.environ, {}, clear=True):
+        response = TestClient(app).post("/api/speak", json={"text": "hello", "lang": "en"})
+    get_client.cache_clear()
+    assert response.status_code == 503
+    assert "not configured" in response.json()["detail"]
