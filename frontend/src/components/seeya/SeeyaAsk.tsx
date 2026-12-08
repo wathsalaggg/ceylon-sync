@@ -138,7 +138,7 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
 
       {question && (
         <p className="rounded-3xl bg-slate-800 p-4 mb-3 text-xl">
-          <span className="block text-base text-slate-400">{t('seeya.youAsked')}</span>
+          <span className="block text-xl text-slate-400">{t('seeya.youAsked')}</span>
           {question}
         </p>
       )}

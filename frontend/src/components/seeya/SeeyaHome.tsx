@@ -52,7 +52,7 @@ export function SeeyaHome({ onGo, onAdvanced }: { onGo: (s: SeeyaScreen) => void
       <button
         type="button"
         onClick={onAdvanced}
-        className="mt-6 w-full min-h-14 rounded-2xl border border-slate-700 text-lg text-slate-300"
+        className="mt-6 w-full min-h-14 rounded-2xl border border-slate-700 text-xl text-slate-300"
       >
         ⚙️ {t('mode.advanced')}
       </button>

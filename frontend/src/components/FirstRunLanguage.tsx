@@ -37,7 +37,7 @@ export function FirstRunLanguage({ onDone }: { onDone: () => void }) {
             }`}
           >
             {c.label}
-            <span className="block text-base font-normal opacity-70">{c.hint}</span>
+            <span className="block text-xl font-normal opacity-70">{c.hint}</span>
           </button>
         ))}
       </div>

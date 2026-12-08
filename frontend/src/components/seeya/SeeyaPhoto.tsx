@@ -200,12 +200,12 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
           </p>
           <div className="rounded-3xl bg-slate-800 p-6 text-center">
             <p className="text-3xl font-bold">{rowName(current)}</p>
-            <p className="text-lg text-slate-400">{current.worker_no}</p>
+            <p className="text-xl text-slate-400">{current.worker_no}</p>
             <p className="text-6xl font-bold font-mono text-amber-300 my-4">
               {current.present ? `${current.kg ?? '?'} kg` : t('seeya.absent')}
             </p>
             {current.grade && <p className="text-2xl">{t('seeya.rowGrade', { grade: current.grade })}</p>}
-            {current.raw_text && <p className="text-base text-slate-400 mt-2">“{current.raw_text}”</p>}
+            {current.raw_text && <p className="text-xl text-slate-400 mt-2">“{current.raw_text}”</p>}
           </div>
           <div className="flex items-center gap-3">
             <p className="flex-1 text-3xl font-bold text-center">{t('seeya.isThisRight')}</p>

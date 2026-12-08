@@ -117,13 +117,13 @@ export function SeeyaPay({ onBack, fromPhoto }: { onBack: () => void; fromPhoto:
                 <div className="flex-1 min-w-0">
                   <p className="text-2xl font-semibold truncate">{line.name}</p>
                   <p className="text-3xl font-bold font-mono text-emerald-300">{formatRupees(line.net)}</p>
-                  {line.review && <p className="text-lg text-amber-300">⚠️ {t('seeya.needCheck', { count: 1 })}</p>}
+                  {line.review && <p className="text-xl text-amber-300">⚠️ {t('seeya.needCheck', { count: 1 })}</p>}
                 </div>
                 <SpeakButton text={t('seeya.payLine', { name: line.name, amount: spokenRupees(line.net, word) })} />
               </li>
             ))}
           </ul>
-          {!usePhoto && <p className="text-base text-slate-400 text-center mt-5">{t('seeya.demoNote')}</p>}
+          {!usePhoto && <p className="text-xl text-slate-400 text-center mt-5">{t('seeya.demoNote')}</p>}
         </>
       )}
     </Shell>

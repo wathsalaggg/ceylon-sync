@@ -93,7 +93,7 @@ export function SeeyaBusiness({ onBack }: { onBack: () => void }) {
               </ol>
             </section>
           )}
-          <p className="text-base text-slate-400 text-center">{t('seeya.demoNote')}</p>
+          <p className="text-xl text-slate-400 text-center">{t('seeya.demoNote')}</p>
         </div>
       )}
     </Shell>
