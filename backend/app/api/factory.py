@@ -103,7 +103,7 @@ async def check_factory_slip(
                 detail=f"Unsupported file type. Allowed extensions: {', '.join(sorted(ALLOWED_EXTENSIONS))}",
             )
 
-        image_bytes = await file.read()
+        image_bytes = await file.read(MAX_SLIP_SIZE_BYTES + 1)
         if not image_bytes:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,

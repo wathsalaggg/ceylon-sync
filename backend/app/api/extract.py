@@ -60,7 +60,7 @@ async def extract_checkroll(
 
     # 2. Read and validate size
     try:
-        content = await file.read()
+        content = await file.read(MAX_IMAGE_SIZE_BYTES + 1)
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,

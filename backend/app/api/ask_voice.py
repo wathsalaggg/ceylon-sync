@@ -30,7 +30,7 @@ async def ask_voice(
     and returns transcription, answer text, tool audit, and base64 WAV audio.
     """
     try:
-        content = await file.read()
+        content = await file.read(MAX_AUDIO_SIZE_BYTES + 1)
     except Exception as exc:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
