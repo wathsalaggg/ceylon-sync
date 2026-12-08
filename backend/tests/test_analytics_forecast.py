@@ -61,3 +61,12 @@ def test_demo_money_forecast_is_integer_cents() -> None:
     for s in (f.income_cents, f.costs_cents, f.left_over_cents):
         assert all(type(v) is int for v in (s.point, s.low, s.high))
     assert f.left_over_cents.point == f.income_cents.point - f.costs_cents.point
+
+
+def test_half_change_compares_daily_averages() -> None:
+    from app.core.analytics import _half_change_pct
+
+    # 3 equal days split 1 + 2: same daily yield means no change (was +100%).
+    assert _half_change_pct(20.0, 1, 40.0, 2) == 0.0
+    assert _half_change_pct(20.0, 1, 30.0, 1) == 50.0
+    assert _half_change_pct(0.0, 0, 30.0, 1) == 0.0

@@ -102,8 +102,19 @@ def tea_harvest_report(data: DemoEstateData) -> HarvestReport:
         attendance=attendance,
         first_half_kg=round(first, 1),
         second_half_kg=round(second, 1),
-        half_change_pct=round((second - first) * 100 / first, 1) if first else 0.0,
+        half_change_pct=_half_change_pct(first, half, second, len(dates) - half),
     )
+
+
+def _half_change_pct(first_kg: float, first_days: int, second_kg: float, second_days: int) -> float:
+    """% change in kg per harvest day from the first half of the month to the second.
+
+    Compares daily averages, so an odd number of harvest days doesn't favour the longer half.
+    """
+    if not first_days or not second_days or not first_kg:
+        return 0.0
+    first_avg = first_kg / first_days
+    return round((second_kg / second_days - first_avg) * 100 / first_avg, 1)
 
 
 def cinnamon_harvest_report(land: DemoCinnamonLand) -> CinnamonHarvest:
