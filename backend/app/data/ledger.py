@@ -1,5 +1,6 @@
 """Builds the demo cash-book ledger from the other fictional demo datasets."""
 
+import calendar
 import json
 from functools import lru_cache
 from pathlib import Path
@@ -13,7 +14,9 @@ _EXPENSES_PATH = Path(__file__).resolve().parent / "demo_expenses.json"
 
 
 def _month_end(month: str) -> str:
-    return f"{month}-31" if month.endswith(("-01", "-03", "-05", "-07", "-08", "-10", "-12")) else f"{month}-30"
+    """Return the last calendar day of a YYYY-MM month as YYYY-MM-DD."""
+    year, mon = (int(part) for part in month.split("-"))
+    return f"{month}-{calendar.monthrange(year, mon)[1]:02d}"
 
 
 @lru_cache(maxsize=1)

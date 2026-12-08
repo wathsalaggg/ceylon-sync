@@ -3,7 +3,7 @@
 from fastapi.testclient import TestClient
 
 from app.core.cashbook import LedgerEntry, money_flow
-from app.data.ledger import build_demo_ledger
+from app.data.ledger import _month_end, build_demo_ledger
 from app.main import app
 
 
@@ -46,3 +46,10 @@ def test_money_flow_endpoint() -> None:
     assert flow["receivable_cents"] > 0
     book = client.get("/api/demo/cashbook").json()
     assert len(book["entries"]) > 20
+
+
+def test_month_end_uses_real_last_day() -> None:
+    assert _month_end("2026-02") == "2026-02-28"
+    assert _month_end("2028-02") == "2028-02-29"
+    assert _month_end("2026-03") == "2026-03-31"
+    assert _month_end("2026-04") == "2026-04-30"
