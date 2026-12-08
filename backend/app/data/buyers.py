@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 _DEFAULT_PATH = Path(__file__).resolve().parent / "demo_buyers.json"
 
@@ -26,6 +26,12 @@ class Delivery(BaseModel):
     amount_cents: int = Field(ge=0)
     paid_cents: int = Field(default=0, ge=0)
     due_date: str
+
+    @model_validator(mode="after")
+    def _paid_not_more_than_amount(self) -> "Delivery":
+        if self.paid_cents > self.amount_cents:
+            raise ValueError("paid_cents cannot be more than amount_cents")
+        return self
 
 
 class Buyer(BaseModel):

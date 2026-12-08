@@ -3,6 +3,8 @@
 from datetime import date
 
 from fastapi.testclient import TestClient
+import pytest
+from pydantic import ValidationError
 
 from app.core.buyers_report import best_prices, summarise_buyer
 from app.data.buyers import Buyer, Delivery, PricePoint
@@ -86,3 +88,9 @@ def test_best_price_and_change() -> None:
     b = _buyer(buyer_id="B2", name="B2", price_history=[PricePoint(month="2026-03", grade="C5", price_cents_per_kg=1200)])
     assert summarise_buyer(a, date(2026, 4, 1)).price_change_pct == {"C5": 10.0}
     assert best_prices([a, b])[0].buyer_id == "B2"
+
+
+def test_delivery_rejects_overpayment() -> None:
+    with pytest.raises(ValidationError):
+        Delivery(date="2026-03-01", grade="C5", kg=1.0, price_cents_per_kg=100,
+                 amount_cents=100, paid_cents=150, due_date="2026-03-15")
