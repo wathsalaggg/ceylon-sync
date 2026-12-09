@@ -6,7 +6,8 @@ import type { ExtractedRow, ExtractionResponse, PayrollSummaryResponse } from '.
 import type { CinnamonPayrollResponse } from '../../types/business'
 import type { Crop, SeeyaPayroll } from './SeeyaPay'
 import { Icon } from '../kit/icons'
-import { Machine, Stencil, Tag } from '../kit/parts'
+import { Machine, Tag } from '../kit/parts'
+import { PHOTOS } from '../kit/photos'
 import { BigButton, ScreenHeader, Shell, SpeakButton, StatusLine } from './ui'
 
 type Step = 'crop' | 'camera' | 'reading' | 'review' | 'fix' | 'done' | 'error'
@@ -148,7 +149,15 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
 
       {step === 'crop' && (
         <div className="space-y-4">
-          <p className="font-display text-[1.75rem] font-bold leading-tight">{t('crop.choose')}</p>
+          {/* Small photo accent: fresh tea buds, so the screen says "picture" before any reading. */}
+          <div className="relative h-36 rounded-[1.75rem] overflow-hidden shadow-[var(--shadow-hard-sm)]" aria-hidden="true">
+            <img src={PHOTOS.teaBuds} alt="" className="absolute inset-0 w-full h-full object-cover" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[rgb(8_24_16/0.6)] to-transparent" />
+            <span className="absolute left-4 bottom-4 w-14 h-14 grid place-items-center rounded-2xl bg-signal text-machine">
+              <Icon name="camera" size={30} strokeWidth={2.2} />
+            </span>
+          </div>
+          <p className="text-[1.75rem] font-bold tracking-tight leading-tight pt-1">{t('crop.choose')}</p>
           {(['tea', 'cinnamon'] as const).map((c) => (
             <BigButton
               key={c}
@@ -166,21 +175,31 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
 
       {(step === 'camera' || step === 'reading') && (
         <div className="space-y-5">
-          <p className="font-display text-[1.75rem] font-bold leading-tight" aria-live="polite">
+          <p className="text-[1.75rem] font-bold tracking-tight leading-tight" aria-live="polite">
             {step === 'camera' ? t('seeya.photoTitle') : t('seeya.reading')}
           </p>
-          {/* Viewfinder over a ruled checkroll page. */}
-          <div className="relative ledger-sheet border-2 border-ink rounded-md h-56 overflow-hidden shadow-[var(--shadow-hard)]">
-            {['left-3 top-3 border-l-4 border-t-4', 'right-3 top-3 border-r-4 border-t-4', 'left-3 bottom-3 border-l-4 border-b-4', 'right-3 bottom-3 border-r-4 border-b-4'].map((c) => (
-              <span key={c} aria-hidden="true" className={`absolute w-8 h-8 border-ink ${c}`} />
+          {/* Viewfinder: deep green card with soft lime corner marks. */}
+          <div className="machine relative rounded-[2rem] h-64 overflow-hidden shadow-[var(--shadow-hard)]">
+            {[
+              'left-5 top-5 border-l-4 border-t-4 rounded-tl-2xl',
+              'right-5 top-5 border-r-4 border-t-4 rounded-tr-2xl',
+              'left-5 bottom-5 border-l-4 border-b-4 rounded-bl-2xl',
+              'right-5 bottom-5 border-r-4 border-b-4 rounded-br-2xl',
+            ].map((c) => (
+              <span key={c} aria-hidden="true" className={`absolute w-10 h-10 border-signal ${c}`} />
             ))}
-            <div className="absolute inset-0 grid place-items-center text-ink-2">
-              <Icon name="book" size={88} strokeWidth={1.6} />
+            <div className="absolute inset-0 grid place-items-center">
+              <span className="w-28 h-28 grid place-items-center rounded-full bg-white/10 text-white/85">
+                <Icon name="book" size={64} strokeWidth={1.6} />
+              </span>
             </div>
             {step === 'reading' && (
-              <div aria-hidden="true" className="scan-line absolute left-0 right-0 h-1 bg-signal shadow-[0_0_18px_4px_rgba(244,180,0,0.6)]" />
+              <div
+                aria-hidden="true"
+                className="scan-line absolute left-6 right-6 h-1 rounded-full bg-signal shadow-[0_0_20px_5px_rgb(190_230_80/0.55)]"
+              />
             )}
-            <span className="absolute left-14 bottom-3">
+            <span className="absolute left-1/2 -translate-x-1/2 bottom-6">
               <Tag tone={crop === 'tea' ? 'tea' : 'cinnamon'} icon={crop}>
                 {t(`crop.${crop}`)}
               </Tag>
@@ -200,7 +219,7 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
                   if (file) void read(file)
                 }}
               />
-              <BigButton icon="camera" label={t('seeya.takePhoto')} tone="tea" onClick={() => fileRef.current?.click()} />
+              <BigButton icon="camera" label={t('seeya.takePhoto')} tone="signal" onClick={() => fileRef.current?.click()} />
             </>
           )}
         </div>
@@ -208,28 +227,39 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
 
       {step === 'review' && current && (
         <div className="space-y-5">
-          {/* Row counter, like a machine tally. */}
+          {/* Progress through the rows that need a check. */}
           <div className="flex items-center gap-3">
-            <div className="flex-1 flex gap-1" aria-hidden="true">
+            <div className="flex-1 flex gap-1.5" aria-hidden="true">
               {queue.map((_, i) => (
-                <span key={i} className={`h-3 flex-1 rounded-[2px] border border-ink ${i < pos ? 'bg-tea' : i === pos ? 'bg-signal' : 'bg-paper-2'}`} />
+                <span
+                  key={i}
+                  className={`h-3 flex-1 rounded-full ${i < pos ? 'bg-tea' : i === pos ? 'bg-signal' : 'bg-paper-3'}`}
+                />
               ))}
             </div>
-            <span className="font-mono text-xl font-semibold tabular">{t('seeya.rowOf', { n: pos + 1, total: flaggedCount })}</span>
+            <span className="text-xl font-bold tabular text-ink-2">{t('seeya.rowOf', { n: pos + 1, total: flaggedCount })}</span>
           </div>
 
-          <div className="ledger-sheet border-2 border-ink rounded-md shadow-[var(--shadow-hard)] pl-14 pr-4 pt-3 pb-4">
-            <div className="flex items-start justify-between gap-2">
-              <p className="font-display text-[2rem] font-bold leading-tight">{rowName(current)}</p>
-              <span className="font-mono text-xl text-ink-2 mt-1.5">{current.worker_no}</span>
+          <div className="bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)] p-5">
+            <div className="flex items-center gap-4">
+              <span
+                aria-hidden="true"
+                className="w-14 h-14 shrink-0 grid place-items-center rounded-full bg-tea-2 text-tea text-2xl font-bold"
+              >
+                {rowName(current).trim().charAt(0).toUpperCase() || '?'}
+              </span>
+              <div className="flex-1 min-w-0">
+                <p className="text-[2rem] font-bold tracking-tight leading-tight text-ink">{rowName(current)}</p>
+                <p className="text-lg font-medium text-ink-3 tabular">{current.worker_no}</p>
+              </div>
             </div>
             {current.raw_text && (
-              <p className="mt-1 text-xl text-ink-2 italic">
+              <p className="mt-3 rounded-2xl bg-paper px-4 py-3 text-xl text-ink-2 italic">
                 <Icon name="note" size={18} className="inline -mt-1 mr-1.5 text-ink-3 not-italic" />“{current.raw_text}”
               </p>
             )}
             {current.has_correction && (
-              <div className="mt-2">
+              <div className="mt-3">
                 <Tag tone="alert" icon="warning">
                   {t('review.table.correction')}
                 </Tag>
@@ -237,23 +267,23 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
             )}
           </div>
 
-          <Machine className="px-5 py-5 text-center">
+          <Machine className="px-5 py-6 text-center">
             {current.present ? (
-              <p className="scale-digits text-6xl font-semibold text-signal">
+              <p className="scale-digits text-6xl font-bold text-signal">
                 {current.kg ?? '– – .–'}
-                <span className="text-2xl text-steel ml-2">kg</span>
+                <span className="text-2xl font-semibold text-steel ml-2">kg</span>
               </p>
             ) : (
-              <p className="font-display text-5xl font-bold uppercase text-[#ff9b8f] flex items-center justify-center gap-3">
+              <p className="text-5xl font-bold text-[#ffb3a9] flex items-center justify-center gap-3">
                 <Icon name="absent" size={44} />
                 {t('seeya.absent')}
               </p>
             )}
-            {current.grade && <p className="mt-2 font-display text-2xl text-paper">{t('seeya.rowGrade', { grade: current.grade })}</p>}
+            {current.grade && <p className="mt-2 text-2xl font-semibold text-white/90">{t('seeya.rowGrade', { grade: current.grade })}</p>}
           </Machine>
 
           <div className="flex items-center gap-3">
-            <p className="flex-1 font-display text-[2rem] font-bold">{t('seeya.isThisRight')}</p>
+            <p className="flex-1 text-[2rem] font-bold tracking-tight leading-tight">{t('seeya.isThisRight')}</p>
             <SpeakButton text={rowSay} />
           </div>
           <div className="grid grid-cols-2 gap-4">
@@ -268,13 +298,13 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
                   update({})
                 }
               }}
-              className="press min-h-32 rounded-md border-2 border-ink bg-tea text-paper shadow-[var(--shadow-hard)] grid place-items-center"
+              className="press min-h-36 rounded-[2rem] bg-tea text-white shadow-[var(--shadow-hard)] flex flex-col items-center justify-center gap-2"
               aria-label={t('seeya.yes')}
             >
-              <span className="stamp rounded-md px-5 py-2 flex flex-col items-center -rotate-3">
-                <Icon name="check" size={52} strokeWidth={3} />
-                <span className="font-stencil text-2xl tracking-[0.12em]">{t('seeya.yes')}</span>
+              <span className="w-16 h-16 grid place-items-center rounded-full bg-white/20">
+                <Icon name="check" size={44} strokeWidth={3} />
               </span>
+              <span className="text-2xl font-bold">{t('seeya.yes')}</span>
             </button>
             <button
               type="button"
@@ -283,13 +313,13 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
                 setGrade(current.grade ?? null)
                 setStep('fix')
               }}
-              className="press min-h-32 rounded-md border-2 border-ink bg-alert text-paper shadow-[var(--shadow-hard)] grid place-items-center"
+              className="press min-h-36 rounded-[2rem] bg-alert-2 text-alert border border-alert/25 shadow-[var(--shadow-hard)] flex flex-col items-center justify-center gap-2"
               aria-label={t('seeya.no')}
             >
-              <span className="stamp rounded-md px-5 py-2 flex flex-col items-center rotate-2">
-                <Icon name="cross" size={52} strokeWidth={3} />
-                <span className="font-stencil text-2xl tracking-[0.12em]">{t('seeya.no')}</span>
+              <span className="w-16 h-16 grid place-items-center rounded-full bg-alert text-white">
+                <Icon name="cross" size={44} strokeWidth={3} />
               </span>
+              <span className="text-2xl font-bold">{t('seeya.no')}</span>
             </button>
           </div>
         </div>
@@ -297,15 +327,13 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
 
       {step === 'fix' && current && (
         <div className="space-y-4">
-          <p className="font-display text-[1.75rem] font-bold leading-tight">
+          <p className="text-[1.75rem] font-bold tracking-tight leading-tight">
             {rowName(current)} · {t('seeya.whatKg')}
           </p>
-          <Machine className="px-5 py-4">
-            <div className="rounded-sm bg-black/55 border border-black px-4 py-2 shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)] text-right">
-              <span className="scale-digits text-6xl font-semibold text-signal">{typed || current.kg || '0'}</span>
-              <span className="scale-digits text-2xl text-steel ml-2">kg</span>
-            </div>
-          </Machine>
+          <div className="rounded-3xl bg-tea-2 border border-tea/20 px-6 py-5 text-right">
+            <span className="scale-digits text-6xl font-bold text-tea">{typed || current.kg || '0'}</span>
+            <span className="text-2xl font-semibold text-tea/70 ml-2">kg</span>
+          </div>
           {crop === 'cinnamon' && (
             <div role="radiogroup" className="grid grid-cols-4 gap-2">
               {GRADES.map((g) => (
@@ -315,8 +343,10 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
                   role="radio"
                   aria-checked={grade === g}
                   onClick={() => setGrade(g)}
-                  className={`min-h-14 rounded-md border-2 border-ink font-display text-2xl font-bold ${
-                    grade === g ? 'bg-cinnamon text-paper shadow-[inset_0_3px_0_rgba(0,0,0,0.25)]' : 'bg-[#fbf8f1] text-ink shadow-[var(--shadow-hard-sm)]'
+                  className={`press min-h-14 rounded-2xl text-2xl font-bold transition-colors ${
+                    grade === g
+                      ? 'bg-cinnamon text-white shadow-[var(--shadow-hard-sm)]'
+                      : 'bg-card border border-rule text-ink shadow-[var(--shadow-hard-sm)]'
                   }`}
                 >
                   {g}
@@ -330,8 +360,8 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
                 key={k}
                 type="button"
                 onClick={() => press(k)}
-                className={`press min-h-16 rounded-md border-2 border-ink shadow-[var(--shadow-hard-sm)] font-mono text-4xl font-semibold grid place-items-center ${
-                  k === '⌫' ? 'bg-paper-3 text-ink' : 'bg-[#fbf8f1] text-ink'
+                className={`press min-h-[4.5rem] rounded-2xl shadow-[var(--shadow-hard-sm)] text-4xl font-bold tabular grid place-items-center ${
+                  k === '⌫' ? 'bg-paper-2 border border-rule text-ink-2' : 'bg-card border border-rule text-ink'
                 }`}
                 aria-label={k === '⌫' ? t('seeya.clear') : k}
               >
@@ -343,7 +373,7 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
             <button
               type="button"
               onClick={() => update({ present: false, kg: null })}
-              className="press min-h-16 rounded-md border-2 border-ink bg-paper-2 text-ink shadow-[var(--shadow-hard-sm)] text-xl font-bold flex items-center justify-center gap-2"
+              className="press min-h-16 rounded-full bg-card border border-rule text-ink shadow-[var(--shadow-hard-sm)] text-xl font-bold flex items-center justify-center gap-2 px-4"
             >
               <Icon name="absent" size={26} />
               {t('seeya.markAbsent')}
@@ -356,7 +386,7 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
                 (typedKg != null && !Number.isFinite(typedKg)) ||
                 (crop === 'cinnamon' && !grade)
               }
-              className="press min-h-16 rounded-md border-2 border-ink bg-tea text-paper shadow-[var(--shadow-hard-sm)] text-2xl font-bold flex items-center justify-center gap-2 disabled:opacity-40"
+              className="press min-h-16 rounded-full bg-tea text-white shadow-[var(--shadow-hard-sm)] text-2xl font-bold flex items-center justify-center gap-2 px-4 disabled:opacity-40"
             >
               <Icon name="check" size={28} strokeWidth={3} />
               {t('seeya.save')}
@@ -367,15 +397,14 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
 
       {step === 'done' && (
         <div className="space-y-5">
-          <div className="ledger-sheet border-2 border-ink rounded-md shadow-[var(--shadow-hard)] py-8 grid place-items-center">
-            <span className="stamp rounded-md text-tea px-6 py-3 -rotate-6 flex items-center gap-3">
-              <Icon name="check" size={48} strokeWidth={3} />
-              <Stencil className="text-4xl">OK</Stencil>
+          <div className="bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)] px-5 py-8 flex flex-col items-center gap-4 text-center">
+            <span className="w-24 h-24 grid place-items-center rounded-full bg-tea text-white ring-8 ring-tea-2" aria-hidden="true">
+              <Icon name="check" size={52} strokeWidth={3} />
             </span>
+            <p className="text-[1.75rem] font-bold tracking-tight leading-tight text-ink">
+              {flaggedCount ? t('seeya.checkDone') : readSay}
+            </p>
           </div>
-          <p className="font-display text-[1.75rem] font-bold text-center leading-tight">
-            {flaggedCount ? t('seeya.checkDone') : readSay}
-          </p>
           <BigButton icon="payslip" label={t('seeya.seePay')} tone="signal" onClick={() => void makePayroll()} disabled={busy} />
           <BigButton icon="camera" label={t('seeya.again')} tone="ink" onClick={() => setStep('camera')} />
         </div>

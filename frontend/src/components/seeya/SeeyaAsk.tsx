@@ -5,7 +5,6 @@ import { useAutoSay, useLang } from '../../hooks/useLang'
 import { useSpeak } from '../../hooks/useSpeak'
 import type { AskVoiceResponse } from '../../types'
 import { Icon } from '../kit/icons'
-import { Caption } from '../kit/parts'
 import { ScreenHeader, Shell, SpeakButton, StatusLine } from './ui'
 
 type Phase = 'idle' | 'listening' | 'thinking' | 'answered' | 'error'
@@ -121,41 +120,42 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
     <Shell>
       <ScreenHeader title={t('seeya.askTitle')} onBack={onBack} sayText={answer || t('seeya.askTitle')} />
 
-      <div className="flex flex-col items-center gap-4 mb-7">
-        {/* The big mic is a round industrial push button in a square steel housing. */}
-        <div className="machine rounded-md border-2 border-ink p-5 shadow-[var(--shadow-hard)]">
-          <button
-            type="button"
-            onClick={() => void toggleMic()}
-            disabled={phase === 'thinking'}
-            aria-label={micLabel}
-            className={`w-40 h-40 rounded-full border-4 border-ink grid place-items-center transition active:scale-95 disabled:opacity-60 shadow-[inset_0_-8px_0_rgba(0,0,0,0.25),0_6px_0_#000] ${
-              phase === 'listening' ? 'bg-alert text-paper listen-ring' : 'bg-signal text-ink'
-            }`}
-          >
-            <Icon
-              name={phase === 'listening' ? 'stop' : phase === 'thinking' ? 'wait' : 'mic'}
-              size={72}
-              strokeWidth={2.2}
-              className={phase === 'thinking' ? 'animate-pulse' : ''}
-            />
-          </button>
-        </div>
-        <p className="font-display text-[1.75rem] font-bold text-center" aria-live="polite">
+      {/* The big push-to-talk button, centred on a deep green panel. */}
+      <div className="machine rounded-[2rem] px-5 pt-8 pb-6 mb-7 flex flex-col items-center gap-5 shadow-[var(--shadow-hard)]">
+        <button
+          type="button"
+          onClick={() => void toggleMic()}
+          disabled={phase === 'thinking'}
+          aria-label={micLabel}
+          className={`w-44 h-44 rounded-full grid place-items-center transition active:scale-95 disabled:opacity-60 ring-8 shadow-[0_12px_32px_-8px_rgb(0_0_0/0.5)] ${
+            phase === 'listening' ? 'bg-alert text-white ring-alert/25 listen-ring' : 'bg-signal text-machine ring-signal/20'
+          }`}
+        >
+          <Icon
+            name={phase === 'listening' ? 'stop' : phase === 'thinking' ? 'wait' : 'mic'}
+            size={76}
+            strokeWidth={2.2}
+            className={phase === 'thinking' ? 'animate-pulse' : ''}
+          />
+        </button>
+        <p className="text-[1.75rem] font-bold tracking-tight text-white text-center leading-tight" aria-live="polite">
           {micLabel}
         </p>
       </div>
 
       {question && (
-        <div className="mb-3 border-2 border-ink rounded-md bg-paper-2 px-4 py-3">
-          <Caption className="text-ink-3 block">{t('seeya.youAsked')}</Caption>
-          <p className="text-xl">{question}</p>
+        <div className="mb-3 rounded-2xl bg-paper-2 border border-rule px-5 py-4">
+          <p className="text-lg font-medium text-ink-3">{t('seeya.youAsked')}</p>
+          <p className="text-xl text-ink mt-0.5">{question}</p>
         </div>
       )}
       {phase === 'answered' && (
-        <div className="mb-6 border-2 border-ink rounded-md bg-tea-2 shadow-[var(--shadow-hard)] p-4 flex gap-3 items-start" aria-live="polite">
-          <p className="flex-1 text-2xl leading-relaxed">{answer}</p>
-          <SpeakButton text={answer} size="md" />
+        <div
+          className="mb-7 bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard)] p-5 flex gap-4 items-start"
+          aria-live="polite"
+        >
+          <p className="flex-1 text-2xl leading-relaxed text-ink">{answer}</p>
+          <SpeakButton text={answer} />
         </div>
       )}
       {phase === 'error' && (
@@ -164,7 +164,7 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
         </div>
       )}
 
-      <Caption className="block text-ink-2 mb-3 text-lg">{t('seeya.orTap')}</Caption>
+      <p className="text-xl font-semibold text-ink-2 mb-3">{t('seeya.orTap')}</p>
       <div className="space-y-3">
         {(['q1', 'q2', 'q3'] as const).map((q) => (
           <button
@@ -172,10 +172,12 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
             type="button"
             disabled={phase === 'thinking' || phase === 'listening'}
             onClick={() => void askText(t(`seeya.${q}`))}
-            className="press w-full min-h-16 rounded-md border-2 border-ink bg-[#fbf8f1] shadow-[var(--shadow-hard-sm)] px-4 py-3 text-left text-xl flex items-center gap-3 disabled:opacity-50"
+            className="press w-full min-h-20 rounded-3xl bg-card border border-rule shadow-[var(--shadow-hard-sm)] p-3 pr-4 text-left text-xl font-semibold text-ink flex items-center gap-4 disabled:opacity-50"
           >
-            <Icon name="question" size={28} className="text-sky shrink-0" />
-            {t(`seeya.${q}`)}
+            <span className="w-14 h-14 shrink-0 grid place-items-center rounded-2xl bg-sky-2 text-sky" aria-hidden="true">
+              <Icon name="question" size={30} strokeWidth={2.2} />
+            </span>
+            <span className="flex-1">{t(`seeya.${q}`)}</span>
           </button>
         ))}
       </div>

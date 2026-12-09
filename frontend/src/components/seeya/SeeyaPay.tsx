@@ -118,26 +118,34 @@ export function SeeyaPay({ onBack, fromPhoto }: { onBack: () => void; fromPhoto:
               }
             />
           </div>
-          <ol className="border-2 border-ink rounded-md overflow-hidden bg-[#f9f5ec] shadow-[var(--shadow-hard)]">
-            {lines.map((line, i) => (
-              <li key={line.id} className={`flex items-stretch ${i > 0 ? 'border-t border-rule' : ''}`}>
-                <span className="w-11 shrink-0 border-r-[1.5px] border-margin grid place-items-center font-mono text-lg text-ink-3 tabular">
-                  {String(i + 1).padStart(2, '0')}
+          <ol className="space-y-3">
+            {lines.map((line) => (
+              <li
+                key={line.id}
+                className={`flex items-center gap-3 p-4 rounded-3xl border shadow-[var(--shadow-hard-sm)] ${
+                  line.review ? 'bg-amber-2/60 border-amber/40' : 'bg-card border-rule'
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className="w-14 h-14 shrink-0 grid place-items-center rounded-full bg-tea-2 text-tea text-2xl font-bold"
+                >
+                  {line.name.trim().charAt(0).toUpperCase() || '?'}
                 </span>
-                <div className="flex-1 min-w-0 px-3 py-3">
-                  <p className="text-2xl font-semibold truncate">{line.name}</p>
-                  <p className="font-mono text-[1.7rem] font-semibold text-tea tabular leading-tight">{formatRupees(line.net)}</p>
+                <div className="flex-1 min-w-0">
+                  <p className="text-2xl font-semibold text-ink leading-tight">{line.name}</p>
+                  <p className="scale-digits text-[1.7rem] font-bold text-tea tabular leading-tight mt-0.5 whitespace-nowrap">
+                    {formatRupees(line.net)}
+                  </p>
                   {line.review && (
-                    <span className="mt-1 inline-block">
+                    <span className="mt-1.5 inline-block">
                       <Tag tone="alert" icon="warning">
                         {t('seeya.needCheck', { count: 1 })}
                       </Tag>
                     </span>
                   )}
                 </div>
-                <div className="pr-3 grid place-items-center">
-                  <SpeakButton size="md" text={t('seeya.payLine', { name: line.name, amount: spokenRupees(line.net, word) })} />
-                </div>
+                <SpeakButton text={t('seeya.payLine', { name: line.name, amount: spokenRupees(line.net, word) })} />
               </li>
             ))}
           </ol>
