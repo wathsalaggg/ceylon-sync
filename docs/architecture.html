@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1600px; height: 1100px; background: #f4f5f1; font-family: 'Plus Jakarta Sans', 'Noto Sans', system-ui, sans-serif; color: #12211a; padding: 44px 52px; }
+  h1 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; }
+  .sub { color: #4b5d52; font-size: 17px; margin-top: 6px; }
+  .grid { display: grid; grid-template-columns: 330px 1fr 380px; gap: 34px; margin-top: 30px; height: 900px; }
+  .col { display: flex; flex-direction: column; gap: 16px; }
+  .lane { font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #1d6b45; }
+  .box { background: #fff; border: 1.5px solid #e3e7e0; border-radius: 18px; padding: 16px 18px; box-shadow: 0 2px 6px rgba(15,42,29,.06); }
+  .box b { display: block; font-size: 17px; margin-bottom: 4px; }
+  .box span { font-size: 14px; color: #4b5d52; line-height: 1.4; display: block; }
+  .dark { background: #0f2a1d; border-color: #0f2a1d; color: #fff; }
+  .dark span { color: #cfe3d6; }
+  .dark b { color: #c9ef6a; }
+  .ai { background: #eef8dc; border-color: #c9ef6a; }
+  .ai b { color: #0f2a1d; }
+  .warn { background: #fff6e5; border-color: #f2c66d; }
+  .mid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .wide { grid-column: span 2; }
+  .arrow { font-size: 14px; font-weight: 700; color: #1d6b45; text-align: center; }
+  .legend { position: absolute; bottom: 36px; left: 52px; right: 52px; display: flex; gap: 26px; font-size: 14px; color: #4b5d52; align-items: center; }
+  .sw { display: inline-block; width: 16px; height: 16px; border-radius: 5px; vertical-align: -3px; margin-right: 7px; border: 1.5px solid #e3e7e0; }
+  .rule { background: #0f2a1d; color: #c9ef6a; border-radius: 999px; padding: 8px 16px; font-weight: 800; font-size: 14px; margin-left: auto; }
+</style></head>
+<body>
+  <h1>Ceylon Sync: architecture</h1>
+  <div class="sub">The AI reads and talks. Deterministic, tested code does all the maths (integer cents). People confirm anything uncertain.</div>
+  <div class="grid">
+    <div class="col">
+      <div class="lane">People and interface</div>
+      <div class="box"><b>Kangani / clerk</b><span>Photographs the paper checkroll page and the factory payment slip</span></div>
+      <div class="box"><b>Estate owner</b><span>Asks questions by voice in Sinhala, Tamil, Singlish or English</span></div>
+      <div class="box"><b>Worker</b><span>Hears their own payslip read aloud in Tamil or Sinhala</span></div>
+      <div class="box dark"><b>React web app (Vite, TypeScript)</b><span>Full mode: Snap &amp; Review, Payroll, Cinnamon, Business, Factory Check, Talk.<br>Simple mode for elders: 4 big buttons, everything can be read aloud.<br>i18next: Sinhala (default), Tamil, English.</span></div>
+      <div class="arrow">⇅ HTTPS JSON · audio upload · WebSocket</div>
+    </div>
+
+    <div class="col">
+      <div class="lane">FastAPI back end (Python 3.12)</div>
+      <div class="mid">
+        <div class="box"><b>/api/extract</b><span>Checkroll photo → rows with a confidence per row; flags low confidence, corrections and impossible values</span></div>
+        <div class="box"><b>/api/factory/check</b><span>Factory slip photo → delivered vs accepted kg, shortages and money lost</span></div>
+        <div class="box"><b>/api/payroll · /api/payslip/{n}/audio</b><span>Wages, EPF, ETF and advances; spoken payslip per worker</span></div>
+        <div class="box"><b>/api/ask · /api/ask/voice · /ws/live</b><span>Owner questions answered by an agent that calls data tools</span></div>
+        <div class="box"><b>/api/demo/* (money, buyers, harvest, forecast, insights)</b><span>Cash book, money flow, buyers, harvest analytics, forecast ranges</span></div>
+        <div class="box"><b>/api/speak</b><span>Any short UI text read aloud, cached on disk</span></div>
+        <div class="box dark wide"><b>app/core: deterministic engine (no AI)</b><span>wages.py · cinnamon.py · reconcile.py · cashbook.py · money.py · analytics.py · forecast.py · buyers_report.py. Integer cents only; per-estate rules; covered by pytest (146 tests).</span></div>
+        <div class="box warn wide"><b>Guards between the AI and the numbers</b><span>Confidence &lt; 0.85, crossed-out or impossible values → a person must confirm. Spoken payslip text is checked against the computed amounts, with a fixed template as fallback. Weekly insights may only use numbers that tools returned; code checks every number in the text.</span></div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="lane">Google AI (Vertex AI)</div>
+      <div class="box ai"><b>Gemini vision + structured output</b><span>Reads handwritten Sinhala/Tamil checkroll pages and factory slips into a strict JSON schema (gemini-4-neon)</span></div>
+      <div class="box ai"><b>Agent Development Kit (ADK)</b><span>"Talk to your estate" agent with 10 tools: top pluckers, worker totals, payroll, advances, block yield, money flow, buyers, forecast, cinnamon, harvest</span></div>
+      <div class="box ai"><b>Gemini (fast model)</b><span>Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts (gemini-3.8-flash)</span></div>
+      <div class="box ai"><b>Gemini text-to-speech</b><span>Payslips, answers and UI text spoken in Sinhala and Tamil (gemini-3.8-flash-tts)</span></div>
+      <div class="box ai"><b>Gemini Live API</b><span>Real-time voice proxy over WebSocket (built, off by default; push-to-talk is the demo path)</span></div>
+      <div class="box"><b>Data</b><span>Fictional demo estate JSON (tea + cinnamon). Credentials via Application Default Credentials; nothing secret in the browser.</span></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i class="sw" style="background:#0f2a1d;border-color:#0f2a1d"></i>Our code</span>
+    <span><i class="sw" style="background:#eef8dc;border-color:#c9ef6a"></i>Google AI</span>
+    <span><i class="sw" style="background:#fff6e5;border-color:#f2c66d"></i>Safety checks</span>
+    <span class="rule">AI reads and talks · code does the maths · people confirm</span>
+  </div>
+</body></html>
