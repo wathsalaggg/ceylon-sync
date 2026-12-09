@@ -29,4 +29,9 @@ void i18n
     },
   })
 
+// Keep <html lang> in step so screen readers and fonts use the right language.
+i18n.on('languageChanged', (lng) => {
+  document.documentElement.lang = lng.slice(0, 2)
+})
+
 export default i18n
