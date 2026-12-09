@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { AskVoiceResponse, ToolCallRecord } from '../types'
+import { Icon, type IconName } from './kit/icons'
+import { ActionButton, Caption, HazardBar, Machine, Stencil } from './kit/parts'
 
 export function TalkView() {
   const { t, i18n } = useTranslation()
@@ -163,170 +165,175 @@ export function TalkView() {
     }
   }
 
+  const statusLabel = isProcessing ? t('talk.processing') : isRecording ? t('talk.recording') : t('talk.recordButton')
+  const samples: { key: 'sampleQ1' | 'sampleQ2' | 'sampleQ3'; icon: IconName }[] = [
+    { key: 'sampleQ1', icon: 'tea' },
+    { key: 'sampleQ2', icon: 'coins' },
+    { key: 'sampleQ3', icon: 'trend' },
+  ]
+
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-8 w-full flex-1 flex flex-col items-center">
+    <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6">
       {/* Title */}
-      <div className="text-center mb-8">
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight flex items-center justify-center gap-3">
-          <span>🗣️</span>
-          <span>{t('talk.title')}</span>
+      <header>
+        <Stencil className="text-cinnamon">{t('nav.talk')}</Stencil>
+        <h1 className="mt-2 font-display font-extrabold uppercase leading-[0.95] text-4xl sm:text-5xl text-ink">
+          {t('talk.title')}
         </h1>
-        <p className="text-slate-300 mt-2 text-sm sm:text-base max-w-xl">
-          {t('talk.subtitle')}
-        </p>
-      </div>
+        <p className="text-ink-2 text-lg mt-2 max-w-3xl">{t('talk.subtitle')}</p>
+      </header>
 
       {errorMessage && (
-        <div className="w-full mb-6 p-4 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-sm text-center">
-          {errorMessage}
+        <div role="alert">
+          <HazardBar className="rounded-t-md border-2 border-b-0 border-ink" />
+          <p className="border-2 border-ink rounded-b-md bg-alert-2 text-alert font-semibold text-lg px-4 py-3 flex items-center gap-2">
+            <Icon name="warning" size={22} strokeWidth={2.4} className="shrink-0" />
+            {errorMessage}
+          </p>
         </div>
       )}
 
-      {/* Main Microphone Button */}
-      <div className="flex flex-col items-center justify-center my-6">
-        <button
-          type="button"
-          onClick={isRecording ? stopRecording : startRecording}
-          disabled={isProcessing}
-          aria-label={isRecording ? t('talk.recording') : t('talk.recordButton')}
-          className={`relative group w-32 h-32 sm:w-36 sm:h-36 rounded-full flex items-center justify-center cursor-pointer transition-all duration-300 shadow-2xl ${
-            isRecording
-              ? 'bg-rose-500 hover:bg-rose-600 animate-pulse ring-8 ring-rose-500/30'
-              : 'bg-gradient-to-tr from-emerald-600 to-teal-500 hover:scale-105 ring-8 ring-emerald-500/20 shadow-emerald-500/20'
-          }`}
-        >
-          <span className="text-4xl sm:text-5xl">{isRecording ? '⏹️' : '🎙️'}</span>
-        </button>
-
-        <span className="mt-4 text-sm sm:text-base font-semibold text-slate-200">
-          {isProcessing
-            ? t('talk.processing')
-            : isRecording
-            ? t('talk.recording')
-            : t('talk.recordButton')}
-        </span>
-      </div>
-
-      {/* Alternative Text Input */}
-      <form
-        onSubmit={(e) => {
-          e.preventDefault()
-          void handleSendText(typedQuestion)
-        }}
-        className="w-full max-w-2xl flex items-center gap-2 mb-8 bg-slate-900/80 p-2 rounded-2xl border border-emerald-900/50 shadow-lg"
-      >
-        <input
-          type="text"
-          value={typedQuestion}
-          onChange={(e) => setTypedQuestion(e.target.value)}
-          placeholder={t('talk.typePrompt')}
-          disabled={isProcessing}
-          className="flex-1 bg-transparent px-3 py-2 text-white placeholder-slate-500 text-xs sm:text-sm focus:outline-none"
-        />
-        <button
-          type="submit"
-          disabled={isProcessing || !typedQuestion.trim()}
-          className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:bg-slate-800 text-white font-medium text-xs sm:text-sm transition-colors cursor-pointer"
-        >
-          {t('talk.send')}
-        </button>
-      </form>
-
-      {/* Quick Sample Questions */}
-      <div className="w-full max-w-2xl mb-8 text-center">
-        <span className="text-xs text-slate-400 block mb-2 font-medium">
-          {t('talk.sampleQuestionsTitle')}
-        </span>
-        <div className="flex flex-wrap items-center justify-center gap-2">
-          <button
-            type="button"
-            onClick={() => void handleSendText(t('talk.sampleQ1'))}
-            className="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-emerald-300 border border-emerald-800/40 text-xs transition-colors cursor-pointer"
+      <div className="grid gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)] items-start">
+        {/* Voice console: a big round push button in a steel housing. */}
+        <Machine className="p-6 sm:p-8 flex flex-col items-center gap-5">
+          <Caption className="self-start text-steel flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className={`w-2.5 h-2.5 rounded-full border border-black ${
+                isRecording ? 'bg-alert' : isProcessing ? 'bg-signal animate-pulse' : 'bg-tea'
+              }`}
+            />
+            {t('talk.title')}
+          </Caption>
+          <div className="rounded-full p-3 bg-black/50 border-2 border-black shadow-[inset_0_3px_10px_rgba(0,0,0,0.7)]">
+            <button
+              type="button"
+              onClick={isRecording ? stopRecording : startRecording}
+              disabled={isProcessing}
+              aria-label={isRecording ? t('talk.recording') : t('talk.recordButton')}
+              className={`w-36 h-36 sm:w-40 sm:h-40 rounded-full border-4 border-ink grid place-items-center cursor-pointer transition active:scale-95 disabled:opacity-60 disabled:cursor-wait shadow-[inset_0_-8px_0_rgba(0,0,0,0.25),0_6px_0_#000] ${
+                isRecording ? 'bg-alert text-paper listen-ring' : 'bg-signal text-ink'
+              }`}
+            >
+              <Icon
+                name={isRecording ? 'stop' : isProcessing ? 'wait' : 'mic'}
+                size={68}
+                strokeWidth={2.2}
+                className={isProcessing ? 'animate-pulse' : ''}
+              />
+            </button>
+          </div>
+          <p
+            className="w-full rounded-sm bg-black/55 border border-black px-3 py-2 text-center font-display font-bold uppercase tracking-[0.06em] text-xl text-signal shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)]"
+            aria-live="polite"
           >
-            🍃 {t('talk.sampleQ1')}
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleSendText(t('talk.sampleQ2'))}
-            className="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-emerald-300 border border-emerald-800/40 text-xs transition-colors cursor-pointer"
-          >
-            💰 {t('talk.sampleQ2')}
-          </button>
-          <button
-            type="button"
-            onClick={() => void handleSendText(t('talk.sampleQ3'))}
-            className="px-3 py-1.5 rounded-lg bg-slate-800/80 hover:bg-slate-700 text-emerald-300 border border-emerald-800/40 text-xs transition-colors cursor-pointer"
-          >
-            📈 {t('talk.sampleQ3')}
-          </button>
-        </div>
-      </div>
+            {statusLabel}
+          </p>
 
-      {/* Answer & Transparency Display */}
-      {answer && (
-        <div className="w-full max-w-3xl space-y-6">
-          {/* Transcript / User Question */}
-          {transcript && (
-            <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 text-xs sm:text-sm">
-              <span className="text-slate-400 font-semibold block mb-1">
-                🗣️ {t('talk.transcriptLabel')}:
-              </span>
-              <p className="text-slate-200 italic">"{transcript}"</p>
-            </div>
-          )}
+          {/* Alternative Text Input */}
+          <form
+            onSubmit={(e) => {
+              e.preventDefault()
+              void handleSendText(typedQuestion)
+            }}
+            className="w-full flex flex-col gap-2"
+          >
+            <label className="flex-1 flex items-center gap-2 min-h-12 rounded-md border-2 border-black bg-[#fbf8f1] px-3 shadow-[inset_0_2px_4px_rgba(0,0,0,0.25)] focus-within:outline-3 focus-within:outline-signal focus-within:outline-offset-2">
+              <Icon name="keyboard" size={22} className="text-ink-3 shrink-0" />
+              <span className="sr-only">{t('talk.typePrompt')}</span>
+              <input
+                type="text"
+                value={typedQuestion}
+                onChange={(e) => setTypedQuestion(e.target.value)}
+                placeholder={t('talk.typePrompt')}
+                disabled={isProcessing}
+                className="flex-1 min-w-0 bg-transparent py-2 text-ink placeholder:text-ink-3 text-lg focus:outline-none"
+              />
+            </label>
+            <ActionButton type="submit" tone="signal" icon="question" disabled={isProcessing || !typedQuestion.trim()}>
+              {t('talk.send')}
+            </ActionButton>
+          </form>
+        </Machine>
 
-          {/* Assistant Answer */}
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-emerald-950/40 to-slate-900/80 border border-emerald-600/40 shadow-xl backdrop-blur-md">
-            <div className="flex items-center justify-between gap-4 mb-3">
-              <span className="font-bold text-emerald-400 text-sm sm:text-base flex items-center gap-2">
-                <span>🤖</span>
-                <span>{t('talk.answerLabel')}</span>
-              </span>
-              {audioB64 && (
+        <div className="space-y-6 min-w-0">
+          {/* Quick Sample Questions */}
+          <section>
+            <Caption className="block text-ink-2 mb-3 text-lg">{t('talk.sampleQuestionsTitle')}</Caption>
+            <div className="grid gap-3">
+              {samples.map(({ key, icon }) => (
                 <button
+                  key={key}
                   type="button"
-                  onClick={() => playAudioB64(audioB64)}
-                  className="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium flex items-center gap-1.5 shadow cursor-pointer"
+                  onClick={() => void handleSendText(t(`talk.${key}`))}
+                  className="press w-full min-h-14 rounded-md border-2 border-ink bg-[#fbf8f1] shadow-[var(--shadow-hard-sm)] px-4 py-3 text-left text-lg flex items-center gap-3 hover:bg-paper-2 cursor-pointer"
                 >
-                  <span>🔊</span>
-                  <span>{t('talk.playAgain')}</span>
+                  <Icon name={icon} size={24} strokeWidth={2.2} className="text-tea shrink-0" />
+                  {t(`talk.${key}`)}
                 </button>
+              ))}
+            </div>
+          </section>
+
+          {/* Answer & Transparency Display */}
+          {answer && (
+            <div className="space-y-6">
+              {/* Transcript / User Question */}
+              {transcript && (
+                <div className="border-2 border-ink rounded-md bg-paper-2 px-4 py-3">
+                  <Caption className="text-ink-3 block">{t('talk.transcriptLabel')}</Caption>
+                  <p className="text-xl text-ink">{transcript}</p>
+                </div>
+              )}
+
+              {/* Assistant Answer */}
+              <section
+                className="border-2 border-ink rounded-md bg-[#fbf8f1] shadow-[var(--shadow-hard)] overflow-hidden"
+                aria-live="polite"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b-2 border-ink bg-tea-2">
+                  <h2 className="font-display font-bold uppercase tracking-[0.04em] text-2xl flex items-center gap-3 text-ink">
+                    <span className="w-11 h-11 grid place-items-center rounded-md border-2 border-ink bg-tea text-paper">
+                      <Icon name="speaker" size={24} strokeWidth={2.2} />
+                    </span>
+                    {t('talk.answerLabel')}
+                  </h2>
+                  {audioB64 && (
+                    <ActionButton tone="paper" icon="play" onClick={() => playAudioB64(audioB64)}>
+                      {t('talk.playAgain')}
+                    </ActionButton>
+                  )}
+                </div>
+                <div className="p-4 sm:p-5 text-xl leading-relaxed text-ink whitespace-pre-line">{answer}</div>
+              </section>
+
+              {/* Tool Transparency Audit: a machine log of the code that produced the numbers. */}
+              {toolCalls.length > 0 && (
+                <Machine className="p-4 sm:p-5">
+                  <Caption className="flex items-center gap-2 text-signal mb-3 px-2">
+                    <Icon name="cog" size={20} strokeWidth={2.4} />
+                    {t('talk.toolCallsTitle')}
+                  </Caption>
+                  <ol className="rounded-sm bg-black/55 border border-black shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)] font-mono text-sm divide-y divide-machine-3">
+                    {toolCalls.map((tc, idx) => (
+                      <li key={idx} className="px-3 py-3">
+                        <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                          <span className="text-steel tabular">{String(idx + 1).padStart(2, '0')}</span>
+                          <span className="text-signal font-semibold">&gt; {tc.name}()</span>
+                          <span className="text-steel break-all">{JSON.stringify(tc.args)}</span>
+                        </div>
+                        <pre className="mt-2 overflow-x-auto text-[0.8rem] leading-snug text-[#9fe0a8] pl-6 border-l-2 border-machine-3">
+                          {JSON.stringify(tc.result, null, 2)}
+                        </pre>
+                      </li>
+                    ))}
+                  </ol>
+                </Machine>
               )}
             </div>
-            <div className="text-slate-100 text-sm sm:text-base leading-relaxed whitespace-pre-line">
-              {answer}
-            </div>
-          </div>
-
-          {/* Tool Transparency Audit */}
-          {toolCalls.length > 0 && (
-            <div className="p-5 rounded-2xl bg-slate-900/70 border border-emerald-900/50 text-xs">
-              <span className="font-bold text-emerald-300 block mb-3 text-sm flex items-center gap-2">
-                <span>🔍</span>
-                <span>{t('talk.toolCallsTitle')}</span>
-              </span>
-              <div className="space-y-3">
-                {toolCalls.map((tc, idx) => (
-                  <div
-                    key={idx}
-                    className="p-3 rounded-xl bg-slate-950/60 border border-slate-800 font-mono"
-                  >
-                    <div className="flex items-center justify-between text-emerald-400 font-semibold mb-1">
-                      <span>⚙️ {tc.name}()</span>
-                      <span className="text-slate-400 text-[10px]">
-                        {JSON.stringify(tc.args)}
-                      </span>
-                    </div>
-                    <pre className="text-slate-300 overflow-x-auto text-[11px] p-2 bg-slate-900/80 rounded mt-1">
-                      {JSON.stringify(tc.result, null, 2)}
-                    </pre>
-                  </div>
-                ))}
-              </div>
-            </div>
           )}
         </div>
-      )}
+      </div>
     </div>
   )
 }
