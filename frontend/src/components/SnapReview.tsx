@@ -5,7 +5,8 @@ import { getJSON, postJSON } from '../api'
 import type { ExtractedRow, ExtractionResponse, PayrollSummaryResponse } from '../types'
 import type { CinnamonPayrollResponse } from '../types/business'
 import { Icon } from './kit/icons'
-import { ActionButton, Caption, CropSwitch, HazardBar, Machine, Stencil, Tag, UnitReadout } from './kit/parts'
+import { ActionButton, CropSwitch, IconPlate, Machine, Page, PhotoBanner, Tag, UnitReadout } from './kit/parts'
+import { PHOTOS } from './kit/photos'
 
 interface SnapReviewProps {
   onPayrollCalculated: (payroll: PayrollSummaryResponse) => void
@@ -185,22 +186,23 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
     { value: 'cinnamon' as const, label: t('crop.cinnamon'), icon: 'cinnamon' as const, tone: 'cinnamon' as const },
   ]
 
-  return (
-    <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6">
-      {/* Header */}
-      <header>
-        <Stencil className="text-ink-2">{t(`crop.${crop}`)}</Stencil>
-        <h1 className="mt-2 font-display font-extrabold uppercase text-4xl sm:text-5xl leading-none text-ink flex items-center gap-3">
-          <Icon name="camera" size={40} strokeWidth={2.2} />
-          <span>{t('review.title')}</span>
-        </h1>
-        <p className="mt-2 text-ink-2 text-base sm:text-lg max-w-3xl">{t('review.subtitle')}</p>
-      </header>
 
-      {/* Scanner bed: crop switch, upload, sample */}
-      <section className="border-2 border-ink rounded-md bg-[#fbf8f1] shadow-[var(--shadow-hard)] p-4 sm:p-6 space-y-5">
+  const inputClass =
+    'h-11 rounded-xl border border-rule bg-white px-3 text-ink outline-none focus:border-tea focus:ring-4 focus:ring-tea/15'
+
+  return (
+    <Page>
+      <PhotoBanner
+        photo="teaLeaves"
+        eyebrow={t(`crop.${crop}`)}
+        title={t('review.title')}
+        subtitle={t('review.subtitle')}
+      />
+
+      {/* Upload card: crop switch, drop zone, sample */}
+      <section className="bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)] p-4 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <Caption className="text-ink-2">{t('crop.choose')}</Caption>
+          <span className="text-ink-2 font-medium">{t('crop.choose')}</span>
           <div className="sm:w-96">
             <CropSwitch value={crop} options={cropOptions} onChange={setCrop} label={t('crop.choose')} />
           </div>
@@ -214,24 +216,26 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
             disabled={isExtracting}
             className="peer sr-only"
           />
-          <div className="relative ledger-sheet overflow-hidden rounded-md border-2 border-dashed border-ink pl-14 pr-4 py-6 sm:py-8 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 group-hover:bg-paper-2 peer-focus-visible:outline-3 peer-focus-visible:outline-signal peer-focus-visible:outline-offset-2 peer-disabled:cursor-wait">
-            {['left-2 top-2 border-l-4 border-t-4', 'right-2 top-2 border-r-4 border-t-4', 'left-2 bottom-2 border-l-4 border-b-4', 'right-2 bottom-2 border-r-4 border-b-4'].map((c) => (
-              <span key={c} aria-hidden="true" className={`absolute w-6 h-6 border-ink ${c}`} />
-            ))}
-            <span className="relative w-16 h-16 shrink-0 grid place-items-center rounded-md border-2 border-ink bg-ink text-paper shadow-[var(--shadow-hard-sm)]">
-              <Icon name={isExtracting ? 'wait' : 'camera'} size={34} strokeWidth={2.2} />
+          <div className="relative overflow-hidden rounded-3xl border-2 border-dashed border-tea/35 bg-tea-2/40 px-5 py-8 sm:px-8 sm:py-10 flex flex-col sm:flex-row items-center gap-5 sm:gap-6 transition-colors group-hover:bg-tea-2/70 group-hover:border-tea/60 peer-focus-visible:outline-3 peer-focus-visible:outline-tea peer-focus-visible:outline-offset-2 peer-disabled:cursor-wait">
+            <span className="relative w-16 h-16 sm:w-20 sm:h-20 shrink-0 grid place-items-center rounded-2xl bg-tea text-white shadow-[var(--shadow-hard-sm)]">
+              <Icon name={isExtracting ? 'wait' : 'camera'} size={34} strokeWidth={2} />
             </span>
             <span className="relative flex-1 text-center sm:text-left">
-              <span className="flex items-center justify-center sm:justify-start gap-2 font-display font-bold uppercase tracking-[0.06em] text-xl sm:text-2xl text-ink">
-                <Icon name="upload" size={22} strokeWidth={2.4} />
+              <span className="flex items-center justify-center sm:justify-start gap-2 font-bold tracking-tight text-xl sm:text-2xl text-ink">
+                <Icon name="upload" size={22} strokeWidth={2.2} className="text-tea" />
                 {t('review.uploadPrompt')}
               </span>
               <span className="block mt-1 text-sm sm:text-base text-ink-2">{t('review.dragDrop')}</span>
             </span>
+            <img
+              src={crop === 'tea' ? PHOTOS.teaBuds : PHOTOS.cinnamonBundle}
+              alt=""
+              className="relative hidden md:block w-28 h-28 rounded-2xl object-cover shadow-[var(--shadow-hard-sm)] rotate-3"
+            />
             {isExtracting && (
               <span
                 aria-hidden="true"
-                className="scan-line absolute left-0 right-0 h-1 bg-signal shadow-[0_0_18px_4px_rgba(244,180,0,0.6)]"
+                className="scan-line absolute left-0 right-0 h-0.5 bg-signal shadow-[0_0_16px_4px_rgba(201,239,106,0.55)]"
               />
             )}
           </div>
@@ -240,8 +244,8 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div aria-live="polite" className="min-h-6">
             {isExtracting && (
-              <span className="inline-flex items-center gap-2 font-display font-semibold uppercase tracking-[0.06em] text-ink animate-pulse">
-                <Icon name="wait" size={20} strokeWidth={2.4} />
+              <span className="inline-flex items-center gap-2 rounded-full bg-tea-2 text-tea px-3 py-1.5 font-semibold animate-pulse">
+                <Icon name="wait" size={18} strokeWidth={2.2} />
                 {t('review.extracting')}
               </span>
             )}
@@ -252,46 +256,40 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
         </div>
 
         {errorMessage && (
-          <div role="alert" className="rounded-md border-2 border-ink overflow-hidden">
-            <HazardBar />
-            <div className="bg-alert-2 text-ink px-4 py-3 flex items-start gap-2">
-              <Icon name="warning" size={22} strokeWidth={2.4} className="text-alert shrink-0 mt-0.5" />
-              <span>{errorMessage}</span>
-            </div>
+          <div role="alert" className="rounded-2xl bg-alert-2 text-alert px-4 py-3 flex items-start gap-2 font-medium">
+            <Icon name="warning" size={20} strokeWidth={2.2} className="shrink-0 mt-0.5" />
+            <span>{errorMessage}</span>
           </div>
         )}
       </section>
 
       {/* Review counters */}
       {rows.length > 0 && (
-        <div className="grid grid-cols-1 md:grid-cols-[auto_auto_1fr] gap-4 items-stretch">
+        <div className="grid grid-cols-2 md:grid-cols-[auto_auto_1fr] gap-4 items-stretch">
           <UnitReadout value={String(rows.length)} unit="" label={t('review.totalExtracted')} />
           <UnitReadout value={String(pendingCount)} unit="" label={t('review.flaggedCount')} />
           {pendingCount > 0 ? (
-            <div className="rounded-md border-2 border-ink overflow-hidden self-stretch flex flex-col">
-              <HazardBar />
-              <div className="flex-1 bg-alert-2 text-ink px-4 py-3 flex items-center gap-2 font-medium">
-                <Icon name="warning" size={22} strokeWidth={2.4} className="text-alert shrink-0" />
-                {t('review.pendingReviewNotice', { count: pendingCount })}
-              </div>
+            <div className="col-span-2 md:col-span-1 rounded-2xl bg-amber-2 text-amber px-4 py-3 flex items-center gap-3 font-semibold">
+              <Icon name="warning" size={22} strokeWidth={2.2} className="shrink-0" />
+              {t('review.pendingReviewNotice', { count: pendingCount })}
             </div>
           ) : (
-            <div className="rounded-md border-2 border-ink bg-tea-2 text-ink px-4 py-3 flex items-center gap-2 font-medium">
-              <Icon name="check" size={22} strokeWidth={2.8} className="text-tea shrink-0" />
+            <div className="col-span-2 md:col-span-1 rounded-2xl bg-tea-2 text-tea px-4 py-3 flex items-center gap-3 font-semibold">
+              <Icon name="check" size={22} strokeWidth={2.6} className="shrink-0" />
               {t('review.allReviewedNotice')}
             </div>
           )}
         </div>
       )}
 
-      {/* Ledger review sheet */}
+      {/* Extracted rows */}
       {rows.length > 0 ? (
-        <div className="overflow-x-auto rounded-md border-2 border-ink bg-[#f9f5ec] shadow-[var(--shadow-hard)]">
+        <div className="overflow-x-auto bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)]">
           <table className="w-full text-left border-collapse text-sm">
             <thead>
-              <tr className="border-b-2 border-ink bg-paper-2 text-ink">
-                <th scope="col" className="w-11 px-2 py-2.5 border-r-[1.5px] border-margin text-center">
-                  <Caption className="text-ink-3 text-[0.8rem]">#</Caption>
+              <tr className="border-b border-rule text-ink-3 text-sm font-medium">
+                <th scope="col" className="w-11 pl-4 pr-2 py-3 text-center font-medium">
+                  #
                 </th>
                 {[
                   ['workerNo', ''],
@@ -304,13 +302,13 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
                   ['status', ''],
                   ['actions', 'text-center'],
                 ].map(([key, align]) => (
-                  <th key={key} scope="col" className={`px-3 py-2.5 whitespace-nowrap ${align}`}>
-                    <Caption className="text-[0.85rem]">{t(`review.table.${key}`)}</Caption>
+                  <th key={key} scope="col" className={`px-3 py-3 font-medium whitespace-nowrap ${align}`}>
+                    {t(`review.table.${key}`)}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-rule">
               {rows.map((row, index) => {
                 const isPending = row.needs_review && !row.is_resolved
                 const pct = Math.round(row.confidence * 100)
@@ -318,27 +316,32 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
                 return (
                   <tr
                     key={`${row.worker_no}-${row.date}-${index}`}
-                    className={`border-t border-rule ${isPending ? 'bg-signal/20' : 'hover:bg-paper-2/60'}`}
+                    className={`transition-colors ${isPending ? 'bg-amber-2/60' : 'hover:bg-paper'}`}
                   >
-                    {/* Line number in the margin */}
-                    <td className="px-2 py-2 border-r-[1.5px] border-margin text-center font-mono tabular text-ink-3">
-                      {index + 1}
-                    </td>
+                    <td className="pl-4 pr-2 py-2.5 text-center tabular text-ink-3">{index + 1}</td>
 
                     {/* Worker No */}
-                    <td className="px-3 py-2 font-mono tabular font-semibold text-ink whitespace-nowrap">
-                      {row.worker_no}
+                    <td className="px-3 py-2.5 whitespace-nowrap">
+                      <span className="inline-flex items-center gap-2">
+                        <span
+                          aria-hidden="true"
+                          className="w-8 h-8 shrink-0 grid place-items-center rounded-full bg-tea-2 text-tea text-xs font-bold"
+                        >
+                          {row.name.trim().charAt(0) || '?'}
+                        </span>
+                        <span className="tabular font-semibold text-ink">{row.worker_no}</span>
+                      </span>
                     </td>
 
                     {/* Name (editable) */}
-                    <td className="px-3 py-2">
+                    <td className="px-3 py-2.5">
                       <div className="flex items-center gap-1.5">
                         <input
                           type="text"
                           value={row.name}
                           aria-label={t('review.table.name')}
                           onChange={(e) => handleCellChange(index, 'name', e.target.value)}
-                          className="min-h-11 w-40 rounded-sm border-[1.5px] border-ink-3 bg-[#fbf8f1] px-2 text-ink focus:border-ink"
+                          className={`${inputClass} w-44`}
                         />
                         {row.grade && (
                           <span title={t('review.gradeTitle', { grade: row.grade })}>
@@ -349,31 +352,31 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
                     </td>
 
                     {/* Date (editable) */}
-                    <td className="px-3 py-2">
+                    <td className="px-3 py-2.5">
                       <input
                         type="text"
                         value={row.date}
                         aria-label={t('review.table.date')}
                         onChange={(e) => handleCellChange(index, 'date', e.target.value)}
-                        className="min-h-11 w-32 rounded-sm border-[1.5px] border-ink-3 bg-[#fbf8f1] px-2 font-mono tabular text-ink focus:border-ink"
+                        className={`${inputClass} w-32 tabular`}
                       />
                     </td>
 
                     {/* Present (toggle) */}
-                    <td className="px-3 py-2 text-center">
+                    <td className="px-3 py-2.5 text-center">
                       <label className="inline-grid place-items-center min-w-11 min-h-11 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={row.present}
                           aria-label={t('review.table.present')}
                           onChange={(e) => handleCellChange(index, 'present', e.target.checked)}
-                          className="w-5 h-5 accent-tea cursor-pointer"
+                          className="w-5 h-5 rounded accent-tea cursor-pointer"
                         />
                       </label>
                     </td>
 
-                    {/* Kg (flagged cells get a signal border) */}
-                    <td className="px-3 py-2">
+                    {/* Kg (flagged cells get an amber ring) */}
+                    <td className="px-3 py-2.5">
                       <div className="relative group/tip flex items-center gap-1.5">
                         <input
                           type="number"
@@ -388,10 +391,10 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
                               e.target.value === '' ? null : parseFloat(e.target.value)
                             )
                           }
-                          className={`min-h-11 w-24 rounded-sm px-2 font-mono tabular font-semibold text-right text-ink ${
+                          className={`h-11 w-24 rounded-xl px-3 tabular font-bold text-right text-ink outline-none focus:ring-4 ${
                             isPending
-                              ? 'border-2 border-ink bg-signal/40'
-                              : 'border-[1.5px] border-ink-3 bg-[#fbf8f1] focus:border-ink'
+                              ? 'border border-amber bg-white ring-2 ring-amber/30 focus:ring-amber/30'
+                              : 'border border-rule bg-white focus:border-tea focus:ring-tea/15'
                           }`}
                         />
                         {row.has_correction && (
@@ -402,54 +405,57 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
                           </span>
                         )}
                         {row.review_reasons.length > 0 && (
-                          <div className="hidden group-hover/tip:block group-focus-within/tip:block absolute z-20 bottom-full left-0 mb-1.5 w-64 rounded-md border-2 border-ink bg-[#fbf8f1] shadow-[var(--shadow-hard-sm)] overflow-hidden text-sm text-ink">
-                            <HazardBar className="h-1.5" />
-                            <div className="p-2">
-                              <Caption className="block text-alert text-[0.85rem] mb-0.5">
-                                {t('review.table.reasons')}
-                              </Caption>
-                              <ul className="list-disc pl-4 space-y-0.5">
-                                {row.review_reasons.map((r, i) => (
-                                  <li key={i}>{r}</li>
-                                ))}
-                              </ul>
-                            </div>
+                          <div className="hidden group-hover/tip:block group-focus-within/tip:block absolute z-20 bottom-full left-0 mb-2 w-64 rounded-2xl border border-rule bg-card shadow-[var(--shadow-lift)] p-3 text-sm text-ink">
+                            <span className="flex items-center gap-1.5 text-amber font-semibold mb-1">
+                              <Icon name="warning" size={14} strokeWidth={2.4} />
+                              {t('review.table.reasons')}
+                            </span>
+                            <ul className="list-disc pl-4 space-y-0.5 text-ink-2">
+                              {row.review_reasons.map((r, i) => (
+                                <li key={i}>{r}</li>
+                              ))}
+                            </ul>
                           </div>
                         )}
                       </div>
                     </td>
 
                     {/* Confidence meter */}
-                    <td className="px-3 py-2">
-                      <div className="flex items-center gap-2">
+                    <td className="px-3 py-2.5">
+                      <div className="flex items-center gap-2.5">
                         <span
                           role="meter"
                           aria-label={t('review.table.confidence')}
                           aria-valuemin={0}
                           aria-valuemax={100}
                           aria-valuenow={pct}
-                          className="relative block w-16 h-3 rounded-[2px] border-[1.5px] border-ink bg-paper-2 overflow-hidden"
+                          className="relative block w-20 h-1.5 rounded-full bg-paper-3 overflow-hidden"
                         >
                           <span
-                            className={`absolute inset-y-0 left-0 ${low ? 'bg-signal' : 'bg-tea'}`}
+                            className={`absolute inset-y-0 left-0 rounded-full ${low ? 'bg-amber' : 'bg-tea'}`}
                             style={{ width: `${pct}%` }}
                           />
                         </span>
-                        <span className={`font-mono tabular text-sm ${low ? 'font-bold text-alert' : 'text-ink'}`}>
+                        <span className={`tabular text-sm font-semibold ${low ? 'text-amber' : 'text-ink-2'}`}>
                           {pct}%
                         </span>
                       </div>
                     </td>
 
                     {/* Raw Text */}
-                    <td className="px-3 py-2 font-mono text-xs text-ink-2 truncate max-w-[160px]" title={row.raw_text}>
-                      {row.raw_text}
+                    <td className="px-3 py-2.5 max-w-[180px]">
+                      <span
+                        className="block truncate rounded-lg bg-paper-2 px-2 py-1 text-xs text-ink-2"
+                        title={row.raw_text}
+                      >
+                        {row.raw_text}
+                      </span>
                     </td>
 
                     {/* Review Status */}
-                    <td className="px-3 py-2 whitespace-nowrap">
+                    <td className="px-3 py-2.5 whitespace-nowrap">
                       {isPending ? (
-                        <Tag tone="alert" icon="warning">
+                        <Tag tone="signal" icon="warning">
                           {t('review.table.needsReview')}
                         </Tag>
                       ) : (
@@ -460,23 +466,25 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
                     </td>
 
                     {/* Resolve toggle */}
-                    <td className="px-3 py-2 text-center">
+                    <td className="px-3 py-2.5 pr-4 text-center">
                       {row.needs_review && (
                         <button
                           type="button"
                           onClick={() => toggleResolved(index)}
                           aria-pressed={row.is_resolved}
-                          className={`press inline-flex items-center justify-center gap-1.5 min-h-11 px-3 rounded-sm border-2 border-ink shadow-[var(--shadow-hard-sm)] font-display font-bold uppercase tracking-[0.06em] whitespace-nowrap cursor-pointer ${
-                            row.is_resolved ? 'bg-tea text-paper' : 'bg-signal text-ink'
+                          className={`press inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-full font-semibold whitespace-nowrap cursor-pointer transition-colors ${
+                            row.is_resolved
+                              ? 'bg-tea text-white shadow-[var(--shadow-hard-sm)]'
+                              : 'bg-card text-ink border border-rule hover:bg-paper-2'
                           }`}
                         >
                           <span
                             aria-hidden="true"
-                            className={`grid place-items-center w-5 h-5 rounded-[2px] border-2 ${
-                              row.is_resolved ? 'border-paper' : 'border-ink bg-[#fbf8f1]'
+                            className={`grid place-items-center w-5 h-5 rounded-full ${
+                              row.is_resolved ? 'bg-white/20' : 'border-2 border-ink-3'
                             }`}
                           >
-                            {row.is_resolved && <Icon name="check" size={14} strokeWidth={3} />}
+                            {row.is_resolved && <Icon name="check" size={13} strokeWidth={3} />}
                           </span>
                           {t('review.table.reviewed')}
                         </button>
@@ -489,36 +497,41 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
           </table>
         </div>
       ) : (
-        <div className="ledger-sheet rounded-md border-2 border-dashed border-ink-3 pl-14 pr-6 py-12 text-center text-ink-2">
-          <Icon name="ledger" size={40} strokeWidth={1.8} className="mx-auto mb-3 text-ink-3" />
-          <p className="text-base sm:text-lg">{t('review.noData')}</p>
+        <div className="bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)] overflow-hidden grid sm:grid-cols-[1fr_14rem]">
+          <div className="px-6 py-10 sm:py-12 flex flex-col items-center sm:items-start text-center sm:text-left gap-3 text-ink-2">
+            <IconPlate name="ledger" tone="tea" />
+            <p className="text-base sm:text-lg max-w-md">{t('review.noData')}</p>
+          </div>
+          <img src={PHOTOS.teaBuds} alt="" className="hidden sm:block w-full h-full object-cover" />
         </div>
       )}
 
-      {/* Confirm panel */}
+      {/* Confirm bar */}
       {rows.length > 0 && (
-        <Machine className="px-6 py-5">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div className="text-sm sm:text-base text-steel">
-              {!canConfirm && (
-                <span className="inline-flex items-center gap-2">
-                  <Icon name="stop" size={18} className="text-signal" />
-                  {t('review.confirmDisabled')}
-                </span>
-              )}
+        <div className="sticky bottom-4 z-30">
+          <Machine className="px-5 sm:px-6 py-4 shadow-[var(--shadow-lift)]">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="flex items-center gap-3 text-sm sm:text-base text-steel">
+                {!canConfirm && (
+                  <span className="inline-flex items-center gap-2">
+                    <Icon name="stop" size={18} className="text-signal" />
+                    {t('review.confirmDisabled')}
+                  </span>
+                )}
+              </div>
+              <ActionButton
+                tone="signal"
+                icon={isSending ? 'wait' : 'scale'}
+                onClick={handleConfirmAndSend}
+                disabled={!canConfirm}
+                className="w-full sm:w-auto px-7 min-h-14 text-lg"
+              >
+                {isSending ? t('review.processing') : t('review.confirmButton')}
+              </ActionButton>
             </div>
-            <ActionButton
-              tone="signal"
-              icon={isSending ? 'wait' : 'scale'}
-              onClick={handleConfirmAndSend}
-              disabled={!canConfirm}
-              className="w-full sm:w-auto px-6 min-h-14 text-xl"
-            >
-              {isSending ? t('review.processing') : t('review.confirmButton')}
-            </ActionButton>
-          </div>
-        </Machine>
+          </Machine>
+        </div>
       )}
-    </div>
+    </Page>
   )
 }
