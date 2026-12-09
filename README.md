@@ -1,121 +1,165 @@
 # Ceylon Sync
 
-**Voice-first AI estate office for Sri Lankan tea estates, built with Gemini.**
-Photograph the paper checkroll book, run payroll, let every worker hear their payslip in Tamil or Sinhala, and ask your estate questions by voice.
+**A voice-first AI estate office for small Sri Lankan tea and cinnamon growers, built with Gemini.**
+Photograph the handwritten checkroll book, run payroll in seconds, let every worker hear their own payslip in Tamil or Sinhala, and ask your estate questions out loud.
 
-> Status: **in development** for DevFest Sri Lanka 2026, AI Kasthiram (Track 4: Future of Work).
-> Features below marked ⏳ are planned and not built yet.
+> DevFest Sri Lanka 2026 · AI Kasthiram · Track 4: Future of Work · Team Zen
+>
+> 🎬 **Demo video:** _link to be added_ · 🏗️ [Architecture](docs/ARCHITECTURE.md) · 🛡️ [Responsible AI](docs/RESPONSIBLE_AI.md) · 📊 [Evaluation](docs/EVALUATION.md)
+
+![Ceylon Sync home](docs/screenshots/home.jpg)
 
 ## The problem
 
-On small and medium tea estates, a kangani (field supervisor) writes each worker's daily attendance and plucked kilograms (දළු) by hand in a paper checkroll book. Then:
+On small and medium tea estates, a kangani (field supervisor) writes each worker's attendance and plucked kilograms (දළු) by hand in a paper checkroll book. Then:
 
-- A clerk spends days each month working out wages, advances and EPF/ETF with a calculator.
-- Workers often can't read or check their payslips.
-- Owners have no easy way to check that the tea factory paid for every kilogram delivered.
+- A clerk spends days each month working out wages, over-kilo pay, advances, EPF and ETF with a calculator.
+- Many workers can't read their payslip, so they can't check it.
+- Owners have no quick way to see whether the tea factory paid for every kilogram that left the estate.
 
-The 2026 multi-part estate wage and mandatory electronic ETF payments make mistakes more costly. Existing estate software expects people to type data in or buy new hardware. Ceylon Sync keeps the paper book people already use.
+The 2026 multi-part estate wage and electronic ETF payments make mistakes more costly. Existing estate software expects someone to type everything in, or to buy new hardware. **Ceylon Sync keeps the paper book people already use** and adds an AI office on top of it.
 
 ## What it does
 
 | | Feature | Status |
 |---|---|---|
-| 📸 | **Snap the book.** Gemini vision reads a handwritten Sinhala/Tamil checkroll page into structured rows. Every cell has a confidence score, and unclear cells are highlighted for a person to confirm. | ⏳ |
-| 🧮 | **Payroll.** A deterministic, unit-tested wage engine works out day rate, over-kilo pay, allowances, advances, EPF (8% / 12%) and ETF (3%) in integer cents. | ⏳ |
-| 🔊 | **Spoken payslips.** Each worker hears their own pay explained in Tamil or Sinhala using Gemini text-to-speech. | ⏳ |
-| 🗣️ | **Talk to your estate.** The owner asks in Sinhala, Tamil or Singlish ("who plucked the most this month?"). A Gemini Live API and ADK agent answers using backend tools, so the numbers come from data and not from the model. | ⏳ |
-| 🏭 | **Factory check.** Photograph the factory payment slip, and Ceylon Sync flags kilograms that weren't paid for. | ⏳ |
+| 📸 | **Snap the book.** Gemini reads a handwritten Sinhala or Tamil checkroll page into rows (worker, present, kg, cinnamon grade). Each row gets a confidence score. Rows with low confidence, crossed-out numbers or impossible values are highlighted, and a person must confirm them before payroll. | ✅ Built (3 real test pages, 22/22 rows correct, see [Evaluation](docs/EVALUATION.md)) |
+| 🧮 | **Payroll in integer cents.** A deterministic wage engine (no AI) works out day pay, over-kilo pay, allowances, advances, EPF 8% / 12% and ETF 3%. | ✅ Built and unit-tested |
+| 🔊 | **Spoken payslips.** Each worker hears their own pay explained in Tamil or Sinhala (Gemini text-to-speech). The spoken text is checked against the computed amounts; if it doesn't match, a fixed template is used instead. | ✅ Built |
+| 🗣️ | **Talk to your estate.** The owner asks by voice in Sinhala, Tamil, Singlish or English ("who plucked the most this month?"). An ADK agent answers by calling 10 data tools, so the numbers come from code, not from the model. The app shows which tools were used. | ✅ Built (push-to-talk). A Gemini Live API real-time path is built but off by default. |
+| 🏭 | **Factory check.** Photograph the factory payment slip. Ceylon Sync compares what the estate delivered with what the factory accepted and shows the unpaid kilograms and the money lost. | ✅ Built |
+| 🌿 | **Tea and cinnamon.** Cinnamon peelers are paid by grade (Alba, C5, H1, M5…); the cinnamon engine and screens handle grades and unpriced grades. | ✅ Built |
+| 💰 | **Business view.** Cash book, "money in → money out → left over", buyers and overdue payments, harvest by block and worker, and a next-month forecast shown as a range. | ✅ Built (fictional demo data) |
+| 💡 | **3 things to know this week.** Gemini writes three short insights, but only from numbers the tools returned. Code checks every number in the text. | ✅ Built |
+| 👵 | **Simple mode for elders.** The default: four big photo buttons, a language chosen once on the first screen, and every screen can be read aloud. | ✅ Built |
+| 📱 | Offline PWA, consent and settings screens, audit trail, cloud deployment | ⏳ Next (see [What's next](#whats-next)) |
 
-## Responsible AI
+### Screenshots
 
-- **The AI reads and talks; code does the maths.** Wages, EPF, ETF and totals come only from deterministic, tested code.
-- **People confirm.** Low-confidence extractions (below 0.85) must be confirmed before they're saved.
-- **Nothing irreversible without explicit confirmation**, and the app never handles passwords.
-- **Privacy:** minimal worker data, consent screens in line with Sri Lanka's PDPA, and secrets kept out of the repo.
-- **Fairness:** workers can hear and understand their own pay in their own language.
+| Snap & Review | Payroll |
+|---|---|
+| ![Snap and review](docs/screenshots/snap.jpg) | ![Payroll](docs/screenshots/payroll.jpg) |
+| **Factory Check** | **Talk to your estate** |
+| ![Factory check](docs/screenshots/factory.jpg) | ![Talk to estate](docs/screenshots/talk.jpg) |
+| **Business** | **Cinnamon** |
+| ![Business](docs/screenshots/business.jpg) | ![Cinnamon](docs/screenshots/cinnamon.jpg) |
+
+<p align="center"><img src="docs/screenshots/simple-home.jpg" alt="Simple mode on a phone" width="300"></p>
+
+## How Google AI is used
+
+| Google AI product | What it does in Ceylon Sync |
+|---|---|
+| **Gemini API on Vertex AI**, vision + structured output (`gemini-4-neon`) | Reads handwritten checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark for each row |
+| **Agent Development Kit (ADK)** | The "Talk to your estate" agent. It has 10 tools (worker totals, top pluckers, block yield, payroll, advances, cinnamon, money flow, buyers, harvest, forecast) and is told never to invent a number |
+| **Gemini** (`gemini-3.8-flash`) | Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts |
+| **Gemini text-to-speech** (`gemini-3.8-flash-tts`) | Speaks payslips, answers and UI text in Sinhala and Tamil |
+| **Gemini Live API** (`gemini-live-2.5-flash-native-audio`) | Real-time voice over a WebSocket proxy (`/ws/live`), off by default (`LIVE_ENABLED=false`) |
+
+All model names live in [`backend/app/ai/models.py`](backend/app/ai/models.py).
+
+## Architecture
+
+![Architecture](docs/architecture.png)
+
+**The AI reads and talks; code does the maths; people confirm.** More detail in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Responsible AI (short version)
+
+- **No AI maths.** Wages, EPF, ETF, totals and forecasts come only from tested code in `backend/app/core`, in integer cents.
+- **People confirm.** Confidence below 0.85, crossed-out numbers, missing kg for a present worker and impossible weights are all flagged for a person.
+- **Numbers in AI text are checked.** Spoken payslips and weekly insights may only use numbers the code produced.
+- **Privacy.** Demo data is fictional; credentials stay on the server (Application Default Credentials); no secrets in the browser or the repo.
+
+Full write-up, including known limitations: [docs/RESPONSIBLE_AI.md](docs/RESPONSIBLE_AI.md).
 
 ## Tech stack
 
 | Part | Choice |
 |---|---|
-| AI | Gemini API (vision, structured output, TTS), Gemini Live API, Agent Development Kit (ADK) |
-| Backend | Python 3.12, FastAPI, pydantic, pytest |
-| Frontend | React, Vite, TypeScript, Tailwind CSS, i18next (සිංහල / தமிழ் / English), Noto Sans fonts |
-| Data and hosting | Supabase (Postgres), Google Cloud Run, Firebase Hosting (planned) |
+| AI | Gemini on Vertex AI (vision, structured output, TTS), Agent Development Kit, Gemini Live API |
+| Back end | Python 3.12, FastAPI, pydantic v2, pytest (146 tests) |
+| Front end | React 19, Vite, TypeScript (strict), Tailwind CSS v4, i18next (සිංහල / தமிழ் / English), Plus Jakarta Sans + Noto Sans Sinhala / Tamil |
+| Data | Fictional demo estate (tea and cinnamon) in JSON |
 
-## Project layout (planned)
+## Project layout
 
 ```
-backend/    FastAPI app, wage engine (app/core), Gemini integrations (app/ai), scripts, tests
-frontend/   React app with Sinhala, Tamil and English UI
-docs/       Project brief and decision log
+backend/
+  app/core/   deterministic engine: wages, cinnamon, factory reconcile, cash book, analytics, forecast (no AI)
+  app/ai/     Gemini vision, ADK agent and tools, payslip voice, weekly insights, model names
+  app/api/    FastAPI routes (HTTP + WebSocket)
+  app/data/   fictional demo estate data
+  samples/    handwritten test pages with ground truth
+  tests/      pytest suite
+frontend/     React app (simple mode + full mode), si / ta / en
+docs/         architecture, responsible AI, evaluation, decisions, demo script
 ```
 
 ## Running it locally
 
-### 1. Prerequisites & Google Cloud ADC Authentication
-- Python 3.12+
-- Node.js 20+ & npm
-- Google Cloud CLI (`gcloud`) authenticated for Application Default Credentials (ADC):
+### 1. Prerequisites
+- Python 3.12+, Node.js 20+
+- A Google Cloud project with the Vertex AI API enabled (and billing on), and the `gcloud` CLI:
   ```bash
   gcloud auth application-default login
   ```
 
-### 2. Environment Configuration
-Copy `.env.example` to `.env` in the repository root and set your project ID (never commit `.env`):
+### 2. Configuration
 ```bash
-cp .env.example .env
+cp .env.example .env     # never commit .env
 ```
-Ensure `.env` contains:
+Set at least:
 ```ini
 GOOGLE_GENAI_USE_VERTEXAI=true
 GOOGLE_CLOUD_PROJECT=your-gcp-project-id
 GOOGLE_CLOUD_LOCATION=global
+# Optional: LIVE_ENABLED=true turns on the Gemini Live API WebSocket
 ```
 
-### 3. Backend Setup & Run
+### 3. Back end
 ```bash
 cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-
-# Run test suite
-pytest
-
-# Start FastAPI server
+pytest                      # 146 tests, no network needed
 uvicorn app.main:app --reload
 ```
-The health check is accessible at `http://127.0.0.1:8000/health`.
+Health check: http://127.0.0.1:8000/health · API docs: http://127.0.0.1:8000/docs
 
-### 4. Feasibility Extraction (Checkroll Vision)
-Place checkroll photos in `backend/samples/` and run:
-```bash
-cd backend
-source .venv/bin/activate
-python scripts/feasibility_extract.py samples/checkroll1.jpg [samples/checkroll2.jpg ...]
-```
-The output JSON will be printed with summary statistics and saved as `<image>.extract.json`.
-
-### 5. Frontend Setup & Run
+### 4. Front end
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-Open `http://localhost:5173`. The hello page supports dynamic switching between Sinhala (සිංහල), Tamil (தமிழ்), and English. Build for production with:
+Open http://localhost:5173 and choose a language. The app opens in **simple mode**; press **Full mode** to see every screen. Payroll, Cinnamon, Business and Factory Check have "Load demo" buttons, so you can look around without Google Cloud. Reading photos and voice need Gemini.
+
+### 5. Try the checkroll reader on the sample pages
 ```bash
-npm run build
+cd backend && source .venv/bin/activate
+python scripts/feasibility_extract.py samples/tea_page1.jpg samples/tea_page2.jpg samples/cinnamon_page1.jpg
 ```
+Each result is saved as `<image>.extract.json` next to the photo, and can be compared with `<name>.truth.json`.
 
-## How it is built
+## What's next
 
-- **AI tools used during development:** Google Antigravity, Gemini CLI, Gemini (via Vertex AI), Claude Code. The full list will be in the hackathon submission.
-- **Built during the hackathon:** all code in this repository, including the deterministic wage engine, which is written from a written spec of the wage rules.
+- Test with real kangani handwriting on several estates, and have Tamil and Sinhala readers check every name and spoken payslip.
+- Offline phone app (PWA) that queues photos when there's no signal.
+- Consent screen, per-estate settings and an audit trail (photo, AI value, confirmed value) for every confirmed row.
+- Deploy on Cloud Run + Firebase Hosting, and send payslips as SMS or WhatsApp voice notes.
+- More crops (rubber, coconut) and export to EPF/ETF filing formats.
+
+## How it was built
+
+- **AI tools used while building:** Google Antigravity, Gemini CLI, Gemini on Vertex AI, Claude Code. They helped write code, tests and docs; the team wrote the wage rules spec, reviewed the changes and tested the app.
+- All code in this repository was written during the hackathon. The wage engine was written from a written spec of the wage rules (see [docs/DECISIONS.md](docs/DECISIONS.md)).
+- Photos: [Unsplash](https://unsplash.com/license), credited in [`frontend/public/photos/CREDITS.md`](frontend/public/photos/CREDITS.md).
 
 ## Team
 
-Team **Zen**: Wathsala Gamarachchi and Dilsara Gamarachchi.
+Team **Zen**: Wathsala Gamarachchi, Dilsara Gamarachchi and Kasun Vithanage.
 
 ## License
 

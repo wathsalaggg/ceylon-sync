@@ -57,11 +57,11 @@ He speaks, taps big pictures, and listens. He never has to type.
 - [ ] **`backend/eval/eval_extraction.py`:** compares `<image>.extract.json` with `backend/samples/<name>.truth.json` (the format is already there). It reports per-field accuracy (worker_no, name, present, kg, grade), % flagged, **% wrong-but-confident** (confidence ≥ 0.85 and wrong) and whether every `expect_flag` row was flagged.
 - [ ] **`backend/eval/eval_agent.py`:** 20 questions (si, ta, Singlish/Tanglish, English, including cinnamon and money questions) with the expected tool and numbers from the demo data. Mocked by default, with a `--live` flag for a human to run.
 - [ ] **`docs/EVALUATION.md`:** method plus empty results tables (a human fills them in from the live runs).
-- [ ] **`docs/RESPONSIBLE_AI.md`:** human-in-the-loop, AI never calculates, consent (Sri Lanka PDPA), data minimisation, limitations (handwriting, dialects), bias checks across Sinhala and Tamil, and what is not automated.
+- [x] **`docs/RESPONSIBLE_AI.md`:** human-in-the-loop, AI never calculates, consent (Sri Lanka PDPA), data minimisation, limitations (handwriting, dialects), bias checks across Sinhala and Tamil, and what is not automated.
 - [ ] **Consent screen + settings screen + audit trail** (Task J): source image, AI value and confirmed value for every confirmed row.
 - [ ] **Deploy readiness (Task M), no deploying:** backend Dockerfile (port 8080), `.dockerignore`, `firebase.json` with an `/api` rewrite to Cloud Run, and `docs/DEPLOY.md`.
-- [ ] **`docs/ARCHITECTURE.md`** with a mermaid diagram, and **`docs/DEMO_SCRIPT.md`**, a 3-minute video script: the problem → the grandpa snaps the book → review → pay plus spoken payslip → asks by voice → money flow and forecast → factory or buyer check → Responsible AI.
-- [ ] **README:** an updated feature table (built vs planned), tea plus cinnamon, Seeya mode, screenshots placeholders, and how to run.
+- [x] **`docs/ARCHITECTURE.md`** with a mermaid diagram, and **`docs/DEMO_SCRIPT.md`**, a 3-minute video script: the problem → the grandpa snaps the book → review → pay plus spoken payslip → asks by voice → money flow and forecast → factory or buyer check → Responsible AI.
+- [x] **README:** an updated feature table (built vs planned), tea plus cinnamon, Seeya mode, screenshots placeholders, and how to run.
 
 ## P6: keep improving (loop until time is up)
 - [ ] Raise test coverage on untested paths, fix bugs found, check accessibility, proofread si/ta/en strings, and list doubtful translations in `docs/TRANSLATION_REVIEW.md`.
