@@ -6,7 +6,7 @@ import type { ExtractedRow, ExtractionResponse, PayrollSummaryResponse } from '.
 import type { CinnamonPayrollResponse } from '../../types/business'
 import type { Crop, SeeyaPayroll } from './SeeyaPay'
 import { Icon } from '../kit/icons'
-import { Caption, Machine, Stencil, Tag } from '../kit/parts'
+import { Machine, Stencil, Tag } from '../kit/parts'
 import { BigButton, ScreenHeader, Shell, SpeakButton, StatusLine } from './ui'
 
 type Step = 'crop' | 'camera' | 'reading' | 'review' | 'fix' | 'done' | 'error'
