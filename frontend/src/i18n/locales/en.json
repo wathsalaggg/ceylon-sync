@@ -32,7 +32,7 @@
     "voiceTitle": "Spoken Payslips",
     "voiceDesc": "Clear audio payslip breakdown in Tamil & Sinhala",
     "liveTitle": "Talk to Your Estate",
-    "liveDesc": "Voice operational queries via Gemini Live + ADK"
+    "liveDesc": "Voice operational queries via Gemini + ADK"
   },
   "review": {
     "title": "Checkroll Review",
