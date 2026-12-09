@@ -2,7 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getJSON } from '../api'
 import { useSpeak } from '../hooks/useSpeak'
-import { formatRupees } from '../utils/money'
+import { formatRupees, rupeeParts } from '../utils/money'
 import type {
   BuyersResponse,
   HarvestReport,
@@ -12,7 +12,7 @@ import type {
   SeriesForecast,
 } from '../types/business'
 import { Icon, type IconName } from './kit/icons'
-import { Caption, HazardBar, RupeeReadout, Stencil, Tag } from './kit/parts'
+import { Caption, IconPlate, Page, PhotoBanner, RupeeReadout, Sheet, Tag } from './kit/parts'
 
 interface BusinessData {
   flow: MoneyFlow
@@ -21,40 +21,71 @@ interface BusinessData {
   forecast: MonthForecast
 }
 
-/** Ruled paper lines every 2.5rem, for chart backgrounds. */
-const RULED = {
+/** Light gridlines every 2.5rem, for chart backgrounds. */
+const GRID = {
   backgroundImage:
     'repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.5rem - 1px), var(--color-rule) calc(2.5rem - 1px), var(--color-rule) 2.5rem)',
 }
 
-/** Paper card with a condensed uppercase title strip. */
-function Card({ title, icon, children, aside }: { title: string; icon: IconName; children: ReactNode; aside?: ReactNode }) {
+/** White dashboard card with an icon plate and a title row. */
+function Card({
+  title,
+  icon,
+  tone = 'tea',
+  children,
+  aside,
+}: {
+  title: string
+  icon: IconName
+  tone?: 'tea' | 'cinnamon' | 'sky' | 'signal' | 'ink'
+  children: ReactNode
+  aside?: ReactNode
+}) {
   return (
-    <section className="border-2 border-ink rounded-md bg-[#fbf8f1] shadow-[var(--shadow-hard)] overflow-hidden">
-      <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5 border-b-2 border-ink bg-paper-2">
-        <h2 className="font-display font-bold uppercase tracking-[0.04em] text-2xl leading-tight flex items-center gap-2">
-          <Icon name={icon} size={24} strokeWidth={2.2} />
+    <Sheet as="section" className="p-5 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <h2 className="flex items-center gap-3 text-xl font-bold tracking-tight leading-tight text-ink">
+          <IconPlate name={icon} tone={tone} size="md" />
           {title}
         </h2>
         {aside}
       </div>
-      <div className="p-4 sm:p-5">{children}</div>
-    </section>
+      {children}
+    </Sheet>
   )
 }
 
-/** One flow category per ruled line: label, amount and a share bar. */
+/** White KPI tile: label, icon plate and a big amount. */
+function StatCard({ label, cents, icon, tone }: { label: string; cents: number; icon: IconName; tone: 'tea' | 'alert' }) {
+  const { sign, rupees, cents: cc } = rupeeParts(cents)
+  return (
+    <Sheet className="px-6 pt-5 pb-6">
+      <div className="flex items-center justify-between gap-3">
+        <Caption className="text-ink-3">{label}</Caption>
+        <IconPlate name={icon} tone={tone} size="md" />
+      </div>
+      <p className={`scale-digits mt-2 leading-none text-3xl sm:text-[2.2rem] whitespace-nowrap ${tone === 'alert' ? 'text-alert' : 'text-ink'}`}>
+        <span className="text-[0.5em] font-semibold text-ink-3 mr-1 align-[0.35em]">Rs</span>
+        {sign}
+        {rupees}
+        <span className="text-[0.5em] align-[0.6em] text-ink-3">.{cc}</span>
+      </p>
+    </Sheet>
+  )
+}
+
+/** One flow category: label, amount and a rounded share bar. */
 function FlowBars({ lines, total, tone }: { lines: MoneyFlow['money_in']; total: number; tone: string }) {
   return (
-    <ul className="bg-[#f9f5ec] border-2 border-ink rounded-sm">
+    <ul className="space-y-3.5">
       {lines.map((line) => (
-        <li key={line.category} className="px-3 py-2 border-t border-rule first:border-t-0">
-          <div className="flex justify-between gap-3">
+        <li key={line.category}>
+          <div className="flex justify-between gap-3 text-[0.95rem]">
             <span className="capitalize text-ink-2">{line.category}</span>
-            <span className="font-mono tabular text-ink whitespace-nowrap">{line.amount_display}</span>
+            <span className="tabular font-bold text-ink whitespace-nowrap">{line.amount_display}</span>
           </div>
-          <div className="mt-1 h-2.5 border border-ink bg-paper-2" aria-hidden="true">
-            <div className={`h-full ${tone}`} style={{ width: `${total ? (line.amount_cents * 100) / total : 0}%` }} />
+          <div className="mt-1.5 h-2 rounded-full bg-paper-2 overflow-hidden" aria-hidden="true">
+            <div className={`h-full rounded-full ${tone}`} style={{ width: `${total ? (line.amount_cents * 100) / total : 0}%` }} />
           </div>
         </li>
       ))}
@@ -62,7 +93,7 @@ function FlowBars({ lines, total, tone }: { lines: MoneyFlow['money_in']; total:
   )
 }
 
-/** Forecast range bar: the yellow band is low..high, the ink tick is the likely value. */
+/** Forecast as a range: low to high in words, a soft band, and a tick at the likely value. */
 function RangeRow({ label, f, money }: { label: string; f: SeriesForecast; money?: boolean }) {
   const { t } = useTranslation()
   const fmt = (v: number) => (money ? formatRupees(Math.round(v)) : `${v.toLocaleString('en-US')} kg`)
@@ -71,21 +102,29 @@ function RangeRow({ label, f, money }: { label: string; f: SeriesForecast; money
   const highPct = Math.max(lowPct, (f.high * 100) / top)
   const pointPct = Math.max(0, (f.point * 100) / top)
   return (
-    <li className="px-3 py-3 border-t border-rule first:border-t-0">
-      <div className="flex justify-between items-baseline gap-3 mb-2">
-        <Caption className="text-ink-2">{label}</Caption>
-        <span className="font-mono tabular font-semibold text-ink whitespace-nowrap">{fmt(f.point)}</span>
+    <li className="py-4 first:pt-0 last:pb-0">
+      <div className="flex flex-wrap justify-between items-baseline gap-x-3 gap-y-1 mb-2.5">
+        <span className="font-semibold text-ink">{label}</span>
+        <span className="tabular font-bold text-ink whitespace-nowrap">
+          {fmt(f.low)} <span className="text-ink-3 font-medium">–</span> {fmt(f.high)}
+        </span>
       </div>
-      <div className="relative h-5 border-2 border-ink rounded-sm bg-paper-2" aria-hidden="true">
+      <div className="relative h-3 rounded-full bg-paper-2" aria-hidden="true">
         <div
-          className="absolute inset-y-0 bg-signal border-x-2 border-ink"
+          className="absolute inset-y-0 rounded-full bg-signal"
           style={{ left: `${lowPct}%`, width: `${highPct - lowPct}%` }}
         />
-        <div className="absolute -inset-y-1 w-1 bg-ink" style={{ left: `calc(${pointPct}% - 2px)` }} />
+        <div
+          className="absolute -inset-y-1 w-1.5 rounded-full bg-tea ring-2 ring-white"
+          style={{ left: `calc(${pointPct}% - 3px)` }}
+        />
       </div>
-      <div className="flex justify-between gap-3 text-sm text-ink-2 mt-1 font-mono tabular">
+      <div className="flex flex-wrap justify-between gap-x-3 text-sm text-ink-3 mt-1.5 tabular">
         <span>
           {t('business.low')}: {fmt(f.low)}
+        </span>
+        <span className="text-tea font-semibold">
+          {t('business.likely')}: {fmt(f.point)}
         </span>
         <span>
           {t('business.high')}: {fmt(f.high)}
@@ -130,24 +169,17 @@ export function BusinessView() {
 
   if (error)
     return (
-      <div className="max-w-3xl mx-auto w-full px-4 sm:px-6 py-8">
-        <HazardBar className="rounded-t-md border-2 border-b-0 border-ink" />
-        <p
-          role="alert"
-          className="border-2 border-ink rounded-b-md bg-alert-2 text-alert font-semibold text-lg px-4 py-3 flex items-center gap-2"
-        >
-          <Icon name="warning" size={22} strokeWidth={2.4} />
+      <Page className="max-w-3xl">
+        <p role="alert" className="rounded-2xl bg-alert-2 text-alert font-semibold text-lg px-5 py-4 flex items-center gap-3">
+          <Icon name="warning" size={22} strokeWidth={2.4} className="shrink-0" />
           {error}
         </p>
-      </div>
+      </Page>
     )
   if (!data)
     return (
-      <p
-        className="p-8 flex items-center justify-center gap-2 font-display font-semibold uppercase tracking-[0.08em] text-xl text-ink-2"
-        aria-live="polite"
-      >
-        <Icon name="wait" size={24} className="animate-pulse" />
+      <p className="p-10 flex items-center justify-center gap-2 font-semibold text-lg text-ink-2" aria-live="polite">
+        <Icon name="wait" size={24} className="animate-pulse text-tea" />
         {t('seeya.loading')}
       </p>
     )
@@ -157,139 +189,148 @@ export function BusinessView() {
   const outPct = Math.min(100, (flow.money_out_cents / Math.max(1, flow.money_in_cents)) * 100)
 
   return (
-    <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6">
-      <header>
-        <Stencil className="text-cinnamon">{t('nav.business')}</Stencil>
-        <h1 className="mt-2 font-display font-extrabold uppercase leading-[0.95] text-4xl sm:text-5xl text-ink">
-          {t('business.title')}
-        </h1>
-        <p className="text-ink-2 text-lg mt-2 max-w-3xl">{t('business.subtitle')}</p>
-      </header>
+    <Page>
+      <PhotoBanner
+        photo="estateAerial"
+        eyebrow={t('nav.business')}
+        title={t('business.title')}
+        subtitle={t('business.subtitle')}
+      >
+        <span className="glass inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-sm font-medium text-white">
+          <Icon name="chart" size={16} />
+          {flow.month}
+        </span>
+      </PhotoBanner>
 
-      {/* Money in / out / left over: machine readouts, then one flow bar. */}
+      {/* KPI row: money in, money out, and what is left over on the deep green panel. */}
       <section aria-label={`${t('business.moneyFlow')} · ${flow.month}`} className="space-y-4">
-        <Stencil className="text-ink-2 block">
-          {t('business.moneyFlow')} · {flow.month}
-        </Stencil>
         <div className="grid gap-4 md:grid-cols-3">
-          <RupeeReadout size="md" tone="tea" cents={flow.money_in_cents} label={t('seeya.moneyIn')} />
-          <RupeeReadout size="md" tone="alert" cents={flow.money_out_cents} label={t('seeya.moneyOut')} />
+          <StatCard label={t('seeya.moneyIn')} cents={flow.money_in_cents} icon="moneyIn" tone="tea" />
+          <StatCard label={t('seeya.moneyOut')} cents={flow.money_out_cents} icon="moneyOut" tone="alert" />
           <RupeeReadout size="md" tone="signal" cents={flow.left_over_cents} label={t('seeya.leftOver')} />
         </div>
-        <div className="border-2 border-ink rounded-md bg-[#fbf8f1] shadow-[var(--shadow-hard)] p-4 space-y-3">
-          <div className="h-9 flex border-2 border-ink rounded-sm overflow-hidden" aria-hidden="true">
-            <div className="bg-alert" style={{ width: `${outPct}%` }} />
-            <div className="flex-1 hazard opacity-90" />
-          </div>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-ink-2">
-            <span className="flex items-center gap-2">
-              <span className="w-4 h-4 bg-alert border-2 border-ink" aria-hidden="true" />
-              {t('seeya.moneyOut')}
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="w-4 h-4 hazard border-2 border-ink" aria-hidden="true" />
-              {t('seeya.leftOver')}
-            </span>
-            <span className="sm:ml-auto flex items-center gap-2">
+
+        <Sheet className="p-5 sm:p-6 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="flex items-center gap-3 text-xl font-bold tracking-tight text-ink">
+              <IconPlate name="coins" tone="tea" size="md" />
+              {t('business.moneyFlow')}
+            </h2>
+            <span className="flex items-center gap-2 rounded-full bg-cinnamon-2 px-3.5 py-1.5">
               <Caption className="text-cinnamon">{t('business.buyersOwe')}</Caption>
-              <span className="font-mono tabular font-semibold text-ink whitespace-nowrap">
-                {formatRupees(flow.receivable_cents)}
-              </span>
+              <span className="tabular font-bold text-ink whitespace-nowrap">{formatRupees(flow.receivable_cents)}</span>
             </span>
           </div>
-          <div className="grid md:grid-cols-2 gap-4 pt-1">
-            <div>
-              <Caption className="text-tea flex items-center gap-1 mb-2">
-                <Icon name="moneyIn" size={20} strokeWidth={2.6} />
+          <div>
+            <div className="h-4 flex gap-1 rounded-full overflow-hidden bg-paper-2" aria-hidden="true">
+              <div className="bg-alert rounded-full" style={{ width: `${outPct}%` }} />
+              <div className="flex-1 bg-signal rounded-full" />
+            </div>
+            <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-ink-2">
+              <span className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-alert" aria-hidden="true" />
+                {t('seeya.moneyOut')}
+              </span>
+              <span className="flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-signal" aria-hidden="true" />
+                {t('seeya.leftOver')}
+              </span>
+            </div>
+          </div>
+          <div className="grid md:grid-cols-2 gap-6">
+            <div className="rounded-2xl bg-paper p-4 sm:p-5">
+              <Caption className="text-tea flex items-center gap-1.5 mb-4">
+                <Icon name="moneyIn" size={18} strokeWidth={2.4} />
                 {t('seeya.moneyIn')}
               </Caption>
               <FlowBars lines={flow.money_in} total={flow.money_in_cents} tone="bg-tea" />
             </div>
-            <div>
-              <Caption className="text-alert flex items-center gap-1 mb-2">
-                <Icon name="moneyOut" size={20} strokeWidth={2.6} />
+            <div className="rounded-2xl bg-paper p-4 sm:p-5">
+              <Caption className="text-alert flex items-center gap-1.5 mb-4">
+                <Icon name="moneyOut" size={18} strokeWidth={2.4} />
                 {t('seeya.moneyOut')}
               </Caption>
               <FlowBars lines={flow.money_out} total={flow.money_out_cents} tone="bg-alert" />
             </div>
           </div>
-        </div>
+        </Sheet>
       </section>
 
       {insights && (
-        <section className="bg-[#f9f5ec] border-2 border-ink rounded-md shadow-[var(--shadow-hard)] overflow-hidden">
-          <h2 className="px-4 py-2 font-display font-bold uppercase text-2xl flex items-center gap-2 border-b-2 border-ink bg-signal text-ink">
-            <Icon name="note" size={26} />
+        <section className="space-y-4">
+          <h2 className="flex items-center gap-3 text-xl font-bold tracking-tight text-ink">
+            <IconPlate name="note" tone="signal" size="md" solid />
             {t('business.insights')}
           </h2>
-          <ol>
+          <ol className="grid gap-4 lg:grid-cols-3">
             {insights.insights.map((item, i) => (
-              <li key={item.fact_id} className="flex gap-3 items-stretch pr-3 border-t border-rule first:border-t-0">
-                <span className="w-11 shrink-0 pt-3 text-center font-stencil text-2xl text-margin border-r-[1.5px] border-margin">
-                  {i + 1}
-                </span>
-                <div className="flex-1 py-3">
-                  <p className="text-lg leading-relaxed text-ink">{item.text}</p>
-                  <p className="mt-1.5 flex flex-wrap items-center gap-2 text-sm text-ink-3">
-                    <Tag tone={item.ai_written ? 'sky' : 'tea'} icon={item.ai_written ? 'note' : 'check'}>
-                      {item.ai_written ? t('business.aiWritten') : t('business.fromCode')}
-                    </Tag>
-                    <span className="font-mono">
-                      {t('business.source')}: {item.source}
-                    </span>
-                  </p>
-                </div>
-                <div className="py-3">
+              <Sheet as="li" key={item.fact_id} className="p-5 flex flex-col gap-4">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="w-11 h-11 shrink-0 grid place-items-center rounded-xl bg-tea-2 text-tea font-bold text-lg tabular">
+                    {i + 1}
+                  </span>
                   <button
                     type="button"
                     onClick={() => void speak(item.text, lang)}
-                    className="press w-12 h-12 grid place-items-center rounded-md border-2 border-ink bg-[#fbf8f1] text-ink shadow-[var(--shadow-hard-sm)] hover:bg-paper-2 cursor-pointer"
+                    className="press w-11 h-11 grid place-items-center rounded-full bg-paper-2 text-tea hover:bg-tea-2 cursor-pointer"
                     aria-label={t('seeya.listen')}
                   >
-                    <Icon name="speaker" size={24} strokeWidth={2.2} />
+                    <Icon name="speaker" size={20} strokeWidth={2.2} />
                   </button>
                 </div>
-              </li>
+                <p className="text-lg leading-relaxed text-ink flex-1">{item.text}</p>
+                <div className="flex flex-wrap items-center gap-2 text-sm text-ink-3 pt-3 border-t border-rule">
+                  <Tag tone={item.ai_written ? 'sky' : 'tea'} icon={item.ai_written ? 'note' : 'check'}>
+                    {item.ai_written ? t('business.aiWritten') : t('business.fromCode')}
+                  </Tag>
+                  <span className="break-all">
+                    {t('business.source')}: {item.source}
+                  </span>
+                </div>
+              </Sheet>
             ))}
           </ol>
         </section>
       )}
 
-      <div className="grid md:grid-cols-2 gap-6">
+      <div className="grid lg:grid-cols-2 gap-6 items-start">
         <Card
-          title={`${t('business.forecast')} · ${forecast.month}`}
+          title={t('business.forecast')}
           icon="trend"
+          tone="sky"
           aside={
-            <Tag tone="sky" icon="trend">
-              {t('business.likely')}
+            <Tag tone="signal" icon="question">
+              {forecast.month}
             </Tag>
           }
         >
-          <ul className="bg-[#f9f5ec] border-2 border-ink rounded-sm">
+          <ul className="divide-y divide-rule">
             <RangeRow label={t('business.leftOver')} f={forecast.left_over_cents} money />
             <RangeRow label={t('business.income')} f={forecast.income_cents} money />
             <RangeRow label={t('business.costs')} f={forecast.costs_cents} money />
             <RangeRow label={t('business.teaKg')} f={forecast.tea_kg} />
             <RangeRow label={t('business.cinnamonKg')} f={forecast.cinnamon_kg} />
           </ul>
-          <p className="text-sm text-ink-2 mt-3 flex items-start gap-2">
-            <Icon name="question" size={18} className="shrink-0 mt-0.5 text-sky" />
+          <p className="mt-5 rounded-2xl bg-sky-2 text-sky text-sm px-4 py-3 flex items-start gap-2">
+            <Icon name="question" size={18} className="shrink-0 mt-0.5" />
             {t('business.estimateNote')}
           </p>
         </Card>
 
         <Card title={`${t('business.harvest')} · ${harvest.month}`} icon="tea">
-          <Caption className="text-ink-2 block mb-2">{t('business.kgPerWorkerDay')}</Caption>
-          {/* Bar chart: solid ink columns on ruled paper; the weakest block is in signal yellow. */}
-          <div className="border-2 border-ink rounded-sm bg-[#f9f5ec]" style={RULED}>
-            <ul className="h-56 flex items-end gap-3 px-3 pt-6" aria-hidden="true">
+          <Caption className="text-ink-3 block mb-3">{t('business.kgPerWorkerDay')}</Caption>
+          {/* Bar chart: rounded tea-green columns on light gridlines; the weakest block is amber. */}
+          <div className="rounded-2xl bg-paper px-3" style={GRID}>
+            <ul className="h-56 flex items-end gap-3 pt-6" aria-hidden="true">
               {harvest.blocks.map((b) => {
                 const weak = b.block === harvest.weakest_block
                 return (
                   <li key={b.block} className="flex-1 h-full flex flex-col justify-end items-center min-w-0">
-                    <span className="font-mono tabular text-sm font-semibold text-ink mb-1">{b.kg_per_worker_day}</span>
+                    <span className={`tabular text-sm font-bold mb-1 ${weak ? 'text-amber' : 'text-ink'}`}>
+                      {b.kg_per_worker_day}
+                    </span>
                     <div
-                      className={`w-full max-w-16 border-2 border-b-0 border-ink ${weak ? 'bg-signal' : 'bg-ink'}`}
+                      className={`w-full max-w-14 rounded-t-xl ${weak ? 'bg-amber' : 'bg-tea'}`}
                       style={{ height: `${(b.kg_per_worker_day * 80) / maxBlock}%` }}
                     />
                   </li>
@@ -297,84 +338,90 @@ export function BusinessView() {
               })}
             </ul>
           </div>
-          <ul className="mt-2">
+          <ul className="mt-3 divide-y divide-rule">
             {harvest.blocks.map((b) => {
               const weak = b.block === harvest.weakest_block
               return (
-                <li key={b.block} className="flex flex-wrap items-center justify-between gap-x-3 py-1.5 border-t border-rule first:border-t-0">
-                  <span className="flex items-center gap-2 font-display font-semibold uppercase tracking-[0.04em] text-ink">
-                    <span className={`w-3.5 h-3.5 border-2 border-ink ${weak ? 'bg-signal' : 'bg-ink'}`} aria-hidden="true" />
+                <li
+                  key={b.block}
+                  className={`flex flex-wrap items-center justify-between gap-x-3 gap-y-1 py-2.5 px-2 rounded-xl ${weak ? 'bg-amber-2/60' : ''}`}
+                >
+                  <span className="flex items-center gap-2 font-semibold text-ink">
+                    <span className={`w-3 h-3 rounded-full ${weak ? 'bg-amber' : 'bg-tea'}`} aria-hidden="true" />
                     {t('business.blockName', { block: b.block })}
-                    {weak && <Icon name="warning" size={18} strokeWidth={2.4} className="text-alert" />}
+                    {weak && <Icon name="warning" size={16} strokeWidth={2.4} className="text-amber" />}
                   </span>
-                  <span className="font-mono tabular text-sm text-ink-2 text-right">
-                    {b.kg_per_worker_day} kg ({b.vs_estate_pct > 0 ? '+' : ''}
+                  <span className="tabular text-sm text-ink-2 text-right">
+                    <span className="font-bold text-ink">{b.kg_per_worker_day} kg</span> ({b.vs_estate_pct > 0 ? '+' : ''}
                     {b.vs_estate_pct}% {t('business.vsAverage')})
                   </span>
                 </li>
               )
             })}
           </ul>
-          <p className="mt-3 pt-3 border-t-2 border-ink flex justify-between gap-3 text-ink-2">
+          <p className="mt-4 rounded-2xl bg-paper px-4 py-3 flex flex-wrap justify-between items-center gap-3 text-ink-2">
             <span>{t('business.secondHalf')}</span>
-            <span className={`font-mono tabular font-semibold ${harvest.half_change_pct < 0 ? 'text-alert' : 'text-tea'}`}>
-              {harvest.half_change_pct > 0 ? '+' : ''}
-              {harvest.half_change_pct}%
-            </span>
+            <Tag tone={harvest.half_change_pct < 0 ? 'alert' : 'tea'} icon="trend">
+              <span className="tabular">
+                {harvest.half_change_pct > 0 ? '+' : ''}
+                {harvest.half_change_pct}%
+              </span>
+            </Tag>
           </p>
         </Card>
       </div>
 
-      {/* Buyers register as a ruled ledger sheet. */}
-      <section className="bg-[#f9f5ec] border-2 border-ink rounded-md shadow-[var(--shadow-hard)] overflow-hidden">
-        <h2 className="px-4 py-2.5 font-display font-bold uppercase text-2xl flex items-center gap-2 border-b-2 border-ink bg-paper-2">
-          <Icon name="users" size={24} strokeWidth={2.2} />
+      {/* Buyers: tidy list with round initials, then best prices as a table. */}
+      <Sheet as="section" className="overflow-hidden">
+        <h2 className="px-5 sm:px-6 pt-5 pb-4 flex items-center gap-3 text-xl font-bold tracking-tight text-ink">
+          <IconPlate name="users" tone="cinnamon" size="md" />
           {t('business.buyers')}
         </h2>
-        <ol>
-          {buyers.buyers.map((b, i) => (
-            <li key={b.buyer_id} className="flex items-stretch border-t border-rule first:border-t-0">
-              <span className="w-11 shrink-0 pt-3.5 text-center font-mono text-sm text-ink-3 border-r-[1.5px] border-margin">
-                {i + 1}
+        <ol className="divide-y divide-rule border-t border-rule">
+          {buyers.buyers.map((b) => (
+            <li key={b.buyer_id} className="px-5 sm:px-6 py-4 flex flex-wrap items-center gap-x-4 gap-y-2 hover:bg-paper">
+              <span
+                aria-hidden="true"
+                className={`w-10 h-10 shrink-0 rounded-full grid place-items-center font-bold ${
+                  b.crop === 'cinnamon' ? 'bg-cinnamon-2 text-cinnamon' : 'bg-tea-2 text-tea'
+                }`}
+              >
+                {b.name.charAt(0)}
               </span>
-              <div className="flex-1 px-3 py-3 flex flex-wrap items-center gap-x-4 gap-y-1.5">
-                <span className="font-display font-bold uppercase tracking-[0.03em] text-xl text-ink">{b.name}</span>
-                <Tag tone={b.crop === 'cinnamon' ? 'cinnamon' : 'tea'} icon={b.crop === 'cinnamon' ? 'cinnamon' : 'tea'}>
-                  {t(`crop.${b.crop}`)}
-                </Tag>
-                <span className="sm:ml-auto text-ink-2">
-                  {t('business.owes')}:{' '}
-                  <span className="font-mono tabular font-semibold text-ink">{formatRupees(b.outstanding_cents)}</span>
+              <span className="font-semibold text-lg text-ink">{b.name}</span>
+              <Tag tone={b.crop === 'cinnamon' ? 'cinnamon' : 'tea'} icon={b.crop === 'cinnamon' ? 'cinnamon' : 'tea'}>
+                {t(`crop.${b.crop}`)}
+              </Tag>
+              <span className="sm:ml-auto text-ink-2">
+                {t('business.owes')}: <span className="tabular font-bold text-ink">{formatRupees(b.outstanding_cents)}</span>
+              </span>
+              {b.overdue_cents > 0 && (
+                <span className="basis-full sm:pl-14 flex flex-wrap items-center gap-2 text-alert text-sm">
+                  <Tag tone="alert" icon="warning">
+                    {t('business.overdue')}
+                  </Tag>
+                  <span className="tabular font-bold">{formatRupees(b.overdue_cents)}</span>
+                  <span>· {t('business.daysOverdue', { days: Math.max(...b.overdue.map((o) => o.days_overdue)) })}</span>
                 </span>
-                {b.overdue_cents > 0 && (
-                  <span className="basis-full flex flex-wrap items-center gap-2 text-alert">
-                    <Tag tone="alert" icon="warning">
-                      {t('business.overdue')}
-                    </Tag>
-                    <span className="font-mono tabular font-semibold">{formatRupees(b.overdue_cents)}</span>
-                    <span>· {t('business.daysOverdue', { days: Math.max(...b.overdue.map((o) => o.days_overdue)) })}</span>
-                  </span>
-                )}
-              </div>
+              )}
             </li>
           ))}
         </ol>
-        <div className="border-t-2 border-ink">
-          <Caption className="block px-4 py-2 bg-paper-2 border-b border-rule text-ink-2">{t('business.bestPrice')}</Caption>
+        <div className="border-t border-rule">
+          <Caption className="block px-5 sm:px-6 py-3 bg-paper text-ink-3 text-sm">{t('business.bestPrice')}</Caption>
           <table className="w-full">
-            <tbody>
-              {buyers.best_prices.map((p, i) => (
-                <tr key={p.grade} className="border-t border-rule first:border-t-0">
-                  <td className="w-11 text-center font-mono text-sm text-ink-3 border-r-[1.5px] border-margin py-2">{i + 1}</td>
-                  <td className="py-2 px-3 font-display font-semibold uppercase text-ink">{p.grade}</td>
-                  <td className="py-2 px-3 text-ink-2">{p.buyer_name}</td>
-                  <td className="py-2 px-3 text-right font-mono tabular font-semibold text-ink whitespace-nowrap">{p.price_display}</td>
+            <tbody className="divide-y divide-rule">
+              {buyers.best_prices.map((p) => (
+                <tr key={p.grade} className="hover:bg-paper">
+                  <td className="py-3 pl-5 sm:pl-6 pr-3 font-semibold text-ink">{p.grade}</td>
+                  <td className="py-3 px-3 text-ink-2">{p.buyer_name}</td>
+                  <td className="py-3 pl-3 pr-5 sm:pr-6 text-right tabular font-bold text-ink whitespace-nowrap">{p.price_display}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-      </section>
-    </div>
+      </Sheet>
+    </Page>
   )
 }
