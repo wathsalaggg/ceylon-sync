@@ -12,8 +12,8 @@ non-commercial use, no permission needed). Credit is not required but given here
 | pluckers-aerial.webp | 一只猫的橘 | https://unsplash.com/@seelean |
 | plucker-elder.webp | Kasun Peiris | https://unsplash.com/@peiris |
 | plucker-woman.webp | Asantha Abeysooriya | https://unsplash.com/@asanthapdn003 |
-| pluckers-group.webp | Nilotpal Kalita | https://unsplash.com/@nilotpalkalita |
-| pluckers-field.webp | Rohit Dey | https://unsplash.com/@rohit16dey |
+| pluckers-group.webp | Olga Bykova (Ella, Sri Lanka) | https://unsplash.com/@olga_bykova |
+| pluckers-field.webp | Matthew Dlr (Norwood, Sri Lanka) | https://unsplash.com/@matthewdlr |
 | tea-buds.webp | Yasasi Rajapakse | https://unsplash.com/@yasasi |
 | tea-leaves.webp | Agnieszka Stankiewicz | https://unsplash.com/@dubai_love_story |
 | cinnamon-bundle.webp | Alex Bayev | https://unsplash.com/@alexbayev |
