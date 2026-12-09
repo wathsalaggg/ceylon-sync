@@ -1,15 +1,17 @@
 import { useTranslation } from 'react-i18next'
+import { Icon, LogoMark, type IconName } from './kit/icons'
+import { Stencil } from './kit/parts'
 
 export type TabKey = 'home' | 'review' | 'payroll' | 'cinnamon' | 'business' | 'factory' | 'talk'
 
-const TABS: { key: TabKey; label: string; icon?: string }[] = [
-  { key: 'home', label: 'nav.home' },
-  { key: 'review', label: 'nav.snapReview' },
-  { key: 'payroll', label: 'nav.payroll' },
-  { key: 'cinnamon', label: 'nav.cinnamon', icon: '🌿' },
-  { key: 'business', label: 'nav.business', icon: '📈' },
-  { key: 'factory', label: 'nav.factory', icon: '🏭' },
-  { key: 'talk', label: 'nav.talk', icon: '🗣️' },
+const TABS: { key: TabKey; label: string; icon: IconName }[] = [
+  { key: 'home', label: 'nav.home', icon: 'ledger' },
+  { key: 'review', label: 'nav.snapReview', icon: 'camera' },
+  { key: 'payroll', label: 'nav.payroll', icon: 'payslip' },
+  { key: 'cinnamon', label: 'nav.cinnamon', icon: 'cinnamon' },
+  { key: 'business', label: 'nav.business', icon: 'chart' },
+  { key: 'factory', label: 'nav.factory', icon: 'factory' },
+  { key: 'talk', label: 'nav.talk', icon: 'mic' },
 ]
 
 interface NavigationProps {
@@ -19,83 +21,79 @@ interface NavigationProps {
 }
 
 const SUPPORTED_LANGUAGES = [
-  { code: 'si', label: 'සිංහල' },
-  { code: 'ta', label: 'தமிழ்' },
-  { code: 'en', label: 'English' },
+  { code: 'si', label: 'සිං' },
+  { code: 'ta', label: 'த' },
+  { code: 'en', label: 'EN' },
 ] as const
 
+/**
+ * Machine header with the brand and controls, then ledger-book index tabs:
+ * the active tab joins the paper page below, like a real tabbed register.
+ */
 export function Navigation({ activeTab, onSelectTab, onSimpleMode }: NavigationProps) {
   const { t, i18n } = useTranslation()
   const currentLanguage = i18n.resolvedLanguage ?? i18n.language ?? 'en'
 
-  const changeLanguage = (code: string) => {
-    void i18n.changeLanguage(code)
-  }
-
   return (
-    <header className="border-b border-emerald-800/40 backdrop-blur-md bg-slate-950/60 sticky top-0 z-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-4">
-        {/* Brand */}
-        <div
-          onClick={() => onSelectTab('home')}
-          className="flex items-center space-x-3 cursor-pointer select-none group"
-        >
-          <span className="text-2xl transition-transform group-hover:scale-110" aria-hidden="true">
-            🍃
-          </span>
-          <span className="font-bold text-xl tracking-tight text-emerald-400 group-hover:text-emerald-300 transition-colors">
-            {t('app.title')}
-          </span>
+    <header className="sticky top-0 z-50">
+      <div className="machine border-b-2 border-ink">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center gap-3">
+          <button type="button" onClick={() => onSelectTab('home')} className="flex items-center gap-3 mr-auto">
+            <LogoMark size={36} />
+            <Stencil className="text-paper text-lg">{t('app.title')}</Stencil>
+          </button>
+
+          <nav
+            aria-label={t('app.language')}
+            className="flex border-2 border-steel/60 rounded-md overflow-hidden"
+          >
+            {SUPPORTED_LANGUAGES.map((lang, i) => {
+              const isActive = currentLanguage.startsWith(lang.code)
+              return (
+                <button
+                  key={lang.code}
+                  type="button"
+                  onClick={() => void i18n.changeLanguage(lang.code)}
+                  aria-pressed={isActive}
+                  className={`min-w-11 h-9 px-2 text-sm font-semibold ${i > 0 ? 'border-l-2 border-steel/60' : ''} ${
+                    isActive ? 'bg-signal text-ink' : 'text-paper/80 hover:bg-machine-3'
+                  }`}
+                >
+                  {lang.label}
+                </button>
+              )
+            })}
+          </nav>
+
+          <button
+            type="button"
+            onClick={onSimpleMode}
+            className="press h-9 px-3 rounded-md border-2 border-ink bg-signal text-ink font-display font-bold uppercase tracking-[0.06em] flex items-center gap-1.5 shadow-[2px_2px_0_0_#000]"
+          >
+            <Icon name="speaker" size={18} strokeWidth={2.4} />
+            {t('mode.simple')}
+          </button>
         </div>
+      </div>
 
-        {/* Center Navigation Tabs */}
-        <nav className="flex flex-wrap items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-emerald-900/60 shadow-inner">
-          {TABS.map((tab) => (
-            <button
-              key={tab.key}
-              type="button"
-              onClick={() => onSelectTab(tab.key)}
-              aria-current={activeTab === tab.key ? 'page' : undefined}
-              className={`px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium transition-all duration-150 cursor-pointer flex items-center gap-1.5 ${
-                activeTab === tab.key
-                  ? 'bg-emerald-600 text-white shadow-sm font-semibold'
-                  : 'text-slate-300 hover:text-white hover:bg-slate-800'
-              }`}
-            >
-              {tab.icon && <span aria-hidden="true">{tab.icon}</span>}
-              <span>{t(tab.label)}</span>
-            </button>
-          ))}
-        </nav>
-
-        <button
-          type="button"
-          onClick={onSimpleMode}
-          className="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold bg-amber-400 text-slate-950 hover:bg-amber-300 cursor-pointer"
-        >
-          👴 {t('mode.simple')}
-        </button>
-
-        {/* Language Switcher */}
-        <nav
-          aria-label={t('app.language')}
-          className="flex items-center gap-1 bg-slate-900/80 p-1 rounded-full border border-emerald-800/40 shadow-inner"
-        >
-          {SUPPORTED_LANGUAGES.map((lang) => {
-            const isActive = currentLanguage.startsWith(lang.code)
+      <div className="bg-paper-2 border-b-2 border-ink">
+        <nav className="max-w-7xl mx-auto px-4 sm:px-6 pt-2 flex gap-1 overflow-x-auto [scrollbar-width:none]" aria-label={t('nav.sections')}>
+          {TABS.map((tab) => {
+            const on = activeTab === tab.key
             return (
               <button
-                key={lang.code}
+                key={tab.key}
                 type="button"
-                onClick={() => changeLanguage(lang.code)}
-                className={`px-3 py-1 rounded-full text-xs font-medium transition-all duration-150 cursor-pointer ${
-                  isActive
-                    ? 'bg-emerald-500 text-slate-950 font-semibold shadow-sm'
-                    : 'text-slate-400 hover:text-white hover:bg-slate-800'
+                onClick={() => onSelectTab(tab.key)}
+                aria-current={on ? 'page' : undefined}
+                className={`shrink-0 -mb-[2px] flex items-center gap-1.5 px-3.5 h-11 rounded-t-md border-2 font-display font-semibold uppercase tracking-[0.05em] text-[0.95rem] whitespace-nowrap ${
+                  on
+                    ? 'bg-paper border-ink border-b-paper text-ink'
+                    : 'bg-paper-3/70 border-transparent text-ink-2 hover:bg-paper hover:border-ink/30'
                 }`}
-                aria-pressed={isActive}
               >
-                {lang.label}
+                <Icon name={tab.icon} size={18} strokeWidth={2.2} className={on ? 'text-tea' : ''} />
+                {t(tab.label)}
               </button>
             )
           })}

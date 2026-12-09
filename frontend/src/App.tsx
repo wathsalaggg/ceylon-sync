@@ -36,7 +36,7 @@ export default function App() {
   if (mode === 'simple') return <SeeyaApp onAdvanced={() => setMode('advanced')} />
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-950 via-slate-900 to-teal-950 text-slate-100 flex flex-col justify-between selection:bg-emerald-500 selection:text-white">
+    <div className="min-h-screen text-ink flex flex-col selection:bg-signal selection:text-ink">
       {/* Navigation Bar */}
       <Navigation activeTab={activeTab} onSelectTab={setActiveTab} onSimpleMode={() => setMode('simple')} />
 
@@ -63,9 +63,11 @@ export default function App() {
         {activeTab === 'talk' && <TalkView />}
       </main>
 
-      {/* Global Footer */}
-      <footer className="border-t border-slate-800/80 py-6 text-center text-xs sm:text-sm text-slate-400 bg-slate-950/40">
-        <p>{t('app.footer')}</p>
+      <footer className="machine border-t-4 border-signal">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3">
+          <span className="font-stencil uppercase tracking-[0.14em] text-paper/90">{t('app.title')}</span>
+          <span className="text-sm text-paper/75">{t('app.footer')}</span>
+        </div>
       </footer>
     </div>
   )

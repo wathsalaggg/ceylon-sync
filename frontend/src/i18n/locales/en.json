@@ -15,7 +15,8 @@
     "factory": "Factory Check",
     "talk": "Talk to Estate",
     "business": "Business",
-    "cinnamon": "Cinnamon"
+    "cinnamon": "Cinnamon",
+    "sections": "Sections"
   },
   "languages": {
     "si": "සිංහල",
@@ -278,5 +279,20 @@
     "needsReview": "{{count}} payslips have a grade with no rate set",
     "days": "Days",
     "showDemo": "Show the demo land"
+  },
+  "hero": {
+    "sheetTitle": "Checkroll",
+    "sheetDate": "Day 02",
+    "flag": "Check",
+    "takeHome": "Take home",
+    "principlesTitle": "How it stays honest",
+    "p1": "AI reads the page and talks",
+    "p2": "Code does every rupee of maths",
+    "p3": "A person confirms anything unclear",
+    "stepsTitle": "From paper book to payslip",
+    "s1": "Snap the page",
+    "s2": "Check flagged rows",
+    "s3": "Pay and hear payslips",
+    "open": "Open"
   }
 }
