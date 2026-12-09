@@ -12,7 +12,7 @@ export function SeeyaApp({ onAdvanced }: { onAdvanced: () => void }) {
   const home = () => setScreen('home')
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-emerald-950 to-slate-950">
+    <div className="min-h-screen">
       {screen === 'business' && <SeeyaBusiness onBack={home} />}
       {screen === 'pay' && <SeeyaPay onBack={home} fromPhoto={payroll} />}
       {screen === 'ask' && <SeeyaAsk onBack={home} />}

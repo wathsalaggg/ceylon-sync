@@ -4,7 +4,9 @@ import { postJSON } from '../../api'
 import { useAutoSay, useLang } from '../../hooks/useLang'
 import { useSpeak } from '../../hooks/useSpeak'
 import type { AskVoiceResponse } from '../../types'
-import { ScreenHeader, Shell, SpeakButton } from './ui'
+import { Icon } from '../kit/icons'
+import { Caption } from '../kit/parts'
+import { ScreenHeader, Shell, SpeakButton, StatusLine } from './ui'
 
 type Phase = 'idle' | 'listening' | 'thinking' | 'answered' | 'error'
 
@@ -119,38 +121,50 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
     <Shell>
       <ScreenHeader title={t('seeya.askTitle')} onBack={onBack} sayText={answer || t('seeya.askTitle')} />
 
-      <div className="flex flex-col items-center gap-4 mb-6">
-        <button
-          type="button"
-          onClick={() => void toggleMic()}
-          disabled={phase === 'thinking'}
-          aria-label={micLabel}
-          className={`w-44 h-44 rounded-full text-7xl shadow-2xl transition active:scale-95 disabled:opacity-60 ${
-            phase === 'listening' ? 'bg-rose-600 animate-pulse ring-8 ring-rose-300/40' : 'bg-sky-600'
-          }`}
-        >
-          {phase === 'listening' ? '⏹️' : phase === 'thinking' ? '⏳' : '🎤'}
-        </button>
-        <p className="text-2xl font-semibold text-center" aria-live="polite">
+      <div className="flex flex-col items-center gap-4 mb-7">
+        {/* The big mic is a round industrial push button in a square steel housing. */}
+        <div className="machine rounded-md border-2 border-ink p-5 shadow-[var(--shadow-hard)]">
+          <button
+            type="button"
+            onClick={() => void toggleMic()}
+            disabled={phase === 'thinking'}
+            aria-label={micLabel}
+            className={`w-40 h-40 rounded-full border-4 border-ink grid place-items-center transition active:scale-95 disabled:opacity-60 shadow-[inset_0_-8px_0_rgba(0,0,0,0.25),0_6px_0_#000] ${
+              phase === 'listening' ? 'bg-alert text-paper listen-ring' : 'bg-signal text-ink'
+            }`}
+          >
+            <Icon
+              name={phase === 'listening' ? 'stop' : phase === 'thinking' ? 'wait' : 'mic'}
+              size={72}
+              strokeWidth={2.2}
+              className={phase === 'thinking' ? 'animate-pulse' : ''}
+            />
+          </button>
+        </div>
+        <p className="font-display text-[1.75rem] font-bold text-center" aria-live="polite">
           {micLabel}
         </p>
       </div>
 
       {question && (
-        <p className="rounded-3xl bg-slate-800 p-4 mb-3 text-xl">
-          <span className="block text-xl text-slate-400">{t('seeya.youAsked')}</span>
-          {question}
-        </p>
+        <div className="mb-3 border-2 border-ink rounded-md bg-paper-2 px-4 py-3">
+          <Caption className="text-ink-3 block">{t('seeya.youAsked')}</Caption>
+          <p className="text-xl">{question}</p>
+        </div>
       )}
       {phase === 'answered' && (
-        <div className="rounded-3xl bg-emerald-800/70 p-5 mb-6 flex gap-3 items-start" aria-live="polite">
+        <div className="mb-6 border-2 border-ink rounded-md bg-tea-2 shadow-[var(--shadow-hard)] p-4 flex gap-3 items-start" aria-live="polite">
           <p className="flex-1 text-2xl leading-relaxed">{answer}</p>
           <SpeakButton text={answer} size="md" />
         </div>
       )}
-      {phase === 'error' && <p className="text-rose-300 text-2xl mb-6">{error}</p>}
+      {phase === 'error' && (
+        <div className="mb-6">
+          <StatusLine kind="error">{error}</StatusLine>
+        </div>
+      )}
 
-      <p className="text-xl text-slate-300 mb-3">{t('seeya.orTap')}</p>
+      <Caption className="block text-ink-2 mb-3 text-lg">{t('seeya.orTap')}</Caption>
       <div className="space-y-3">
         {(['q1', 'q2', 'q3'] as const).map((q) => (
           <button
@@ -158,9 +172,10 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
             type="button"
             disabled={phase === 'thinking' || phase === 'listening'}
             onClick={() => void askText(t(`seeya.${q}`))}
-            className="w-full min-h-16 rounded-2xl bg-slate-800 hover:bg-slate-700 px-4 py-3 text-left text-xl disabled:opacity-50"
+            className="press w-full min-h-16 rounded-md border-2 border-ink bg-[#fbf8f1] shadow-[var(--shadow-hard-sm)] px-4 py-3 text-left text-xl flex items-center gap-3 disabled:opacity-50"
           >
-            ❓ {t(`seeya.${q}`)}
+            <Icon name="question" size={28} className="text-sky shrink-0" />
+            {t(`seeya.${q}`)}
           </button>
         ))}
       </div>

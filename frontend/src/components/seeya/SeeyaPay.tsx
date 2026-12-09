@@ -5,7 +5,9 @@ import { useAutoSay } from '../../hooks/useLang'
 import { formatRupees, spokenRupees } from '../../utils/money'
 import type { PayrollSummaryResponse } from '../../types'
 import type { CinnamonPayrollResponse } from '../../types/business'
-import { ScreenHeader, Shell, SpeakButton } from './ui'
+import { Icon } from '../kit/icons'
+import { CropSwitch, RupeeReadout, Tag } from '../kit/parts'
+import { ScreenHeader, Shell, SpeakButton, StatusLine } from './ui'
 
 export type Crop = 'tea' | 'cinnamon'
 
@@ -85,47 +87,65 @@ export function SeeyaPay({ onBack, fromPhoto }: { onBack: () => void; fromPhoto:
     <Shell>
       <ScreenHeader title={t('seeya.payTitle')} onBack={onBack} sayText={totalSay ?? t('seeya.loading')} />
 
-      <div role="radiogroup" className="grid grid-cols-2 gap-3 mb-5">
-        {(['tea', 'cinnamon'] as const).map((c) => (
-          <button
-            key={c}
-            type="button"
-            role="radio"
-            aria-checked={crop === c}
-            onClick={() => setCrop(c)}
-            className={`min-h-16 rounded-2xl text-2xl font-bold ${
-              crop === c ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-200'
-            }`}
-          >
-            {c === 'tea' ? '🍃' : '🌿'} {t(`crop.${c}`)}
-          </button>
-        ))}
+      <div className="mb-5">
+        <CropSwitch
+          big
+          label={t('crop.choose')}
+          value={crop}
+          onChange={setCrop}
+          options={[
+            { value: 'tea', label: t('crop.tea'), icon: 'tea', tone: 'tea' },
+            { value: 'cinnamon', label: t('crop.cinnamon'), icon: 'cinnamon', tone: 'cinnamon' },
+          ]}
+        />
       </div>
 
-      {failed && !payroll && <p className="text-rose-300 text-2xl">{t('seeya.error')}</p>}
-      {!payroll && !failed && <p className="text-slate-300 text-2xl">{t('seeya.loading')}</p>}
+      {failed && !payroll && <StatusLine kind="error">{t('seeya.error')}</StatusLine>}
+      {!payroll && !failed && <StatusLine kind="loading">{t('seeya.loading')}</StatusLine>}
 
       {payroll && (
         <>
-          <div className="rounded-3xl bg-amber-400 text-slate-950 p-5 mb-5">
-            <p className="text-xl">
-              {t('seeya.netPay')} · {lines.length} {t('seeya.workers')}
-            </p>
-            <p className="text-4xl font-bold font-mono">{formatRupees(total)}</p>
+          <div className="mb-6">
+            <RupeeReadout
+              size="xl"
+              cents={total}
+              label={t('seeya.netPay')}
+              note={
+                <span className="flex items-center gap-2">
+                  <Icon name="users" size={22} />
+                  {lines.length} {t('seeya.workers')}
+                </span>
+              }
+            />
           </div>
-          <ul className="space-y-3">
-            {lines.map((line) => (
-              <li key={line.id} className="rounded-3xl bg-slate-800 p-4 flex items-center gap-3">
-                <div className="flex-1 min-w-0">
+          <ol className="border-2 border-ink rounded-md overflow-hidden bg-[#f9f5ec] shadow-[var(--shadow-hard)]">
+            {lines.map((line, i) => (
+              <li key={line.id} className={`flex items-stretch ${i > 0 ? 'border-t border-rule' : ''}`}>
+                <span className="w-11 shrink-0 border-r-[1.5px] border-margin grid place-items-center font-mono text-lg text-ink-3 tabular">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <div className="flex-1 min-w-0 px-3 py-3">
                   <p className="text-2xl font-semibold truncate">{line.name}</p>
-                  <p className="text-3xl font-bold font-mono text-emerald-300">{formatRupees(line.net)}</p>
-                  {line.review && <p className="text-xl text-amber-300">⚠️ {t('seeya.needCheck', { count: 1 })}</p>}
+                  <p className="font-mono text-[1.7rem] font-semibold text-tea tabular leading-tight">{formatRupees(line.net)}</p>
+                  {line.review && (
+                    <span className="mt-1 inline-block">
+                      <Tag tone="alert" icon="warning">
+                        {t('seeya.needCheck', { count: 1 })}
+                      </Tag>
+                    </span>
+                  )}
                 </div>
-                <SpeakButton text={t('seeya.payLine', { name: line.name, amount: spokenRupees(line.net, word) })} />
+                <div className="pr-3 grid place-items-center">
+                  <SpeakButton size="md" text={t('seeya.payLine', { name: line.name, amount: spokenRupees(line.net, word) })} />
+                </div>
               </li>
             ))}
-          </ul>
-          {!usePhoto && <p className="text-xl text-slate-400 text-center mt-5">{t('seeya.demoNote')}</p>}
+          </ol>
+          {!usePhoto && (
+            <p className="mt-5 text-center">
+              <Tag tone="ink">{t('seeya.demoNote')}</Tag>
+            </p>
+          )}
         </>
       )}
     </Shell>
