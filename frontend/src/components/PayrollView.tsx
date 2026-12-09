@@ -1,7 +1,9 @@
-import { useState } from 'react'
+import { Fragment, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import type { PayrollSummaryResponse, Payslip } from '../types'
 import { formatRupees } from '../utils/money'
+import { Icon } from './kit/icons'
+import { ActionButton, Caption, HazardBar, RupeeReadout, Stencil, Tag, UnitReadout } from './kit/parts'
 
 interface PayrollViewProps {
   payrollData: PayrollSummaryResponse | null
@@ -80,327 +82,337 @@ export function PayrollView({ payrollData, onUpdatePayroll }: PayrollViewProps) 
     }
   }
 
+  const spinner = (
+    <span aria-hidden="true" className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+  )
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8 w-full">
+    <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-8 space-y-6">
       {/* Header and Action */}
-      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
+      <header className="flex flex-col sm:flex-row items-start sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight flex items-center gap-3">
-            <span>🧮</span>
-            <span>{t('payroll.title')}</span>
+          <Stencil className="text-tea">{t('nav.payroll')}</Stencil>
+          <h1 className="mt-2 font-display font-extrabold uppercase text-4xl sm:text-5xl leading-none text-ink">
+            {t('payroll.title')}
           </h1>
-          <p className="text-slate-300 mt-1 text-sm sm:text-base">
-            {t('payroll.subtitle')}
-          </p>
+          <p className="mt-2 text-ink-2 text-base sm:text-lg max-w-2xl">{t('payroll.subtitle')}</p>
         </div>
 
-        <button
-          type="button"
+        <ActionButton
           onClick={loadDemoPayroll}
           disabled={isLoadingDemo}
-          className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium shadow-md transition-colors flex items-center gap-2 cursor-pointer text-sm"
+          icon={isLoadingDemo ? undefined : 'ledger'}
+          tone="ink"
+          className="shrink-0"
         >
           {isLoadingDemo ? (
             <>
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin" />
+              {spinner}
               <span>{t('payroll.loadingDemo')}</span>
             </>
           ) : (
-            <>
-              <span>📋</span>
-              <span>{t('payroll.loadDemo')}</span>
-            </>
+            <span>{t('payroll.loadDemo')}</span>
           )}
-        </button>
-      </div>
+        </ActionButton>
+      </header>
 
       {errorMessage && (
-        <div className="mb-6 p-4 rounded-xl bg-rose-500/20 border border-rose-500/40 text-rose-200 text-sm">
-          {errorMessage}
+        <div role="alert" className="border-2 border-ink rounded-md overflow-hidden shadow-[var(--shadow-hard-sm)]">
+          <HazardBar />
+          <p className="bg-alert-2 text-alert px-4 py-3 font-semibold flex items-center gap-2">
+            <Icon name="warning" size={20} strokeWidth={2.4} />
+            {errorMessage}
+          </p>
         </div>
       )}
 
       {audioError && (
-        <div className="mb-6 p-4 rounded-xl bg-amber-500/20 border border-amber-500/40 text-amber-200 text-sm">
-          {audioError}
+        <div role="alert" className="border-2 border-ink rounded-md overflow-hidden shadow-[var(--shadow-hard-sm)]">
+          <HazardBar />
+          <p className="bg-alert-2 text-alert px-4 py-3 font-semibold flex items-center gap-2">
+            <Icon name="speaker" size={20} strokeWidth={2.4} />
+            {audioError}
+          </p>
         </div>
       )}
 
-      {/* Summary Cards */}
+      {/* Estate totals as machine readouts */}
       {payrollData && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 mb-8">
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-emerald-900/40 backdrop-blur-sm">
-            <span className="text-xs text-slate-400 block mb-1">
-              {t('payroll.summary.workers')}
-            </span>
-            <span className="text-xl font-bold text-white">{payrollData.worker_count}</span>
+        <section aria-label={t('payroll.title')} className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-5">
+            <RupeeReadout
+              size="xl"
+              cents={payrollData.total_net_cents}
+              label={t('payroll.summary.netPayable')}
+              note={
+                <span className="flex items-center gap-2">
+                  <Icon name="users" size={20} />
+                  <span className="font-mono tabular">{payrollData.worker_count}</span>
+                  <span>{t('payroll.summary.workers')}</span>
+                </span>
+              }
+            />
           </div>
 
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-emerald-900/40 backdrop-blur-sm">
-            <span className="text-xs text-slate-400 block mb-1">
-              {t('payroll.summary.daysWorked')}
-            </span>
-            <span className="text-xl font-bold text-white">
-              {payrollData.total_days_present}
-            </span>
+          <div className="lg:col-span-7 space-y-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <UnitReadout
+                label={t('payroll.summary.workers')}
+                value={String(payrollData.worker_count)}
+                unit=""
+              />
+              <UnitReadout
+                label={t('payroll.summary.daysWorked')}
+                value={String(payrollData.total_days_present)}
+                unit=""
+              />
+              <UnitReadout
+                label={t('payroll.summary.leafPlucked')}
+                value={payrollData.total_kg.toFixed(1)}
+                unit="kg"
+              />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <RupeeReadout size="md" cents={payrollData.total_gross_cents} label={t('payroll.summary.gross')} />
+              <RupeeReadout
+                size="md"
+                cents={payrollData.total_epf_employee_cents}
+                label={t('payroll.summary.epfEmployee')}
+              />
+              <RupeeReadout size="md" cents={payrollData.total_etf_cents} label={t('payroll.summary.etf')} />
+              <RupeeReadout
+                size="md"
+                tone="alert"
+                cents={payrollData.total_advances_cents}
+                label={t('payroll.summary.advances')}
+              />
+            </div>
           </div>
-
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-emerald-900/40 backdrop-blur-sm">
-            <span className="text-xs text-slate-400 block mb-1">
-              {t('payroll.summary.leafPlucked')}
-            </span>
-            <span className="text-xl font-bold text-teal-300">
-              {payrollData.total_kg.toFixed(1)} kg
-            </span>
-          </div>
-
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-emerald-900/40 backdrop-blur-sm">
-            <span className="text-xs text-slate-400 block mb-1">
-              {t('payroll.summary.gross')}
-            </span>
-            <span className="text-base font-bold text-white">
-              {formatRupees(payrollData.total_gross_cents)}
-            </span>
-          </div>
-
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-emerald-900/40 backdrop-blur-sm">
-            <span className="text-xs text-slate-400 block mb-1">
-              {t('payroll.summary.epfEmployee')}
-            </span>
-            <span className="text-base font-bold text-amber-300">
-              {formatRupees(payrollData.total_epf_employee_cents)}
-            </span>
-          </div>
-
-          <div className="p-4 rounded-xl bg-slate-900/70 border border-emerald-900/40 backdrop-blur-sm">
-            <span className="text-xs text-slate-400 block mb-1">
-              {t('payroll.summary.advances')}
-            </span>
-            <span className="text-base font-bold text-rose-300">
-              {formatRupees(payrollData.total_advances_cents)}
-            </span>
-          </div>
-
-          <div className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-500/50 backdrop-blur-sm shadow-lg shadow-emerald-950/50">
-            <span className="text-xs text-emerald-300 block mb-1">
-              {t('payroll.summary.netPayable')}
-            </span>
-            <span className="text-base font-extrabold text-emerald-400">
-              {formatRupees(payrollData.total_net_cents)}
-            </span>
-          </div>
-        </div>
+        </section>
       )}
 
       {/* Voice Language Selector for Audio Payslips */}
       {payrollData && (
-        <div className="flex items-center justify-between gap-4 bg-slate-900/40 border border-emerald-900/30 rounded-xl px-4 py-2.5 mb-6 text-xs sm:text-sm">
-          <span className="text-slate-400 flex items-center gap-2">
-            <span>🔊</span>
-            <span>{t('payroll.table.audioLanguage')}:</span>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-2 border-ink rounded-md bg-[#fbf8f1] shadow-[var(--shadow-hard-sm)] px-4 py-3">
+          <span className="flex items-center gap-2 text-ink">
+            <span className="w-9 h-9 grid place-items-center rounded-sm border-2 border-ink bg-signal text-ink">
+              <Icon name="speaker" size={20} strokeWidth={2.4} />
+            </span>
+            <Caption>{t('payroll.table.audioLanguage')}</Caption>
           </span>
-          <div className="flex items-center gap-2">
-            <button
-              type="button"
-              onClick={() => setSelectedLang('ta')}
-              className={`px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                selectedLang === 'ta'
-                  ? 'bg-emerald-600 text-white font-semibold'
-                  : 'bg-slate-800 text-slate-400 hover:text-white'
-              }`}
-            >
-              தமிழ் (Tamil)
-            </button>
-            <button
-              type="button"
-              onClick={() => setSelectedLang('si')}
-              className={`px-3 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
-                selectedLang === 'si'
-                  ? 'bg-emerald-600 text-white font-semibold'
-                  : 'bg-slate-800 text-slate-400 hover:text-white'
-              }`}
-            >
-              සිංහල (Sinhala)
-            </button>
+          <div
+            role="radiogroup"
+            aria-label={t('payroll.table.audioLanguage')}
+            className="grid grid-cols-2 border-2 border-ink rounded-md overflow-hidden"
+          >
+            {(['ta', 'si'] as const).map((lang, i) => {
+              const on = selectedLang === lang
+              return (
+                <button
+                  key={lang}
+                  type="button"
+                  role="radio"
+                  aria-checked={on}
+                  lang={lang}
+                  onClick={() => setSelectedLang(lang)}
+                  className={`min-h-11 px-4 text-lg font-semibold cursor-pointer ${
+                    i > 0 ? 'border-l-2 border-ink' : ''
+                  } ${on ? 'bg-ink text-signal' : 'bg-[#fbf8f1] text-ink-2 hover:bg-paper-2'}`}
+                >
+                  {t(`languages.${lang}`)}
+                </button>
+              )
+            })}
           </div>
         </div>
       )}
 
-      {/* Payslip Table */}
+      {/* Payslip register */}
       {payrollData && payrollData.payslips.length > 0 ? (
-        <div className="overflow-x-auto rounded-2xl border border-emerald-900/50 bg-slate-900/80 shadow-2xl mb-8">
-          <table className="w-full text-left border-collapse text-xs sm:text-sm">
+        <div className="overflow-x-auto border-2 border-ink rounded-md bg-[#f9f5ec] shadow-[var(--shadow-hard)]">
+          <table className="w-full text-left border-collapse text-sm sm:text-base">
             <thead>
-              <tr className="border-b border-emerald-800/50 bg-slate-950/60 text-slate-300">
-                <th className="p-3.5 font-semibold">{t('payroll.table.worker')}</th>
-                <th className="p-3.5 font-semibold text-center">{t('payroll.table.days')}</th>
-                <th className="p-3.5 font-semibold text-right">{t('payroll.table.leaf')}</th>
-                <th className="p-3.5 font-semibold text-right">{t('payroll.table.basic')}</th>
-                <th className="p-3.5 font-semibold text-right">{t('payroll.table.overKilo')}</th>
-                <th className="p-3.5 font-semibold text-right">{t('payroll.table.allowance')}</th>
-                <th className="p-3.5 font-semibold text-right">{t('payroll.table.gross')}</th>
-                <th className="p-3.5 font-semibold text-right">{t('payroll.table.epf')}</th>
-                <th className="p-3.5 font-semibold text-right">{t('payroll.table.advances')}</th>
-                <th className="p-3.5 font-semibold text-right">{t('payroll.table.net')}</th>
-                <th className="p-3.5 font-semibold text-center">{t('payroll.table.actions')}</th>
+              <tr className="bg-paper-2 border-b-2 border-ink text-ink">
+                <th scope="col" className="w-11 min-w-11 px-2 border-r-[1.5px] border-margin" />
+                <th scope="col" className="px-3 py-2.5">
+                  <Caption>{t('payroll.table.worker')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-center">
+                  <Caption>{t('payroll.table.days')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  <Caption>{t('payroll.table.leaf')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  <Caption>{t('payroll.table.basic')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  <Caption>{t('payroll.table.overKilo')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  <Caption>{t('payroll.table.allowance')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  <Caption>{t('payroll.table.gross')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  <Caption>{t('payroll.table.epf')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  <Caption>{t('payroll.table.advances')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-right">
+                  <Caption>{t('payroll.table.net')}</Caption>
+                </th>
+                <th scope="col" className="px-3 py-2.5 text-center">
+                  <Caption>{t('payroll.table.actions')}</Caption>
+                </th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800">
-              {payrollData.payslips.map((slip) => {
+            <tbody>
+              {payrollData.payslips.map((slip, idx) => {
                 const isThisPlaying = isPlaying && audioWorkerNo === slip.worker_no
+                const isOpen = activeModalPayslip === slip
+                const rowKey = slip.worker_no || slip.worker_name || String(idx)
+                const stubId = `payslip-stub-${idx}`
                 return (
-                  <tr
-                    key={slip.worker_no || slip.worker_name}
-                    className="hover:bg-slate-800/40 transition-colors"
-                  >
-                    {/* Worker Info */}
-                    <td className="p-3.5">
-                      <div className="font-semibold text-white">{slip.worker_name}</div>
-                      <div className="font-mono text-xs text-emerald-400">{slip.worker_no}</div>
-                    </td>
+                  <Fragment key={rowKey}>
+                    <tr className={`align-middle hover:bg-paper-2/60 ${idx > 0 ? 'border-t border-rule' : ''}`}>
+                      {/* Line number in the margin */}
+                      <td className="w-11 min-w-11 px-2 border-r-[1.5px] border-margin text-center font-mono text-ink-3 tabular">
+                        {String(idx + 1).padStart(2, '0')}
+                      </td>
 
-                    {/* Days */}
-                    <td className="p-3.5 text-center font-mono text-slate-300">
-                      {slip.days_present}
-                    </td>
+                      {/* Worker Info */}
+                      <td className="px-3 py-3">
+                        <div className="font-semibold text-ink text-base sm:text-lg whitespace-nowrap">
+                          {slip.worker_name}
+                        </div>
+                        <div className="font-mono text-sm text-ink-3">{slip.worker_no}</div>
+                      </td>
 
-                    {/* Leaf kg */}
-                    <td className="p-3.5 text-right font-mono text-teal-300">
-                      {slip.total_kg.toFixed(1)}
-                    </td>
+                      <td className="px-3 py-3 text-center font-mono tabular text-ink-2">{slip.days_present}</td>
+                      <td className="px-3 py-3 text-right font-mono tabular text-tea font-semibold">
+                        {slip.total_kg.toFixed(1)}
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular text-ink-2 whitespace-nowrap">
+                        {formatRupees(slip.basic_pay)}
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular text-ink-2 whitespace-nowrap">
+                        {formatRupees(slip.over_kilo_pay)}
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular text-ink-2 whitespace-nowrap">
+                        {formatRupees(slip.allowances)}
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular font-semibold text-ink whitespace-nowrap">
+                        {formatRupees(slip.gross)}
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular text-sky whitespace-nowrap">
+                        {formatRupees(slip.epf_employee)}
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular text-alert whitespace-nowrap">
+                        {formatRupees(slip.advance_deducted)}
+                      </td>
+                      <td className="px-3 py-3 text-right font-mono tabular font-bold text-tea bg-tea-2/60 whitespace-nowrap">
+                        {formatRupees(slip.net)}
+                      </td>
 
-                    {/* Basic */}
-                    <td className="p-3.5 text-right font-mono text-slate-300">
-                      {formatRupees(slip.basic_pay)}
-                    </td>
+                      {/* Actions: Play Audio + View Breakdown */}
+                      <td className="px-3 py-2">
+                        <div className="flex items-center justify-center gap-2">
+                          {slip.worker_no && (
+                            <button
+                              type="button"
+                              onClick={() => handlePlayAudio(slip.worker_no!)}
+                              disabled={isPlaying}
+                              title={t('payroll.table.playAudio')}
+                              className={`press min-h-11 px-3 inline-flex items-center gap-2 rounded-md border-2 border-ink shadow-[var(--shadow-hard-sm)] font-display font-bold uppercase tracking-[0.06em] whitespace-nowrap cursor-pointer disabled:cursor-not-allowed ${
+                                isThisPlaying
+                                  ? 'bg-ink text-signal animate-pulse'
+                                  : 'bg-signal text-ink hover:brightness-105 disabled:opacity-45'
+                              }`}
+                            >
+                              <Icon name={isThisPlaying ? 'speaker' : 'play'} size={18} strokeWidth={2.4} />
+                              <span>
+                                {isThisPlaying ? t('payroll.table.playingAudio') : t('payroll.table.playAudio')}
+                              </span>
+                            </button>
+                          )}
 
-                    {/* Over kilo */}
-                    <td className="p-3.5 text-right font-mono text-slate-300">
-                      {formatRupees(slip.over_kilo_pay)}
-                    </td>
-
-                    {/* Allowances */}
-                    <td className="p-3.5 text-right font-mono text-slate-300">
-                      {formatRupees(slip.allowances)}
-                    </td>
-
-                    {/* Gross */}
-                    <td className="p-3.5 text-right font-mono font-semibold text-white">
-                      {formatRupees(slip.gross)}
-                    </td>
-
-                    {/* EPF (8%) */}
-                    <td className="p-3.5 text-right font-mono text-amber-300">
-                      {formatRupees(slip.epf_employee)}
-                    </td>
-
-                    {/* Advance */}
-                    <td className="p-3.5 text-right font-mono text-rose-300">
-                      {formatRupees(slip.advance_deducted)}
-                    </td>
-
-                    {/* Net Pay */}
-                    <td className="p-3.5 text-right font-mono font-bold text-emerald-400 bg-emerald-950/20">
-                      {formatRupees(slip.net)}
-                    </td>
-
-                    {/* Actions: Play Audio + View Breakdown */}
-                    <td className="p-3.5 text-center">
-                      <div className="flex items-center justify-center gap-2">
-                        {slip.worker_no && (
                           <button
                             type="button"
-                            onClick={() => handlePlayAudio(slip.worker_no!)}
-                            disabled={isPlaying}
-                            className={`px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-all flex items-center gap-1 ${
-                              isThisPlaying
-                                ? 'bg-amber-500 text-slate-950 font-bold animate-pulse'
-                                : 'bg-emerald-600 hover:bg-emerald-500 text-white shadow'
+                            onClick={() => setActiveModalPayslip(isOpen ? null : slip)}
+                            aria-expanded={isOpen}
+                            aria-controls={isOpen ? stubId : undefined}
+                            aria-label={t('payroll.table.breakdown')}
+                            title={t('payroll.table.breakdown')}
+                            className={`press min-h-11 min-w-11 grid place-items-center rounded-md border-2 border-ink shadow-[var(--shadow-hard-sm)] cursor-pointer ${
+                              isOpen ? 'bg-ink text-paper' : 'bg-[#fbf8f1] text-ink hover:bg-paper-2'
                             }`}
-                            title={t('payroll.table.playAudio')}
                           >
-                            <span>{isThisPlaying ? '🔊' : '▶️'}</span>
-                            <span>
-                              {isThisPlaying
-                                ? t('payroll.table.playingAudio')
-                                : t('payroll.table.playAudio')}
-                            </span>
+                            <Icon name="payslip" size={20} strokeWidth={2.2} />
                           </button>
-                        )}
+                        </div>
+                      </td>
+                    </tr>
 
-                        <button
-                          type="button"
-                          onClick={() => setActiveModalPayslip(slip)}
-                          className="px-2 py-1 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 cursor-pointer transition-colors"
-                          title={t('payroll.table.breakdown')}
-                        >
-                          📄
-                        </button>
-                      </div>
-                    </td>
-                  </tr>
+                    {/* Payslip breakdown, printed as a tear-off stub */}
+                    {isOpen && (
+                      <tr className="border-t border-rule">
+                        <td className="w-11 min-w-11 px-2 border-r-[1.5px] border-margin" />
+                        <td colSpan={11} className="px-3 pb-4 pt-3">
+                          <div
+                            id={stubId}
+                            className="max-w-2xl border-t-2 border-dashed border-ink-3 pt-3"
+                          >
+                            <div className="border-2 border-ink rounded-b-md bg-[#fbf8f1] shadow-[var(--shadow-hard-sm)]">
+                              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-ink px-4 py-2.5">
+                                <h3 className="font-display font-bold uppercase text-xl text-ink">
+                                  {t('payroll.breakdownTitle')}
+                                </h3>
+                                <span className="font-mono text-sm text-ink-2">
+                                  {slip.worker_name} ({slip.worker_no})
+                                </span>
+                              </div>
+                              <ol className="font-mono text-sm sm:text-base text-ink-2">
+                                {slip.breakdown.map((line, lineIdx) => (
+                                  <li
+                                    key={lineIdx}
+                                    className={`px-4 py-2 ${lineIdx > 0 ? 'border-t border-dashed border-rule' : ''}`}
+                                  >
+                                    {line}
+                                  </li>
+                                ))}
+                              </ol>
+                              <div className="flex flex-wrap items-center justify-between gap-3 border-t-2 border-ink px-4 py-3">
+                                <span className="flex items-baseline gap-3">
+                                  <Tag tone="tea">{t('payroll.table.net')}</Tag>
+                                  <span className="font-mono tabular text-xl font-bold text-tea">
+                                    {formatRupees(slip.net)}
+                                  </span>
+                                </span>
+                                <ActionButton tone="paper" icon="cross" onClick={() => setActiveModalPayslip(null)}>
+                                  {t('payroll.close')}
+                                </ActionButton>
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
                 )
               })}
             </tbody>
           </table>
         </div>
       ) : (
-        <div className="p-16 text-center rounded-2xl border border-dashed border-emerald-800/40 bg-slate-900/30 text-slate-400">
-          <p className="text-base mb-4">{t('payroll.emptyNotice')}</p>
-          <button
-            type="button"
-            onClick={loadDemoPayroll}
-            disabled={isLoadingDemo}
-            className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-medium shadow-md transition-colors inline-flex items-center gap-2 cursor-pointer text-sm"
-          >
-            📋 {t('payroll.loadDemo')}
-          </button>
-        </div>
-      )}
-
-      {/* Payslip Breakdown Modal */}
-      {activeModalPayslip && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-fade-in">
-          <div className="bg-slate-900 border border-emerald-700/60 rounded-2xl p-6 max-w-xl w-full shadow-2xl">
-            <div className="flex items-center justify-between pb-4 border-b border-slate-800 mb-4">
-              <div>
-                <h3 className="text-lg font-bold text-white">
-                  {t('payroll.breakdownTitle')}
-                </h3>
-                <p className="text-xs text-emerald-400">
-                  {activeModalPayslip.worker_name} ({activeModalPayslip.worker_no})
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setActiveModalPayslip(null)}
-                className="text-slate-400 hover:text-white p-1 rounded-lg bg-slate-800 hover:bg-slate-700 cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className="space-y-2 mb-6 text-xs sm:text-sm text-slate-300">
-              {activeModalPayslip.breakdown.map((line, idx) => (
-                <div
-                  key={idx}
-                  className="p-2.5 rounded-lg bg-slate-800/60 border border-slate-700/50 flex items-center justify-between"
-                >
-                  <span>{line}</span>
-                </div>
-              ))}
-            </div>
-
-            <div className="flex justify-end">
-              <button
-                type="button"
-                onClick={() => setActiveModalPayslip(null)}
-                className="px-5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-medium cursor-pointer"
-              >
-                {t('payroll.close')}
-              </button>
-            </div>
-          </div>
+        <div className="border-2 border-dashed border-ink-3 rounded-md bg-[#fbf8f1] px-6 py-14 text-center">
+          <Icon name="payslip" size={40} className="mx-auto text-ink-3" />
+          <p className="mt-4 mb-6 text-lg text-ink-2 max-w-xl mx-auto">{t('payroll.emptyNotice')}</p>
+          <ActionButton onClick={loadDemoPayroll} disabled={isLoadingDemo} icon="ledger" tone="signal">
+            {t('payroll.loadDemo')}
+          </ActionButton>
         </div>
       )}
     </div>
