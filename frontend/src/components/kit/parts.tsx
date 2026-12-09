@@ -1,93 +1,81 @@
 /**
- * Shared building blocks for the "ledger + factory floor" look.
- * Paper surfaces hold things to read; machine (charcoal) panels hold totals and controls.
+ * Shared building blocks for the "estate app" look:
+ * white rounded cards for reading, deep tea-green panels for totals,
+ * pill-shaped controls, and photo banners at the top of each page.
  */
 import type { ReactNode } from 'react'
 import { rupeeParts } from '../../utils/money'
 import { Icon, type IconName } from './icons'
+import { PHOTOS, type PhotoName } from './photos'
 
 type Tone = 'tea' | 'cinnamon' | 'signal' | 'alert' | 'sky' | 'ink'
 
 const TONE_TEXT: Record<Tone, string> = {
-  tea: 'text-tea',
-  cinnamon: 'text-cinnamon',
-  signal: 'text-signal',
-  alert: 'text-alert',
-  sky: 'text-sky',
-  ink: 'text-ink',
+  tea: 'text-tea bg-tea-2',
+  cinnamon: 'text-cinnamon bg-cinnamon-2',
+  signal: 'text-signal-dim bg-[#eef8d2]',
+  alert: 'text-alert bg-alert-2',
+  sky: 'text-sky bg-sky-2',
+  ink: 'text-ink-2 bg-paper-2',
 }
 
 const TONE_BG: Record<Tone, string> = {
-  tea: 'bg-tea text-paper',
-  cinnamon: 'bg-cinnamon text-paper',
-  signal: 'bg-signal text-ink',
-  alert: 'bg-alert text-paper',
-  sky: 'bg-sky text-paper',
-  ink: 'bg-ink text-paper',
+  tea: 'bg-tea text-white',
+  cinnamon: 'bg-cinnamon text-white',
+  signal: 'bg-signal text-machine',
+  alert: 'bg-alert text-white',
+  sky: 'bg-sky text-white',
+  ink: 'bg-machine text-white',
 }
 
-/** Small stencil-cut section label, like paint on a crate: "01 · PAY". */
+const TONE_SOFT: Record<Tone, string> = {
+  tea: 'bg-tea-2 text-tea',
+  cinnamon: 'bg-cinnamon-2 text-cinnamon',
+  signal: 'bg-[#eef8d2] text-signal-dim',
+  alert: 'bg-alert-2 text-alert',
+  sky: 'bg-sky-2 text-sky',
+  ink: 'bg-paper-2 text-ink',
+}
+
+/** Small eyebrow label above a section: "Payroll", "This month". */
 export function Stencil({ children, className = '' }: { children: ReactNode; className?: string }) {
   return (
-    <span className={`font-stencil uppercase tracking-[0.14em] text-[0.95rem] leading-none ${className}`}>{children}</span>
+    <span className={`font-semibold uppercase tracking-[0.12em] text-[0.78rem] leading-none ${className}`}>{children}</span>
   )
 }
 
-/** Condensed uppercase caption used above numbers and in tables. */
+/** Muted label above numbers and in table headers. */
 export function Caption({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return (
-    <span className={`font-display font-semibold uppercase tracking-[0.08em] text-[0.95rem] ${className}`}>{children}</span>
-  )
+  return <span className={`font-medium text-[0.9rem] ${className}`}>{children}</span>
 }
 
-/** Paper card with an ink border and a hard print shadow. */
+/** White rounded card with a hairline border and a soft shadow. */
 export function Sheet({
   children,
   className = '',
-  ruled = false,
   as: Tag = 'div',
 }: {
   children: ReactNode
   className?: string
+  /** Kept for older call sites; cards are plain white now. */
   ruled?: boolean
   as?: 'div' | 'section' | 'article' | 'li'
 }) {
   return (
-    <Tag
-      className={`relative border-2 border-ink rounded-md shadow-[var(--shadow-hard)] ${
-        ruled ? 'ledger-sheet' : 'bg-[#fbf8f1]'
-      } ${className}`}
-    >
+    <Tag className={`relative bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)] ${className}`}>
       {children}
     </Tag>
   )
 }
 
-/** Charcoal machine panel with corner screws. */
+/** Deep tea-green panel for totals and primary actions. */
 export function Machine({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return (
-    <div className={`machine relative rounded-md border-2 border-ink shadow-[var(--shadow-hard)] ${className}`}>
-      <Screw className="left-2 top-2" />
-      <Screw className="right-2 top-2" />
-      <Screw className="left-2 bottom-2" />
-      <Screw className="right-2 bottom-2" />
-      {children}
-    </div>
-  )
-}
-
-function Screw({ className }: { className: string }) {
-  return (
-    <span
-      aria-hidden="true"
-      className={`absolute w-2 h-2 rounded-full bg-machine-3 border border-black/60 shadow-[inset_0_1px_0_rgba(255,255,255,0.15)] ${className}`}
-    />
-  )
+  return <div className={`machine relative rounded-3xl overflow-hidden shadow-[var(--shadow-hard)] ${className}`}>{children}</div>
 }
 
 /**
- * Weighing-scale style readout of a rupee amount in integer cents.
- * The unlit "8" segments behind the digits make it read like a real display.
+ * Big rupee amount (integer cents) on a deep green card, like the balance
+ * card of a banking app.
  */
 export function RupeeReadout({
   cents,
@@ -103,75 +91,76 @@ export function RupeeReadout({
   note?: ReactNode
 }) {
   const { sign, rupees, cents: cc } = rupeeParts(cents)
-  const digitSize = size === 'xl' ? 'text-[2.6rem] sm:text-6xl' : size === 'lg' ? 'text-[2.1rem] sm:text-5xl' : 'text-3xl'
-  const color = tone === 'tea' ? 'text-[#9fe0a8]' : tone === 'alert' ? 'text-[#ff9b8f]' : 'text-signal'
+  const digitSize = size === 'xl' ? 'text-[2.7rem] sm:text-6xl' : size === 'lg' ? 'text-[2.2rem] sm:text-5xl' : 'text-3xl'
+  const color = tone === 'alert' ? 'text-[#ffb3a9]' : tone === 'tea' ? 'text-white' : 'text-signal'
   return (
-    <Machine className="px-5 pt-4 pb-5">
-      <div className="flex items-baseline justify-between gap-3">
+    <Machine className="px-6 pt-5 pb-6">
+      <div className="flex items-center justify-between gap-3">
         <Caption className="text-steel">{label}</Caption>
-        <Caption className="text-steel/80">LKR</Caption>
+        <span className="rounded-full bg-white/10 px-2.5 py-1 text-xs font-semibold tracking-wide text-steel">LKR</span>
       </div>
-      <div className="mt-2 rounded-sm bg-black/55 border border-black px-3 py-2 shadow-[inset_0_2px_6px_rgba(0,0,0,0.6)] overflow-hidden">
-        <p className={`scale-digits font-semibold leading-none ${digitSize} ${color} whitespace-nowrap`}>
-          {sign}
-          {rupees}
-          <span className="text-[0.55em] align-top opacity-80">.{cc}</span>
-        </p>
-      </div>
-      {note && <div className="mt-3 text-[1.05rem] text-paper/80">{note}</div>}
+      <p className={`scale-digits mt-3 leading-none ${digitSize} ${color} whitespace-nowrap`}>
+        <span className="text-[0.5em] font-semibold text-steel mr-1 align-[0.35em]">Rs</span>
+        {sign}
+        {rupees}
+        <span className="text-[0.5em] align-[0.6em] opacity-70">.{cc}</span>
+      </p>
+      {note && <div className="mt-4 text-[1.02rem] text-white/80">{note}</div>}
     </Machine>
   )
 }
 
-/** Small readout of any number with a unit (kg, days). */
+/** Small stat tile for a number with a unit (kg, days). */
 export function UnitReadout({ value, unit, label }: { value: string; unit: string; label: ReactNode }) {
   return (
-    <div className="machine rounded-md border-2 border-ink px-3 py-2.5">
-      <Caption className="text-steel block text-[0.8rem]">{label}</Caption>
-      <p className="scale-digits text-2xl text-signal leading-tight whitespace-nowrap">
+    <div className="rounded-2xl bg-card border border-rule px-4 py-3 shadow-[var(--shadow-hard-sm)]">
+      <Caption className="text-ink-3 block text-[0.82rem]">{label}</Caption>
+      <p className="scale-digits text-2xl text-ink leading-tight whitespace-nowrap mt-0.5">
         {value}
-        <span className="text-sm text-steel ml-1">{unit}</span>
+        <span className="text-sm font-medium text-ink-3 ml-1">{unit}</span>
       </p>
     </div>
   )
 }
 
-/** A big icon chip, square with ink border: the "button plate" on a machine. */
+/** Rounded icon tile with a soft tinted background. */
 export function IconPlate({
   name,
   tone = 'ink',
   size = 'lg',
+  solid = false,
 }: {
   name: IconName
   tone?: Tone
   size?: 'md' | 'lg'
+  solid?: boolean
 }) {
-  const box = size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'
+  const box = size === 'lg' ? 'w-14 h-14 rounded-2xl' : 'w-11 h-11 rounded-xl'
   return (
-    <span className={`${box} shrink-0 grid place-items-center rounded-md border-2 border-ink ${TONE_BG[tone]}`}>
-      <Icon name={name} size={size === 'lg' ? 34 : 26} strokeWidth={2.2} />
+    <span className={`${box} shrink-0 grid place-items-center ${solid ? TONE_BG[tone] : TONE_SOFT[tone]}`}>
+      <Icon name={name} size={size === 'lg' ? 28 : 22} strokeWidth={2} />
     </span>
   )
 }
 
-/** Status tag like a printed label: VERIFIED / CHECK / ESTIMATE. */
+/** Status pill: Verified / Check / Estimate. */
 export function Tag({ children, tone = 'ink', icon }: { children: ReactNode; tone?: Tone; icon?: IconName }) {
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-sm border-2 border-current px-1.5 py-0.5 font-display font-bold uppercase tracking-[0.08em] text-[0.85rem] leading-none ${TONE_TEXT[tone]}`}
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-semibold text-[0.8rem] leading-none whitespace-nowrap ${TONE_TEXT[tone]}`}
     >
-      {icon && <Icon name={icon} size={14} strokeWidth={2.6} />}
+      {icon && <Icon name={icon} size={13} strokeWidth={2.6} />}
       {children}
     </span>
   )
 }
 
-/** Yellow-black hazard strip used above warnings. */
+/** Thin amber accent line above warnings. */
 export function HazardBar({ className = '' }: { className?: string }) {
-  return <div aria-hidden="true" className={`hazard h-2.5 ${className}`} />
+  return <div aria-hidden="true" className={`hazard h-1 ${className}`} />
 }
 
-/** Segmented crop switch (tea / cinnamon) with icon plates. */
+/** Segmented pill switch (tea / cinnamon). */
 export function CropSwitch<T extends string>({
   value,
   options,
@@ -190,9 +179,9 @@ export function CropSwitch<T extends string>({
       role="radiogroup"
       aria-label={label}
       style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}
-      className={`grid gap-0 border-2 border-ink rounded-md overflow-hidden shadow-[var(--shadow-hard-sm)]`}
+      className="grid gap-1 p-1 rounded-full bg-paper-2 border border-rule"
     >
-      {options.map((o, i) => {
+      {options.map((o) => {
         const on = o.value === value
         return (
           <button
@@ -201,11 +190,11 @@ export function CropSwitch<T extends string>({
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.value)}
-            className={`flex items-center justify-center gap-2 font-display font-bold uppercase tracking-[0.06em] ${
-              big ? 'min-h-16 text-2xl' : 'min-h-11 text-lg'
-            } ${i > 0 ? 'border-l-2 border-ink' : ''} ${on ? TONE_BG[o.tone] : 'bg-[#fbf8f1] text-ink-2 hover:bg-paper-2'}`}
+            className={`flex items-center justify-center gap-2 rounded-full font-semibold transition-colors ${
+              big ? 'min-h-14 text-xl' : 'min-h-10 text-base'
+            } ${on ? `${TONE_BG[o.tone]} shadow-[var(--shadow-hard-sm)]` : 'text-ink-2 hover:bg-white'}`}
           >
-            <Icon name={o.icon} size={big ? 26 : 20} strokeWidth={2.2} />
+            <Icon name={o.icon} size={big ? 24 : 18} strokeWidth={2.2} />
             {o.label}
           </button>
         )
@@ -214,7 +203,7 @@ export function CropSwitch<T extends string>({
   )
 }
 
-/** Primary/secondary industrial button for advanced screens. */
+/** Rounded pill button. tone="paper" is the white secondary style. */
 export function ActionButton({
   children,
   onClick,
@@ -232,16 +221,62 @@ export function ActionButton({
   type?: 'button' | 'submit'
   className?: string
 }) {
-  const colors = tone === 'paper' ? 'bg-[#fbf8f1] text-ink hover:bg-paper-2' : TONE_BG[tone]
+  const colors =
+    tone === 'paper' ? 'bg-card text-ink border border-rule hover:bg-paper-2' : `${TONE_BG[tone]} hover:brightness-110`
   return (
     <button
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`press inline-flex items-center justify-center gap-2 min-h-12 px-4 rounded-md border-2 border-ink shadow-[var(--shadow-hard-sm)] font-display font-bold uppercase tracking-[0.06em] text-lg disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer ${colors} ${className}`}
+      className={`press inline-flex items-center justify-center gap-2 min-h-12 px-5 rounded-full font-semibold text-base shadow-[var(--shadow-hard-sm)] disabled:opacity-45 disabled:cursor-not-allowed cursor-pointer ${colors} ${className}`}
     >
-      {icon && <Icon name={icon} size={20} strokeWidth={2.4} />}
+      {icon && <Icon name={icon} size={20} strokeWidth={2.2} />}
       {children}
     </button>
   )
+}
+
+/**
+ * Page header with an estate photo behind the title.
+ * Every full-mode screen opens with one, so each page has its own picture.
+ */
+export function PhotoBanner({
+  photo,
+  eyebrow,
+  title,
+  subtitle,
+  children,
+  position = 'center',
+}: {
+  photo: PhotoName
+  eyebrow?: ReactNode
+  title: ReactNode
+  subtitle?: ReactNode
+  children?: ReactNode
+  position?: string
+}) {
+  return (
+    <section className="relative overflow-hidden rounded-[2rem] min-h-[15rem] sm:min-h-[17rem] flex items-end shadow-[var(--shadow-hard)]">
+      <img
+        src={PHOTOS[photo]}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover"
+        style={{ objectPosition: position }}
+      />
+      <div className="absolute inset-0 photo-scrim" />
+      <div className="relative w-full px-6 sm:px-8 pt-16 pb-6 sm:pb-8 flex flex-wrap items-end justify-between gap-5 text-white">
+        <div className="max-w-2xl">
+          {eyebrow && <Stencil className="text-signal">{eyebrow}</Stencil>}
+          <h1 className="mt-2 text-3xl sm:text-[2.6rem] font-bold leading-[1.08] tracking-[-0.02em]">{title}</h1>
+          {subtitle && <p className="mt-2 text-base sm:text-lg text-white/85 leading-relaxed">{subtitle}</p>}
+        </div>
+        {children && <div className="flex flex-wrap gap-2">{children}</div>}
+      </div>
+    </section>
+  )
+}
+
+/** Standard page frame for full-mode screens. */
+export function Page({ children, className = '' }: { children: ReactNode; className?: string }) {
+  return <div className={`max-w-7xl mx-auto w-full px-4 sm:px-6 pt-6 pb-16 space-y-6 ${className}`}>{children}</div>
 }

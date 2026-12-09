@@ -12,6 +12,7 @@ import { CinnamonView } from './components/CinnamonView'
 import { FirstRunLanguage } from './components/FirstRunLanguage'
 import { SeeyaApp } from './components/seeya/SeeyaApp'
 import { useAppMode } from './hooks/useAppMode'
+import { LogoMark } from './components/kit/icons'
 import type { PayrollSummaryResponse } from './types'
 import type { CinnamonPayrollResponse } from './types/business'
 
@@ -41,7 +42,7 @@ export default function App() {
   if (mode === 'simple') return <SeeyaApp onAdvanced={() => setMode('advanced')} />
 
   return (
-    <div className="min-h-screen text-ink flex flex-col selection:bg-signal selection:text-ink">
+    <div className="min-h-screen text-ink flex flex-col selection:bg-signal selection:text-machine">
       {/* Navigation Bar */}
       <Navigation activeTab={activeTab} onSelectTab={setActiveTab} onSimpleMode={() => setMode('simple')} />
 
@@ -68,10 +69,15 @@ export default function App() {
         {activeTab === 'talk' && <TalkView />}
       </main>
 
-      <footer className="machine border-t-4 border-signal">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-wrap items-center justify-between gap-3">
-          <span className="font-stencil uppercase tracking-[0.14em] text-paper/90">{t('app.title')}</span>
-          <span className="text-sm text-paper/75">{t('app.footer')}</span>
+      <footer className="mt-auto border-t border-rule bg-card">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3">
+          <span className="flex items-center gap-2.5">
+            <LogoMark size={28} />
+            <span className="font-bold tracking-tight">{t('app.title')}</span>
+          </span>
+          <span className="text-sm text-ink-3">
+            {t('app.footer')} · {t('app.photoCredit')}
+          </span>
         </div>
       </footer>
     </div>

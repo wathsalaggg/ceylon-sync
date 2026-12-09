@@ -232,10 +232,9 @@ export function Icon({
 export function LogoMark({ size = 40, className }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" focusable="false" className={className}>
-      <rect x="2" y="2" width="44" height="44" rx="4" fill="#1c1b17" />
-      <rect x="2" y="2" width="44" height="44" rx="4" fill="none" stroke="#f4b400" strokeWidth="2" strokeDasharray="4 3" opacity="0.55" />
-      <path d="M11 37c0-15 9-24 26-26-1 17-11 26-26 26z" fill="#2e6a3a" />
-      <path d="m15.5 26.5 6 6L35 15" fill="none" stroke="#f3eee2" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="2" y="2" width="44" height="44" rx="14" fill="#0f2a1d" />
+      <path d="M12 36c0-14 9-23 25-25-1 16-10 25-25 25z" fill="#c9ef6a" />
+      <path d="m16 26.5 5.5 5.5L33.5 17" fill="none" stroke="#0f2a1d" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   )
 }

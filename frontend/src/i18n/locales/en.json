@@ -6,7 +6,8 @@
     "badge": "DevFest Sri Lanka 2026 • AI Kasthiram (Track 4: Future of Work)",
     "footer": "Built by Team Zen • AI reads and talks; code does the math",
     "language": "Language",
-    "selectLanguage": "Select Language"
+    "selectLanguage": "Select Language",
+    "photoCredit": "Photos from Unsplash"
   },
   "nav": {
     "home": "Home",
@@ -293,6 +294,7 @@
     "s1": "Snap the page",
     "s2": "Check flagged rows",
     "s3": "Pay and hear payslips",
-    "open": "Open"
+    "open": "Open",
+    "cropsTitle": "Tea and cinnamon, one office"
   }
 }
