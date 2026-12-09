@@ -225,7 +225,7 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
             </div>
             {current.raw_text && (
               <p className="mt-1 text-xl text-ink-2 italic">
-                <Caption className="not-italic text-ink-3 mr-2">✎</Caption>“{current.raw_text}”
+                <Icon name="note" size={18} className="inline -mt-1 mr-1.5 text-ink-3 not-italic" />“{current.raw_text}”
               </p>
             )}
             {current.has_correction && (

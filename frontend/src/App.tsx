@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { Navigation } from './components/Navigation'
 import type { TabKey } from './components/Navigation'
@@ -21,6 +21,11 @@ export default function App() {
   const [payrollData, setPayrollData] = useState<PayrollSummaryResponse | null>(null)
   const [cinnamonPhotoPayroll, setCinnamonPhotoPayroll] = useState<CinnamonPayrollResponse | null>(null)
   const { mode, setMode, langChosen, markLangChosen } = useAppMode()
+
+  // Each tab is its own page: start it at the top, not where the last one was scrolled.
+  useEffect(() => {
+    window.scrollTo({ top: 0 })
+  }, [activeTab])
 
   const handlePayrollCalculated = (summary: PayrollSummaryResponse) => {
     setPayrollData(summary)
