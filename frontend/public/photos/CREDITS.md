@@ -9,7 +9,7 @@ non-commercial use, no permission needed). Credit is not required but given here
 | estate-hero.webp | Jerry Kavan | https://unsplash.com/@jerrykavan |
 | estate-path.webp | Rowan Heuvel | https://unsplash.com/@insolitus |
 | estate-aerial.webp | Lasath Jayawardana | https://unsplash.com/@ljay55 |
-| pluckers-aerial.webp | 一只猫的橘 | https://unsplash.com/@seelean |
+| pluckers-aerial.webp | gemmmm (Sri Lanka) | https://unsplash.com/@gemmafjam |
 | plucker-elder.webp | Kasun Peiris | https://unsplash.com/@peiris |
 | plucker-woman.webp | Asantha Abeysooriya | https://unsplash.com/@asanthapdn003 |
 | pluckers-group.webp | Olga Bykova (Ella, Sri Lanka) | https://unsplash.com/@olga_bykova |
