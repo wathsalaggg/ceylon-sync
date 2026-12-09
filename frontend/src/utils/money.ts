@@ -26,3 +26,13 @@ export function spokenRupees(cents: number, rupeesWord: string): string {
   const amount = rest ? `${rupees}.${rest.toString().padStart(2, '0')}` : rupees
   return `${cents < 0 ? '-' : ''}${rupeesWord} ${amount}`
 }
+
+/** Split integer cents into display parts for big readouts: 39284900 -> { sign: '', rupees: '392,849', cents: '00' }. */
+export function rupeeParts(cents: number): { sign: string; rupees: string; cents: string } {
+  const abs = Math.abs(Math.round(cents))
+  return {
+    sign: cents < 0 ? '-' : '',
+    rupees: Math.floor(abs / 100).toLocaleString('en-US'),
+    cents: (abs % 100).toString().padStart(2, '0'),
+  }
+}

@@ -11,13 +11,148 @@
 @import "@fontsource/noto-sans-tamil/500.css";
 @import "@fontsource/noto-sans-tamil/600.css";
 @import "@fontsource/noto-sans-tamil/700.css";
+@import "@fontsource/barlow-condensed/500";
+@import "@fontsource/barlow-condensed/600";
+@import "@fontsource/barlow-condensed/700";
+@import "@fontsource/barlow-condensed/800";
+@import "@fontsource/big-shoulders-stencil-display/800";
+@import "@fontsource/ibm-plex-mono/500";
+@import "@fontsource/ibm-plex-mono/600";
 
+/*
+ * Ceylon Sync design system: "ledger + factory floor".
+ * Paper screens for reading (like the checkroll book people already use),
+ * charcoal machine panels for totals and actions (like a weighing scale or a
+ * factory control board). Sinhala and Tamil always fall back to Noto.
+ */
 @theme {
   --font-sans: "Noto Sans", "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
+  --font-display: "Barlow Condensed", "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
+  --font-stencil: "Big Shoulders Stencil Display", "Barlow Condensed", "Noto Sans Sinhala", "Noto Sans Tamil", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Paper and ink */
+  --color-paper: #f3eee2;
+  --color-paper-2: #e9e1cf;
+  --color-paper-3: #ded3bb;
+  --color-rule: #cfc3a8;
+  --color-margin: #c4553a;
+  --color-ink: #1c1b17;
+  --color-ink-2: #4a463d;
+  --color-ink-3: #6f695c;
+
+  /* Machine (charcoal steel) */
+  --color-machine: #222320;
+  --color-machine-2: #2d2e2a;
+  --color-machine-3: #3a3b36;
+  --color-steel: #9a9c92;
+
+  /* Signals */
+  --color-signal: #f4b400;
+  --color-signal-dim: #6b5310;
+  --color-tea: #2e6a3a;
+  --color-tea-2: #dce7d2;
+  --color-cinnamon: #a3472a;
+  --color-cinnamon-2: #f0dccb;
+  --color-alert: #b3261e;
+  --color-alert-2: #f6d9d4;
+  --color-sky: #24577a;
+  --color-sky-2: #d6e3ec;
+
+  --shadow-hard: 4px 4px 0 0 #1c1b17;
+  --shadow-hard-sm: 2px 2px 0 0 #1c1b17;
+}
+
+html {
+  background: var(--color-paper);
 }
 
 body {
   font-family: var(--font-sans);
   margin: 0;
   min-height: 100vh;
+  color: var(--color-ink);
+  background-color: var(--color-paper);
+  /* Faint paper tone made from two soft gradients, no image files. */
+  background-image:
+    radial-gradient(circle at 20% 10%, rgb(255 255 255 / 0.55), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgb(160 140 100 / 0.14), transparent 50%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ruled ledger paper with a red margin line, like the checkroll book. */
+.ledger-sheet {
+  background-color: #f9f5ec;
+  background-image:
+    linear-gradient(to right, transparent 2.75rem, var(--color-margin) 2.75rem, var(--color-margin) calc(2.75rem + 1.5px), transparent calc(2.75rem + 1.5px)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(2.5rem - 1px), var(--color-rule) calc(2.5rem - 1px), var(--color-rule) 2.5rem);
+}
+
+/* Diagonal safety stripes for warnings and headers. */
+.hazard {
+  background-image: repeating-linear-gradient(-45deg, var(--color-signal) 0 10px, var(--color-ink) 10px 20px);
+}
+
+/* Brushed-steel feel for machine panels. */
+.machine {
+  background-color: var(--color-machine);
+  background-image:
+    linear-gradient(180deg, rgb(255 255 255 / 0.06), transparent 45%),
+    repeating-linear-gradient(90deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px);
+  color: #f1ede3;
+}
+
+/* Weighing-scale display digits. */
+.scale-digits {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  text-shadow: 0 0 14px rgb(244 180 0 / 0.35);
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Press feedback for big physical-feeling buttons. */
+.press {
+  transition: transform 90ms ease, box-shadow 90ms ease;
+}
+.press:active:not(:disabled) {
+  transform: translate(3px, 3px);
+  box-shadow: 1px 1px 0 0 var(--color-ink);
+}
+
+/* Rubber stamp: double ruled border. */
+.stamp {
+  border: 3px solid currentColor;
+  outline: 1.5px solid currentColor;
+  outline-offset: -8px;
+}
+
+@keyframes listen-ring {
+  0% { box-shadow: 0 0 0 0 rgb(179 38 30 / 0.45); }
+  100% { box-shadow: 0 0 0 28px rgb(179 38 30 / 0); }
+}
+.listen-ring {
+  animation: listen-ring 1.2s ease-out infinite;
+}
+
+@keyframes scan {
+  0% { top: 0; }
+  100% { top: 100%; }
+}
+.scan-line {
+  animation: scan 1.6s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listen-ring, .scan-line, .animate-pulse { animation: none; }
+  .press { transition: none; }
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-signal);
+  outline-offset: 2px;
 }
