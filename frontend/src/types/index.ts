@@ -19,6 +19,8 @@ export interface ExtractedRow extends CheckrollRow {
 export interface ExtractionResponse {
   rows: ExtractedRow[]
   flagged_count: number
+  /** Names compared with the worker roster (Gemini embeddings), or skipped if that call failed */
+  name_check?: 'done' | 'skipped'
 }
 
 export interface Payslip {

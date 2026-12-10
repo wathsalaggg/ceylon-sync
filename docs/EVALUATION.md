@@ -136,3 +136,47 @@ The same 3 pages, sent through the same code the `/api/extract` route uses, one 
 - **Results change between runs:** the model does not give exactly the same answer every time (for example W011 was flagged in this run but not in the earlier run today). One run per page is not enough to give a reliable percentage.
 - **The two model runs are not a fair side-by-side:** the 5 Dec files were made with an older model and an older output format (no grade, no correction field).
 - **Agent:** only 2 live questions so far, because of the free-tier daily limit. The answer check looks for the key number in the reply; it allows rounding to the decimals shown (for example 5,560 for 5,559.9).
+
+## Name check with Gemini embeddings (10 Dec 2026)
+
+**Why:** in the live run above Gemini read every worker number right but misread 8 of 16 names at 0.95 confidence, so no flag fired. Pay is linked by worker number, so a name that does not match the worker list for that number is a reason to show the row to a person.
+
+**How it works** (`backend/app/ai/name_check.py`): after extraction, the name read for each row and the roster name for the same worker number are embedded with `gemini-embedding-001`, in **one batched call per page**. Code (not the AI) computes the cosine similarity. Below the threshold the row gets the reason *"Name 'X' doesn't look like worker W005 on the roster ('Y'). Check the name."* A worker number that is not on the roster gets *"Worker number W099 not on the roster. Check the number."* (no AI needed). Exact matches skip the AI. Roster embeddings are cached in memory and in `backend/.cache/name_embeddings.json`. If the embedding call fails (quota, network), extraction still succeeds, the response says `name_check: "skipped"` and the review screen shows a short note. `NAME_CHECK=off` turns it off; `NAME_CHECK_THRESHOLD` overrides the threshold.
+
+**The sample pages are not the demo estate's workers.** The 3 sample pages use the same numbers as the demo roster but mostly for different people (W001 on tea_page1 is කමල් පෙරේරා; on the demo roster W001 is කුමාර බණ්ඩාර; W013 to W016 are not on the demo roster at all). Only the cinnamon page matches the demo cinnamon roster (C001 to C006, same names). So for tuning we used the pages' **truth files as the roster** (16 named rows; the 6 unverified Tamil names are left out, as above).
+
+**Measured cosine similarities** (`gemini-embedding-001`, no task type; saved in `backend/eval/results/name_check_similarity.json`, re-print with `.venv/bin/python eval/eval_name_check.py`):
+
+| Pair group | Must be | Pairs | Min | Median | Max |
+|---|---|---|---|---|---|
+| Same person, other script (roster name vs English spelling, or Tamil script for a Sinhala name and Sinhala script for a Tamil name) | above | 32 | **0.815** | 0.896 | 0.945 |
+| Different worker (roster name vs another worker's name, same script and English) | below | 240 | 0.548 | 0.651 | **0.770** |
+| Misread by Gemini (read name vs roster name, same number) | below | 8 | 0.716 | 0.902 | 0.992 |
+
+**Chosen threshold: 0.79**, the middle of the gap between "different worker" (max 0.770) and "same person, other script" (min 0.815). On this data it never flags a correct cross-script spelling and always flags a different worker's name.
+
+**What it catches and what it misses**
+
+| Row | Written | Read | Similarity | Flagged at 0.79 |
+|---|---|---|---|---|
+| W005 | රංජිත් කුමාර | රොෂාන් කුමාර | 0.716 | **yes** |
+| C005 | පියසේන වීරසිංහ | ජයසේන වික්‍රමසිංහ | 0.807 | no |
+| W006 | ප්‍රියංකා දිසානායක | ශ්‍රියාංකා දිසානායක | 0.829 | no |
+| C003 | සෝමලතා ගමගේ | හේමලතා ගමගේ | 0.879 | no |
+| W007 | අජිත් රත්නායක | අජිත් සේනානායක | 0.902 | no |
+| C004 | ජයන්ත මුණසිංහ | ජයන්ත මුතුසිංහ | 0.921 | no |
+| C002 | ධර්මදාස විජේසිංහ | ධර්මදාස වික්‍රමසිංහ | 0.936 | no |
+| C001 | ගුණපාල සිරිවර්ධන | ගුණපාල සිරීවර්ධන | 0.992 | no |
+
+- It catches **1 of the 8** misreads. Embeddings see "same first name, similar surname" as the same person, which is what makes cross-script matching work, so it cannot also catch one-letter or one-word misreads. C001 differs by one vowel sign and is arguably a spelling variant.
+- What it does catch well: a **wrong person** under a worker number (a different worker's name, or a wrong number). Every one of the 240 different-worker pairs scored at or below 0.770.
+
+**Tried and not used**
+- `task_type=SEMANTIC_SIMILARITY`: all scores move up and the gap shrinks to 0.903 → 0.915; every misread scores above 0.88. Worse.
+- Minimum similarity over each name part (first name, surname) separately: single words written in another script score as low as 0.717, so the groups overlap. Worse.
+
+**Limits (please read)**
+- Small test: 16 roster names, 8 misreads, cross-script spellings written by the team (not by estate clerks). The threshold should be checked again on real pages and real rosters.
+- **Demo warning:** with the demo roster, uploading tea_page1 or tea_page2 flags nearly every row, because those pages are different people under the same numbers (see the `demo_roster_same_no` pairs in the JSON: 0.575 to 0.720 for different people). The cinnamon page matches its roster. Set `NAME_CHECK=off` in `.env` if that is not wanted in a demo.
+- Free tier quota counts **every name in the batch** as a request: 100 per minute for `gemini-embedding-001`. One page (16 rows plus roster names the first time) is about 30; several pages in one minute can hit the limit, and then the name check is skipped (the page still loads).
+- Live calls for this experiment: 4 embedding calls (plus 1 that got 429 for the per-minute limit), 0 text/vision calls.

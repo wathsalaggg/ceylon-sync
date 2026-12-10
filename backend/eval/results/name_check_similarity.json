@@ -1,0 +1,2448 @@
+{
+ "model": "gemini-embedding-001",
+ "task_type": null,
+ "embed_calls": 1,
+ "texts_embedded": 66,
+ "threshold": 0.79,
+ "summary": {
+  "demo_roster_same_no": {
+   "n": 16,
+   "min": 0.5754,
+   "median": 0.9119,
+   "max": 1.0
+  },
+  "misread": {
+   "n": 8,
+   "min": 0.7161,
+   "median": 0.9024,
+   "max": 0.9915
+  },
+  "other_worker": {
+   "n": 240,
+   "min": 0.5485,
+   "median": 0.6506,
+   "max": 0.7697
+  },
+  "same_person_other_script": {
+   "n": 32,
+   "min": 0.815,
+   "median": 0.8958,
+   "max": 0.9452
+  }
+ },
+ "pairs": [
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W001",
+   "a": "Kamal Perera",
+   "b": "කමල් පෙරේරා",
+   "similarity": 0.8936
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W001",
+   "a": "கமல் பெரேரா",
+   "b": "කමල් පෙරේරා",
+   "similarity": 0.9272
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W002",
+   "a": "Nimal Silva",
+   "b": "නිමල් සිල්වා",
+   "similarity": 0.9346
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W002",
+   "a": "நிமல் சில்வா",
+   "b": "නිමල් සිල්වා",
+   "similarity": 0.9452
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W003",
+   "a": "Sunil Bandara",
+   "b": "සුනිල් බණ්ඩාර",
+   "similarity": 0.9138
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W003",
+   "a": "சுனில் பண்டார",
+   "b": "සුනිල් බණ්ඩාර",
+   "similarity": 0.9228
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W004",
+   "a": "Chamila Jayawardena",
+   "b": "චමිලා ජයවර්ධන",
+   "similarity": 0.9061
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W004",
+   "a": "சமிலா ஜயவர்தன",
+   "b": "චමිලා ජයවර්ධන",
+   "similarity": 0.8733
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W005",
+   "a": "Ranjith Kumara",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.8923
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W005",
+   "a": "ரஞ்சித் குமார",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.8571
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W006",
+   "a": "Priyanka Dissanayake",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.8808
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W006",
+   "a": "பிரியங்கா திசாநாயக்க",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.9083
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W007",
+   "a": "Ajith Ratnayake",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.8894
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W007",
+   "a": "அஜித் ரத்நாயக்க",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.895
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W008",
+   "a": "Samanthi Herath",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.9081
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W008",
+   "a": "சமந்தி ஹேரத்",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.815
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W009",
+   "a": "Lakshmi Ramasamy",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.8861
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W009",
+   "a": "ලක්ෂ්මි රාමසාමි",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.9152
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "W010",
+   "a": "Murugan Selvam",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.8339
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "W010",
+   "a": "මුරුගන් සෙල්වම්",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.8743
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "C001",
+   "a": "Gunapala Siriwardena",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.9089
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "C001",
+   "a": "குணபால சிறிவர்தன",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.8958
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "C002",
+   "a": "Dharmadasa Wijesinghe",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.9009
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "C002",
+   "a": "தர்மதாச விஜேசிங்ஹ",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.8799
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "C003",
+   "a": "Somalatha Gamage",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.9077
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "C003",
+   "a": "சோமலதா கமகே",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.8441
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "C004",
+   "a": "Jayantha Munasinghe",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.856
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "C004",
+   "a": "ஜயந்த முனசிங்ஹ",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.9195
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "C005",
+   "a": "Piyasena Weerasinghe",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.8875
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "C005",
+   "a": "பியசேன வீரசிங்ஹ",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.88
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "en",
+   "worker_no": "C006",
+   "a": "Leelawathi Karunaratne",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.9018
+  },
+  {
+   "group": "same_person_other_script",
+   "variant": "other_script",
+   "worker_no": "C006",
+   "a": "லீலாவதி கருணாரத்ன",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.9159
+  },
+  {
+   "group": "misread",
+   "worker_no": "W005",
+   "page": "tea_page1",
+   "a": "රොෂාන් කුමාර",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.7161
+  },
+  {
+   "group": "misread",
+   "worker_no": "W006",
+   "page": "tea_page1",
+   "a": "ශ්‍රියාංකා දිසානායක",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.8288
+  },
+  {
+   "group": "misread",
+   "worker_no": "W007",
+   "page": "tea_page1",
+   "a": "අජිත් සේනානායක",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.9024
+  },
+  {
+   "group": "misread",
+   "worker_no": "C001",
+   "page": "cinnamon_page1",
+   "a": "ගුණපාල සිරීවර්ධන",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.9915
+  },
+  {
+   "group": "misread",
+   "worker_no": "C002",
+   "page": "cinnamon_page1",
+   "a": "ධර්මදාස වික්‍රමසිංහ",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.9364
+  },
+  {
+   "group": "misread",
+   "worker_no": "C003",
+   "page": "cinnamon_page1",
+   "a": "හේමලතා ගමගේ",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.8795
+  },
+  {
+   "group": "misread",
+   "worker_no": "C004",
+   "page": "cinnamon_page1",
+   "a": "ජයන්ත මුතුසිංහ",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.9209
+  },
+  {
+   "group": "misread",
+   "worker_no": "C005",
+   "page": "cinnamon_page1",
+   "a": "ජයසේන වික්‍රමසිංහ",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.8067
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~W002",
+   "a": "කමල් පෙරේරා",
+   "b": "නිමල් සිල්වා",
+   "similarity": 0.7215
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~W002",
+   "a": "Kamal Perera",
+   "b": "නිමල් සිල්වා",
+   "similarity": 0.684
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~W003",
+   "a": "කමල් පෙරේරා",
+   "b": "සුනිල් බණ්ඩාර",
+   "similarity": 0.7018
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~W003",
+   "a": "Kamal Perera",
+   "b": "සුනිල් බණ්ඩාර",
+   "similarity": 0.6786
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~W004",
+   "a": "කමල් පෙරේරා",
+   "b": "චමිලා ජයවර්ධන",
+   "similarity": 0.7345
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~W004",
+   "a": "Kamal Perera",
+   "b": "චමිලා ජයවර්ධන",
+   "similarity": 0.6878
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~W005",
+   "a": "කමල් පෙරේරා",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.6746
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~W005",
+   "a": "Kamal Perera",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.6735
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~W006",
+   "a": "කමල් පෙරේරා",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.6673
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~W006",
+   "a": "Kamal Perera",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.657
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~W007",
+   "a": "කමල් පෙරේරා",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.6651
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~W007",
+   "a": "Kamal Perera",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.6572
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~W008",
+   "a": "කමල් පෙරේරා",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6821
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~W008",
+   "a": "Kamal Perera",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6718
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~W009",
+   "a": "කමල් පෙරේරා",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.6082
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~W009",
+   "a": "Kamal Perera",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.5945
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~W010",
+   "a": "කමල් පෙරේරා",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.6073
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~W010",
+   "a": "Kamal Perera",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5913
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~C001",
+   "a": "කමල් පෙරේරා",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6602
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~C001",
+   "a": "Kamal Perera",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6442
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~C002",
+   "a": "කමල් පෙරේරා",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6523
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~C002",
+   "a": "Kamal Perera",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6514
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~C003",
+   "a": "කමල් පෙරේරා",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6883
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~C003",
+   "a": "Kamal Perera",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6547
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~C004",
+   "a": "කමල් පෙරේරා",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.648
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~C004",
+   "a": "Kamal Perera",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6512
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~C005",
+   "a": "කමල් පෙරේරා",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6584
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~C005",
+   "a": "Kamal Perera",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6633
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W001~C006",
+   "a": "කමල් පෙරේරා",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6655
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W001~C006",
+   "a": "Kamal Perera",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.638
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~W003",
+   "a": "නිමල් සිල්වා",
+   "b": "සුනිල් බණ්ඩාර",
+   "similarity": 0.7226
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~W003",
+   "a": "Nimal Silva",
+   "b": "සුනිල් බණ්ඩාර",
+   "similarity": 0.719
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~W004",
+   "a": "නිමල් සිල්වා",
+   "b": "චමිලා ජයවර්ධන",
+   "similarity": 0.6981
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~W004",
+   "a": "Nimal Silva",
+   "b": "චමිලා ජයවර්ධන",
+   "similarity": 0.6944
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~W005",
+   "a": "නිමල් සිල්වා",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.6925
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~W005",
+   "a": "Nimal Silva",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.6862
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~W006",
+   "a": "නිමල් සිල්වා",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.6431
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~W006",
+   "a": "Nimal Silva",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.644
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~W007",
+   "a": "නිමල් සිල්වා",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.6638
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~W007",
+   "a": "Nimal Silva",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.6651
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~W008",
+   "a": "නිමල් සිල්වා",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6742
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~W008",
+   "a": "Nimal Silva",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6585
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~W009",
+   "a": "නිමල් සිල්වා",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.5878
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~W009",
+   "a": "Nimal Silva",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.5927
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~W010",
+   "a": "නිමල් සිල්වා",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.6215
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~W010",
+   "a": "Nimal Silva",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.6311
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~C001",
+   "a": "නිමල් සිල්වා",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6782
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~C001",
+   "a": "Nimal Silva",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.662
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~C002",
+   "a": "නිමල් සිල්වා",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6725
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~C002",
+   "a": "Nimal Silva",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.67
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~C003",
+   "a": "නිමල් සිල්වා",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6454
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~C003",
+   "a": "Nimal Silva",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6397
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~C004",
+   "a": "නිමල් සිල්වා",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6819
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~C004",
+   "a": "Nimal Silva",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6776
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~C005",
+   "a": "නිමල් සිල්වා",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6434
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~C005",
+   "a": "Nimal Silva",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6498
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W002~C006",
+   "a": "නිමල් සිල්වා",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6362
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W002~C006",
+   "a": "Nimal Silva",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6372
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~W004",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "චමිලා ජයවර්ධන",
+   "similarity": 0.6896
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~W004",
+   "a": "Sunil Bandara",
+   "b": "චමිලා ජයවර්ධන",
+   "similarity": 0.6773
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~W005",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.6651
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~W005",
+   "a": "Sunil Bandara",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.6753
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~W006",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.634
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~W006",
+   "a": "Sunil Bandara",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.6288
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~W007",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.6574
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~W007",
+   "a": "Sunil Bandara",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.6679
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~W008",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6435
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~W008",
+   "a": "Sunil Bandara",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6418
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~W009",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.58
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~W009",
+   "a": "Sunil Bandara",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.5897
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~W010",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5789
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~W010",
+   "a": "Sunil Bandara",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5867
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~C001",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.672
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~C001",
+   "a": "Sunil Bandara",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6706
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~C002",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6362
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~C002",
+   "a": "Sunil Bandara",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6433
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~C003",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6378
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~C003",
+   "a": "Sunil Bandara",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6387
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~C004",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6525
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~C004",
+   "a": "Sunil Bandara",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6581
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~C005",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6324
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~C005",
+   "a": "Sunil Bandara",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6432
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W003~C006",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6273
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W003~C006",
+   "a": "Sunil Bandara",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6327
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~W005",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.648
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~W005",
+   "a": "Chamila Jayawardena",
+   "b": "රංජිත් කුමාර",
+   "similarity": 0.674
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~W006",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.6699
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~W006",
+   "a": "Chamila Jayawardena",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.6688
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~W007",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.6647
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~W007",
+   "a": "Chamila Jayawardena",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.6759
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~W008",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6785
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~W008",
+   "a": "Chamila Jayawardena",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6822
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~W009",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.6359
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~W009",
+   "a": "Chamila Jayawardena",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.6217
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~W010",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5485
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~W010",
+   "a": "Chamila Jayawardena",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5632
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~C001",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6883
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~C001",
+   "a": "Chamila Jayawardena",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6501
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~C002",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6335
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~C002",
+   "a": "Chamila Jayawardena",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6238
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~C003",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6802
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~C003",
+   "a": "Chamila Jayawardena",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6652
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~C004",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6503
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~C004",
+   "a": "Chamila Jayawardena",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6699
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~C005",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6451
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~C005",
+   "a": "Chamila Jayawardena",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6418
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W004~C006",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6838
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W004~C006",
+   "a": "Chamila Jayawardena",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6555
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~W006",
+   "a": "රංජිත් කුමාර",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.6551
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~W006",
+   "a": "Ranjith Kumara",
+   "b": "ප්‍රියංකා දිසානායක",
+   "similarity": 0.6574
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~W007",
+   "a": "රංජිත් කුමාර",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.7697
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~W007",
+   "a": "Ranjith Kumara",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.7384
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~W008",
+   "a": "රංජිත් කුමාර",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.7136
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~W008",
+   "a": "Ranjith Kumara",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6701
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~W009",
+   "a": "රංජිත් කුමාර",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.5942
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~W009",
+   "a": "Ranjith Kumara",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.5955
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~W010",
+   "a": "රංජිත් කුමාර",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.615
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~W010",
+   "a": "Ranjith Kumara",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.6146
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~C001",
+   "a": "රංජිත් කුමාර",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6229
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~C001",
+   "a": "Ranjith Kumara",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.628
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~C002",
+   "a": "රංජිත් කුමාර",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6684
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~C002",
+   "a": "Ranjith Kumara",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6737
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~C003",
+   "a": "රංජිත් කුමාර",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6391
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~C003",
+   "a": "Ranjith Kumara",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.63
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~C004",
+   "a": "රංජිත් කුමාර",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.7109
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~C004",
+   "a": "Ranjith Kumara",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6967
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~C005",
+   "a": "රංජිත් කුමාර",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6558
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~C005",
+   "a": "Ranjith Kumara",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6506
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W005~C006",
+   "a": "රංජිත් කුමාර",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6545
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W005~C006",
+   "a": "Ranjith Kumara",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6446
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~W007",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.6409
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~W007",
+   "a": "Priyanka Dissanayake",
+   "b": "අජිත් රත්නායක",
+   "similarity": 0.638
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~W008",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6605
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~W008",
+   "a": "Priyanka Dissanayake",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.673
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~W009",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.6189
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~W009",
+   "a": "Priyanka Dissanayake",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.6212
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~W010",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5825
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~W010",
+   "a": "Priyanka Dissanayake",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5944
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~C001",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.5979
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~C001",
+   "a": "Priyanka Dissanayake",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6203
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~C002",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6884
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~C002",
+   "a": "Priyanka Dissanayake",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6781
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~C003",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.676
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~C003",
+   "a": "Priyanka Dissanayake",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6674
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~C004",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6405
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~C004",
+   "a": "Priyanka Dissanayake",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6442
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~C005",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6993
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~C005",
+   "a": "Priyanka Dissanayake",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6739
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W006~C006",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6635
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W006~C006",
+   "a": "Priyanka Dissanayake",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6669
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W007~W008",
+   "a": "අජිත් රත්නායක",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.67
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W007~W008",
+   "a": "Ajith Ratnayake",
+   "b": "සමන්ති හේරත්",
+   "similarity": 0.6702
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W007~W009",
+   "a": "අජිත් රත්නායක",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.5764
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W007~W009",
+   "a": "Ajith Ratnayake",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.5853
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W007~W010",
+   "a": "අජිත් රත්නායක",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5752
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W007~W010",
+   "a": "Ajith Ratnayake",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5918
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W007~C001",
+   "a": "අජිත් රත්නායක",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6434
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W007~C001",
+   "a": "Ajith Ratnayake",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.659
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W007~C002",
+   "a": "අජිත් රත්නායක",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6649
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W007~C002",
+   "a": "Ajith Ratnayake",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6695
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W007~C003",
+   "a": "අජිත් රත්නායක",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6326
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W007~C003",
+   "a": "Ajith Ratnayake",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6437
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W007~C004",
+   "a": "අජිත් රත්නායක",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6896
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W007~C004",
+   "a": "Ajith Ratnayake",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6815
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W007~C005",
+   "a": "අජිත් රත්නායක",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6555
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W007~C005",
+   "a": "Ajith Ratnayake",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6632
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W007~C006",
+   "a": "අජිත් රත්නායක",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6891
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W007~C006",
+   "a": "Ajith Ratnayake",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6738
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W008~W009",
+   "a": "සමන්ති හේරත්",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.6533
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W008~W009",
+   "a": "Samanthi Herath",
+   "b": "லட்சுமி ராமசாமி",
+   "similarity": 0.6472
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W008~W010",
+   "a": "සමන්ති හේරත්",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5607
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W008~W010",
+   "a": "Samanthi Herath",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.5659
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W008~C001",
+   "a": "සමන්ති හේරත්",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.6264
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W008~C001",
+   "a": "Samanthi Herath",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.623
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W008~C002",
+   "a": "සමන්ති හේරත්",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6298
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W008~C002",
+   "a": "Samanthi Herath",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.633
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W008~C003",
+   "a": "සමන්ති හේරත්",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.7114
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W008~C003",
+   "a": "Samanthi Herath",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6961
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W008~C004",
+   "a": "සමන්ති හේරත්",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6828
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W008~C004",
+   "a": "Samanthi Herath",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6703
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W008~C005",
+   "a": "සමන්ති හේරත්",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6535
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W008~C005",
+   "a": "Samanthi Herath",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6525
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W008~C006",
+   "a": "සමන්ති හේරත්",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6859
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W008~C006",
+   "a": "Samanthi Herath",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6629
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W009~W010",
+   "a": "லட்சுமி ராமசாமி",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.6054
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W009~W010",
+   "a": "Lakshmi Ramasamy",
+   "b": "முருகன் செல்வம்",
+   "similarity": 0.6024
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W009~C001",
+   "a": "லட்சுமி ராமசாமி",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.5567
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W009~C001",
+   "a": "Lakshmi Ramasamy",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.5545
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W009~C002",
+   "a": "லட்சுமி ராமசாமி",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.5862
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W009~C002",
+   "a": "Lakshmi Ramasamy",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.5901
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W009~C003",
+   "a": "லட்சுமி ராமசாமி",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6442
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W009~C003",
+   "a": "Lakshmi Ramasamy",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6327
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W009~C004",
+   "a": "லட்சுமி ராமசாமி",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.5781
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W009~C004",
+   "a": "Lakshmi Ramasamy",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.5807
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W009~C005",
+   "a": "லட்சுமி ராமசாமி",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.5928
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W009~C005",
+   "a": "Lakshmi Ramasamy",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.5931
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W009~C006",
+   "a": "லட்சுமி ராமசாமி",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6279
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W009~C006",
+   "a": "Lakshmi Ramasamy",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6243
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W010~C001",
+   "a": "முருகன் செல்வம்",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.5888
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W010~C001",
+   "a": "Murugan Selvam",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 0.5995
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W010~C002",
+   "a": "முருகன் செல்வம்",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.575
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W010~C002",
+   "a": "Murugan Selvam",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.5738
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W010~C003",
+   "a": "முருகன் செல்வம்",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.5548
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W010~C003",
+   "a": "Murugan Selvam",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6045
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W010~C004",
+   "a": "முருகன் செல்வம்",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6047
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W010~C004",
+   "a": "Murugan Selvam",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6198
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W010~C005",
+   "a": "முருகன் செல்வம்",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.5912
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W010~C005",
+   "a": "Murugan Selvam",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6071
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "W010~C006",
+   "a": "முருகன் செல்வம்",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.5589
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "W010~C006",
+   "a": "Murugan Selvam",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.562
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C001~C002",
+   "a": "ගුණපාල සිරිවර්ධන",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6384
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C001~C002",
+   "a": "Gunapala Siriwardena",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 0.6577
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C001~C003",
+   "a": "ගුණපාල සිරිවර්ධන",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6536
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C001~C003",
+   "a": "Gunapala Siriwardena",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.663
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C001~C004",
+   "a": "ගුණපාල සිරිවර්ධන",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6451
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C001~C004",
+   "a": "Gunapala Siriwardena",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6552
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C001~C005",
+   "a": "ගුණපාල සිරිවර්ධන",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6427
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C001~C005",
+   "a": "Gunapala Siriwardena",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6653
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C001~C006",
+   "a": "ගුණපාල සිරිවර්ධන",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6548
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C001~C006",
+   "a": "Gunapala Siriwardena",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6626
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C002~C003",
+   "a": "ධර්මදාස විජේසිංහ",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6504
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C002~C003",
+   "a": "Dharmadasa Wijesinghe",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 0.6501
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C002~C004",
+   "a": "ධර්මදාස විජේසිංහ",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.7165
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C002~C004",
+   "a": "Dharmadasa Wijesinghe",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.71
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C002~C005",
+   "a": "ධර්මදාස විජේසිංහ",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.7194
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C002~C005",
+   "a": "Dharmadasa Wijesinghe",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6764
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C002~C006",
+   "a": "ධර්මදාස විජේසිංහ",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.633
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C002~C006",
+   "a": "Dharmadasa Wijesinghe",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6483
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C003~C004",
+   "a": "සෝමලතා ගමගේ",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6136
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C003~C004",
+   "a": "Somalatha Gamage",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 0.6335
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C003~C005",
+   "a": "සෝමලතා ගමගේ",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.641
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C003~C005",
+   "a": "Somalatha Gamage",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6505
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C003~C006",
+   "a": "සෝමලතා ගමගේ",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6709
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C003~C006",
+   "a": "Somalatha Gamage",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6742
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C004~C005",
+   "a": "ජයන්ත මුණසිංහ",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6898
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C004~C005",
+   "a": "Jayantha Munasinghe",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 0.6454
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C004~C006",
+   "a": "ජයන්ත මුණසිංහ",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6399
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C004~C006",
+   "a": "Jayantha Munasinghe",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6406
+  },
+  {
+   "group": "other_worker",
+   "variant": "same_text",
+   "worker_no": "C005~C006",
+   "a": "පියසේන වීරසිංහ",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6336
+  },
+  {
+   "group": "other_worker",
+   "variant": "en",
+   "worker_no": "C005~C006",
+   "a": "Piyasena Weerasinghe",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 0.6587
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W001",
+   "a": "කමල් පෙරේරා",
+   "b": "කුමාර බණ්ඩාර",
+   "similarity": 0.7112
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W002",
+   "a": "නිමල් සිල්වා",
+   "b": "සුනේත්‍රා රත්නායක",
+   "similarity": 0.6477
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W003",
+   "a": "සුනිල් බණ්ඩාර",
+   "b": "ප්‍රියන්ත දිසානායක",
+   "similarity": 0.6428
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W004",
+   "a": "චමිලා ජයවර්ධන",
+   "b": "චමිල ජයවර්ධන",
+   "similarity": 0.9678
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W005",
+   "a": "රංජිත් කුමාර",
+   "b": "රංජිත් කරුණාරත්න",
+   "similarity": 0.9119
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W006",
+   "a": "ප්‍රියංකා දිසානායක",
+   "b": "සුජීව ආරියවංශ",
+   "similarity": 0.614
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W007",
+   "a": "අජිත් රත්නායක",
+   "b": "செல்வகுமார் ராமசாமி",
+   "similarity": 0.5754
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W008",
+   "a": "සමන්ති හේරත්",
+   "b": "மீனாட்சி சுப்பிரமணியம்",
+   "similarity": 0.5999
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W009",
+   "a": "லட்சுமி ராமசாமி",
+   "b": "சரஸ்வதி நல்லதம்பி",
+   "similarity": 0.672
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "W010",
+   "a": "முருகன் செல்வம்",
+   "b": "முருகேசன் கந்தையா",
+   "similarity": 0.7202
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "C001",
+   "a": "ගුණපාල සිරිවර්ධන",
+   "b": "ගුණපාල සිරිවර්ධන",
+   "similarity": 1.0
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "C002",
+   "a": "ධර්මදාස විජේසිංහ",
+   "b": "ධර්මදාස විජේසිංහ",
+   "similarity": 1.0
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "C003",
+   "a": "සෝමලතා ගමගේ",
+   "b": "සෝමලතා ගමගේ",
+   "similarity": 1.0
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "C004",
+   "a": "ජයන්ත මුණසිංහ",
+   "b": "ජයන්ත මුණසිංහ",
+   "similarity": 1.0
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "C005",
+   "a": "පියසේන වීරසිංහ",
+   "b": "පියසේන වීරසිංහ",
+   "similarity": 1.0
+  },
+  {
+   "group": "demo_roster_same_no",
+   "worker_no": "C006",
+   "a": "ලීලාවතී කරුණාරත්න",
+   "b": "ලීලාවතී කරුණාරත්න",
+   "similarity": 1.0
+  }
+ ],
+ "threshold_choice": "Largest gap between groups that must pass and must fail: other_worker max 0.770 < same_person_other_script min 0.815. Threshold 0.79 sits in the middle of that gap.",
+ "compared_not_used": {
+  "task_type_SEMANTIC_SIMILARITY_whole_name": {
+   "summary": {
+    "demo_roster_same_no": {
+     "n": 16,
+     "min": 0.8124,
+     "median": 0.9718,
+     "max": 1.0
+    },
+    "misread": {
+     "n": 8,
+     "min": 0.885,
+     "median": 0.9724,
+     "max": 0.9965
+    },
+    "other_worker": {
+     "n": 240,
+     "min": 0.7884,
+     "median": 0.8561,
+     "max": 0.9031
+    },
+    "same_person_other_script": {
+     "n": 32,
+     "min": 0.9147,
+     "median": 0.9628,
+     "max": 0.9754
+    }
+   },
+   "note": "gap other_worker max -> same_person min is only 0.903 -> 0.915, and every misread scores above 0.88; worse than no task type"
+  },
+  "per_name_part_min_no_task_type": {
+   "summary": {
+    "misread": {
+     "n": 8,
+     "min": 0.6951,
+     "median": 0.8241,
+     "max": 0.9655
+    },
+    "other_worker": {
+     "n": 240,
+     "min": 0.5452,
+     "median": 0.6316,
+     "max": 0.7112
+    },
+    "same_person_other_script": {
+     "n": 32,
+     "min": 0.7172,
+     "median": 0.841,
+     "max": 0.9041
+    }
+   },
+   "note": "min similarity over aligned name parts; cross-script single words score low (0.717), so the groups overlap; not used"
+  }
+ },
+ "live_calls_made": {
+  "embed_content_ok": 4,
+  "embed_content_429": 1,
+  "generate_content": 0,
+  "note": "free tier quota counts every text as a request: 100 per minute for gemini-embedding-001"
+ }
+}

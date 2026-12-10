@@ -45,6 +45,7 @@
     "flaggedCount": "Flagged for Review",
     "pendingReviewNotice": "{{count}} flagged item(s) require human review before sending to payroll.",
     "allReviewedNotice": "All items verified! Ready to compute payroll.",
+    "nameCheckSkipped": "Names were not checked against the worker list this time (AI service unavailable). Please check the names yourself.",
     "table": {
       "workerNo": "Worker ID",
       "name": "Worker Name",
@@ -343,5 +344,24 @@
       "kg": "Kilos",
       "grade": "Grade"
     }
+  },
+  "market": {
+    "title": "Tea auction prices",
+    "intro": "Latest Colombo Tea Auction averages, found with Google Search. Press the button to check.",
+    "check": "Check latest prices",
+    "refresh": "Check again",
+    "loading": "Searching the web for the latest auction…",
+    "error": "Could not get prices right now. Please try again later.",
+    "notAvailable": "No prices with a trustworthy source were found, so none are shown. Please ask your broker or factory.",
+    "high": "High grown",
+    "medium": "Medium grown",
+    "low": "Low grown",
+    "perKg": "per kg (average)",
+    "saleDate": "Sale date",
+    "saleNumber": "Sale no. {{number}}",
+    "sources": "Where this came from",
+    "webNote": "From Google Search · may be out of date. Check with your broker or factory.",
+    "infoOnly": "Information only, not used in your payroll.",
+    "cached": "Saved result from {{time}}"
   }
 }

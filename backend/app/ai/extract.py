@@ -2,7 +2,7 @@
 
 import mimetypes
 from pathlib import Path
-from typing import Sequence
+from typing import Literal, Sequence
 from google.genai import types
 from pydantic import BaseModel, Field
 
@@ -72,6 +72,10 @@ class ExtractionResponse(BaseModel):
         description="Count of rows that require human review",
     )
     crop: str = Field(default="tea", description="Crop the page was read as: tea or cinnamon")
+    name_check: Literal["done", "skipped"] = Field(
+        default="skipped",
+        description="Whether names were checked against the worker roster (skipped if the embedding call failed)",
+    )
 
 
 PROMPT_TEXT = """You are an expert document OCR engine specialized in handwritten Sri Lankan tea and cinnamon estate checkrolls.

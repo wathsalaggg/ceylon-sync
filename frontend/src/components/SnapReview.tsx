@@ -72,6 +72,7 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
   const [isExtracting, setIsExtracting] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const [nameCheckSkipped, setNameCheckSkipped] = useState(false)
   // Real timings and the AI's original reading, for the time-saved card and the audit trail.
   const [aiRows, setAiRows] = useState<ExtractedRow[]>([])
   const [runStart, setRunStart] = useState<{ at: number; readMs: number | null; fileName: string | null } | null>(null)
@@ -104,6 +105,7 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
         is_resolved: !r.needs_review,
       }))
       setRows(preparedRows)
+      setNameCheckSkipped(data.name_check === 'skipped')
       setAiRows(preparedRows.map((r) => ({ ...r })))
       setRunStart({ at: startedAt, readMs: Date.now() - startedAt, fileName: file.name })
     } catch {
@@ -116,6 +118,7 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
   const loadSampleData = () => {
     setErrorMessage(null)
     setRows(SAMPLE_CHECKROLL_ROWS)
+    setNameCheckSkipped(false)
     setAiRows(SAMPLE_CHECKROLL_ROWS.map((r) => ({ ...r })))
     setRunStart({ at: Date.now(), readMs: null, fileName: null })
   }
@@ -297,6 +300,9 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
               <Icon name="check" size={22} strokeWidth={2.6} className="shrink-0" />
               {t('review.allReviewedNotice')}
             </div>
+          )}
+          {nameCheckSkipped && (
+            <p className="col-span-2 md:col-span-3 text-sm text-ink-2">{t('review.nameCheckSkipped')}</p>
           )}
         </div>
       )}

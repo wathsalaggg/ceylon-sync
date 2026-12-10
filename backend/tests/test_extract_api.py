@@ -5,7 +5,7 @@ from unittest.mock import MagicMock
 import pytest
 from fastapi.testclient import TestClient
 
-from app.api.extract import get_vision_client
+from app.api.extract import get_name_roster, get_vision_client
 from app.main import app
 
 client = TestClient(app)
@@ -126,8 +126,10 @@ def test_extract_success_and_flagging_logic() -> None:
     }"""
     mock_gemini_client.models.generate_content.return_value = mock_response
 
-    # Override dependency
+    # Override dependency (no roster: this test covers the original flag rules only;
+    # the name check has its own tests in test_name_check.py)
     app.dependency_overrides[get_vision_client] = lambda: mock_gemini_client
+    app.dependency_overrides[get_name_roster] = lambda: None
 
     try:
         dummy_image = b"\xff\xd8\xff\xe0\x00\x10JFIF" + b"0" * 100

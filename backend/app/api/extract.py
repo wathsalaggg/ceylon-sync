@@ -12,6 +12,7 @@ from app.ai.extract import (
     get_image_mime_type,
     process_image_bytes,
 )
+from app.ai.name_check import apply_name_check, roster_for_crop
 
 router = APIRouter(prefix="/api", tags=["extract"])
 
@@ -25,6 +26,13 @@ def get_vision_client():
     return get_client()
 
 
+def get_name_roster(
+    crop: Literal["tea", "cinnamon"] = Query("tea", description="Which crop's checkroll this is"),
+) -> dict[str, str] | None:
+    """Dependency provider for the worker roster (worker_no -> name) used by the name check."""
+    return roster_for_crop(crop)
+
+
 @router.post(
     "/extract",
     response_model=ExtractionResponse,
@@ -34,6 +42,7 @@ async def extract_checkroll(
     file: UploadFile = File(..., description="Handwritten checkroll photo"),
     client=Depends(get_vision_client),
     crop: Literal["tea", "cinnamon"] = Query("tea", description="Which crop's checkroll this is"),
+    roster: dict[str, str] | None = Depends(get_name_roster),
 ) -> ExtractionResponse:
     """Extract structured checkroll rows from an uploaded image.
 
@@ -45,6 +54,9 @@ async def extract_checkroll(
       - AI confidence < 0.85
       - Plucked kg is outside 0.0 to 60.0 kg
       - Worker is marked present but kg is null
+      - Name doesn't match the roster name for that worker number (Gemini embeddings),
+        or the worker number is not on the roster. If the embedding call fails, the
+        page is still returned and `name_check` is "skipped".
     """
     # 1. Validate file extension or MIME type
     filename = file.filename or ""
@@ -99,4 +111,7 @@ async def extract_checkroll(
         ) from exc
 
     # 5. Apply human-in-the-loop review rules
-    return flag_extraction_rows(raw_extraction.rows, crop=crop)
+    response = flag_extraction_rows(raw_extraction.rows, crop=crop)
+
+    # 6. Check names against the roster (fails safe: never raises for embedding errors)
+    return await run_in_threadpool(apply_name_check, response, roster, client)
