@@ -154,7 +154,7 @@ Each result is saved as `<image>.extract.json` next to the photo, and can be com
 
 ## Live deployment
 
-- **Front end:** Cloudflare Pages project `ceylon-sync`, built from this repo (`frontend/`, `npm run build` → `dist`) on every push to `main`.
+- **Front end:** Cloudflare Pages project `ceylon-sync`, built from this repo (`frontend/`, `npm run build` → `dist`). Publish the latest `main` with `scripts/deploy.sh` (uses a Pages deploy hook kept in `.env`).
 - **`/api`:** a Pages Function (`frontend/functions/api/[[path]].js`) forwards requests to the back end at `BACKEND_URL`.
 - **Back end:** runs on the team's computer behind a Cloudflare quick tunnel: `scripts/serve-public.sh`. The Gemini key stays on that computer.
 - **Quota guard:** visitors coming through Cloudflare get a daily cap on AI calls (`PUBLIC_AI_DAILY_CAP`, default 60, and `PUBLIC_AI_PER_IP_CAP`, default 15). Local use isn't capped (`backend/app/public_cap.py`).
