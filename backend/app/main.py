@@ -7,6 +7,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from app.ai.client import GeminiNotConfiguredError
+from app.public_cap import PublicAICapMiddleware
 
 from app.api.ask import router as ask_router
 from app.api.ask_voice import router as ask_voice_router
@@ -40,6 +41,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+# Visitors of the public site share a free Gemini quota: cap their AI calls per day.
+app.add_middleware(PublicAICapMiddleware)
 
 
 
