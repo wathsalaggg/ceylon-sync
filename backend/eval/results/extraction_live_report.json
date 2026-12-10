@@ -1,0 +1,430 @@
+{
+  "pages": [
+    {
+      "page": "cinnamon_page1",
+      "crop": "cinnamon",
+      "truth_rows": 6,
+      "pred_rows": 6,
+      "matched": 6,
+      "missing": [],
+      "extra": [],
+      "accuracy": {
+        "worker_no": [
+          6,
+          6
+        ],
+        "present": [
+          6,
+          6
+        ],
+        "kg": [
+          6,
+          6
+        ],
+        "grade": [
+          6,
+          6
+        ],
+        "name": [
+          1,
+          6
+        ]
+      },
+      "flagged": 0,
+      "flags_added_offline": false,
+      "grade_in_file": true,
+      "wrong_but_confident": [
+        {
+          "page": "cinnamon_page1",
+          "worker_no": "C001",
+          "fields": [
+            "name"
+          ],
+          "truth": {
+            "name": "ගුණපාල සිරිවර්ධන"
+          },
+          "got": {
+            "name": "ගුණපාල සිරීවර්ධන"
+          }
+        },
+        {
+          "page": "cinnamon_page1",
+          "worker_no": "C002",
+          "fields": [
+            "name"
+          ],
+          "truth": {
+            "name": "ධර්මදාස විජේසිංහ"
+          },
+          "got": {
+            "name": "ධර්මදාස වික්‍රමසිංහ"
+          }
+        },
+        {
+          "page": "cinnamon_page1",
+          "worker_no": "C003",
+          "fields": [
+            "name"
+          ],
+          "truth": {
+            "name": "සෝමලතා ගමගේ"
+          },
+          "got": {
+            "name": "හේමලතා ගමගේ"
+          }
+        },
+        {
+          "page": "cinnamon_page1",
+          "worker_no": "C004",
+          "fields": [
+            "name"
+          ],
+          "truth": {
+            "name": "ජයන්ත මුණසිංහ"
+          },
+          "got": {
+            "name": "ජයන්ත මුතුසිංහ"
+          }
+        },
+        {
+          "page": "cinnamon_page1",
+          "worker_no": "C005",
+          "fields": [
+            "name"
+          ],
+          "truth": {
+            "name": "පියසේන වීරසිංහ"
+          },
+          "got": {
+            "name": "ජයසේන වික්‍රමසිංහ"
+          }
+        }
+      ],
+      "expect_flag_hits": [],
+      "expect_flag_misses": [],
+      "seconds": 14.4,
+      "model": "gemini-3.6-flash",
+      "flag_reasons": {}
+    },
+    {
+      "page": "tea_page1",
+      "crop": "tea",
+      "truth_rows": 8,
+      "pred_rows": 8,
+      "matched": 8,
+      "missing": [],
+      "extra": [],
+      "accuracy": {
+        "worker_no": [
+          8,
+          8
+        ],
+        "present": [
+          8,
+          8
+        ],
+        "kg": [
+          8,
+          8
+        ],
+        "grade": [
+          0,
+          0
+        ],
+        "name": [
+          5,
+          8
+        ]
+      },
+      "flagged": 0,
+      "flags_added_offline": false,
+      "grade_in_file": true,
+      "wrong_but_confident": [
+        {
+          "page": "tea_page1",
+          "worker_no": "W005",
+          "fields": [
+            "name"
+          ],
+          "truth": {
+            "name": "රංජිත් කුමාර"
+          },
+          "got": {
+            "name": "රොෂාන් කුමාර"
+          }
+        },
+        {
+          "page": "tea_page1",
+          "worker_no": "W006",
+          "fields": [
+            "name"
+          ],
+          "truth": {
+            "name": "ප්‍රියංකා දිසානායක"
+          },
+          "got": {
+            "name": "ශ්‍රියාංකා දිසානායක"
+          }
+        },
+        {
+          "page": "tea_page1",
+          "worker_no": "W007",
+          "fields": [
+            "name"
+          ],
+          "truth": {
+            "name": "අජිත් රත්නායක"
+          },
+          "got": {
+            "name": "අජිත් සේනානායක"
+          }
+        }
+      ],
+      "expect_flag_hits": [],
+      "expect_flag_misses": [],
+      "seconds": 9.6,
+      "model": "gemini-3.6-flash",
+      "flag_reasons": {}
+    },
+    {
+      "page": "tea_page2",
+      "crop": "tea",
+      "truth_rows": 8,
+      "pred_rows": 8,
+      "matched": 8,
+      "missing": [],
+      "extra": [],
+      "accuracy": {
+        "worker_no": [
+          8,
+          8
+        ],
+        "present": [
+          8,
+          8
+        ],
+        "kg": [
+          8,
+          8
+        ],
+        "grade": [
+          0,
+          0
+        ],
+        "name": [
+          2,
+          2
+        ]
+      },
+      "flagged": 3,
+      "flags_added_offline": false,
+      "grade_in_file": true,
+      "wrong_but_confident": [],
+      "expect_flag_hits": [
+        {
+          "page": "tea_page2",
+          "worker_no": "W011",
+          "case": "smudged kg",
+          "reasons": [
+            "Handwritten correction detected (crossed out, overwritten, or smudged value)"
+          ]
+        },
+        {
+          "page": "tea_page2",
+          "worker_no": "W014",
+          "case": "crossed-out 15.5 corrected to 19.5",
+          "reasons": [
+            "Handwritten correction detected (crossed out, overwritten, or smudged value)"
+          ]
+        },
+        {
+          "page": "tea_page2",
+          "worker_no": "W016",
+          "case": "suspicious kg above 60",
+          "reasons": [
+            "Weight (63.0 kg) outside normal daily range (0–60 kg) for tea"
+          ]
+        }
+      ],
+      "expect_flag_misses": [],
+      "seconds": 11.5,
+      "model": "gemini-3.6-flash",
+      "flag_reasons": {
+        "W011": [
+          "Handwritten correction detected (crossed out, overwritten, or smudged value)"
+        ],
+        "W014": [
+          "Handwritten correction detected (crossed out, overwritten, or smudged value)"
+        ],
+        "W016": [
+          "Weight (63.0 kg) outside normal daily range (0–60 kg) for tea"
+        ]
+      }
+    }
+  ],
+  "overall": {
+    "truth_rows": 22,
+    "pred_rows": 22,
+    "matched": 22,
+    "missing": [],
+    "extra": [],
+    "accuracy": {
+      "worker_no": [
+        22,
+        22
+      ],
+      "present": [
+        22,
+        22
+      ],
+      "kg": [
+        22,
+        22
+      ],
+      "grade": [
+        6,
+        6
+      ],
+      "name": [
+        8,
+        16
+      ]
+    },
+    "flagged": 3,
+    "wrong_but_confident": [
+      {
+        "page": "cinnamon_page1",
+        "worker_no": "C001",
+        "fields": [
+          "name"
+        ],
+        "truth": {
+          "name": "ගුණපාල සිරිවර්ධන"
+        },
+        "got": {
+          "name": "ගුණපාල සිරීවර්ධන"
+        }
+      },
+      {
+        "page": "cinnamon_page1",
+        "worker_no": "C002",
+        "fields": [
+          "name"
+        ],
+        "truth": {
+          "name": "ධර්මදාස විජේසිංහ"
+        },
+        "got": {
+          "name": "ධර්මදාස වික්‍රමසිංහ"
+        }
+      },
+      {
+        "page": "cinnamon_page1",
+        "worker_no": "C003",
+        "fields": [
+          "name"
+        ],
+        "truth": {
+          "name": "සෝමලතා ගමගේ"
+        },
+        "got": {
+          "name": "හේමලතා ගමගේ"
+        }
+      },
+      {
+        "page": "cinnamon_page1",
+        "worker_no": "C004",
+        "fields": [
+          "name"
+        ],
+        "truth": {
+          "name": "ජයන්ත මුණසිංහ"
+        },
+        "got": {
+          "name": "ජයන්ත මුතුසිංහ"
+        }
+      },
+      {
+        "page": "cinnamon_page1",
+        "worker_no": "C005",
+        "fields": [
+          "name"
+        ],
+        "truth": {
+          "name": "පියසේන වීරසිංහ"
+        },
+        "got": {
+          "name": "ජයසේන වික්‍රමසිංහ"
+        }
+      },
+      {
+        "page": "tea_page1",
+        "worker_no": "W005",
+        "fields": [
+          "name"
+        ],
+        "truth": {
+          "name": "රංජිත් කුමාර"
+        },
+        "got": {
+          "name": "රොෂාන් කුමාර"
+        }
+      },
+      {
+        "page": "tea_page1",
+        "worker_no": "W006",
+        "fields": [
+          "name"
+        ],
+        "truth": {
+          "name": "ප්‍රියංකා දිසානායක"
+        },
+        "got": {
+          "name": "ශ්‍රියාංකා දිසානායක"
+        }
+      },
+      {
+        "page": "tea_page1",
+        "worker_no": "W007",
+        "fields": [
+          "name"
+        ],
+        "truth": {
+          "name": "අජිත් රත්නායක"
+        },
+        "got": {
+          "name": "අජිත් සේනානායක"
+        }
+      }
+    ],
+    "expect_flag_hits": [
+      {
+        "page": "tea_page2",
+        "worker_no": "W011",
+        "case": "smudged kg",
+        "reasons": [
+          "Handwritten correction detected (crossed out, overwritten, or smudged value)"
+        ]
+      },
+      {
+        "page": "tea_page2",
+        "worker_no": "W014",
+        "case": "crossed-out 15.5 corrected to 19.5",
+        "reasons": [
+          "Handwritten correction detected (crossed out, overwritten, or smudged value)"
+        ]
+      },
+      {
+        "page": "tea_page2",
+        "worker_no": "W016",
+        "case": "suspicious kg above 60",
+        "reasons": [
+          "Weight (63.0 kg) outside normal daily range (0–60 kg) for tea"
+        ]
+      }
+    ],
+    "expect_flag_misses": [],
+    "seconds_total": 35.5
+  },
+  "errors": []
+}

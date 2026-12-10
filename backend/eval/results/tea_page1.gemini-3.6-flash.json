@@ -1,0 +1,117 @@
+{
+  "rows": [
+    {
+      "worker_no": "W001",
+      "name": "කමල් පෙරේරා",
+      "date": "2026-12-01",
+      "kg": 18.5,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W001 කමල් පෙරේරා ✓ 18.5",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W002",
+      "name": "නිමල් සිල්වා",
+      "date": "2026-12-01",
+      "kg": 22.0,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W002 නිමල් සිල්වා ✓ 22.0",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W003",
+      "name": "සුනිල් බණ්ඩාර",
+      "date": "2026-12-01",
+      "kg": null,
+      "present": false,
+      "confidence": 0.95,
+      "raw_text": "W003 සුනිල් බණ්ඩාර ✗ -",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W004",
+      "name": "චමිලා ජයවර්ධන",
+      "date": "2026-12-01",
+      "kg": 25.5,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W004 චමිලා ජයවර්ධන ✓ 25.5",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W005",
+      "name": "රොෂාන් කුමාර",
+      "date": "2026-12-01",
+      "kg": 16.0,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W005 රොෂාන් කුමාර ✓ 16.0",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W006",
+      "name": "ශ්‍රියාංකා දිසානායක",
+      "date": "2026-12-01",
+      "kg": 20.5,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W006 ශ්‍රියාංකා දිසානායක ✓ 20.5",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W007",
+      "name": "අජිත් සේනානායක",
+      "date": "2026-12-01",
+      "kg": 19.0,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W007 අජිත් සේනානායක ✓ 19.0",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W008",
+      "name": "සමන්ති හේරත්",
+      "date": "2026-12-01",
+      "kg": 23.5,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W008 සමන්ති හේරත් ✓ 23.5",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    }
+  ],
+  "flagged_count": 0,
+  "crop": "tea",
+  "_eval": {
+    "model": "gemini-3.6-flash",
+    "seconds": 9.6,
+    "api_calls": 1,
+    "image": "tea_page1.jpg",
+    "run_at": "2026-12-10 18:48:46"
+  }
+}

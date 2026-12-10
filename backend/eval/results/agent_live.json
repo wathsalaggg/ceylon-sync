@@ -1,0 +1,55 @@
+{
+  "records": [
+    {
+      "qid": "q01",
+      "lang": "en",
+      "topic": "tea",
+      "question": "How many kg of tea leaf did worker W001 pluck this month?",
+      "model": "gemini-3.5-flash",
+      "expected_tools": [
+        [
+          "worker_totals"
+        ]
+      ],
+      "called_tools": [
+        "worker_totals"
+      ],
+      "expected_numbers": [
+        580.1
+      ],
+      "answer": "Worker W001 (කුමාර බණ්ඩාර) plucked 580.1 kg of tea leaf this month.",
+      "seconds": 4.3,
+      "attempts": 1,
+      "verified": true,
+      "unverified_numbers": [],
+      "unchecked_answer": null,
+      "tool_ok": true,
+      "numbers_found": [
+        true
+      ],
+      "number_ok": true
+    },
+    {
+      "qid": "q02",
+      "lang": "si",
+      "topic": "tea",
+      "question": "මේ මාසේ මුළු දළු කිලෝ ගණන කීයද?",
+      "error": "RuntimeError: Event loop is closed",
+      "tool_ok": false,
+      "number_ok": false,
+      "model": "gemini-3.5-flash",
+      "expected_tools": [
+        [
+          "block_yield",
+          "payroll_summary"
+        ]
+      ],
+      "expected_numbers": [
+        5708.0
+      ]
+    }
+  ],
+  "stopped": "q03: quota exhausted (429): GenerateRequestsPerDayPerProjectPerModel-FreeTier, limit 20 (model gemini-3.5-flash)",
+  "asked": 2,
+  "planned": 12
+}

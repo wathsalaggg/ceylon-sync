@@ -1,0 +1,123 @@
+{
+  "rows": [
+    {
+      "worker_no": "W009",
+      "name": "லட்சுமி ராமசாமி",
+      "date": "2026-12-02",
+      "kg": 24.0,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W009 | லட்சுமி ராமசாமி | ✓ | 24.0",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W010",
+      "name": "முருகன் செல்வம்",
+      "date": "2026-12-02",
+      "kg": 21.5,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W010 | முருகன் செல்வம் | ✓ | 21.5",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W011",
+      "name": "பார்வதி கணேஷ்",
+      "date": "2026-12-02",
+      "kg": 17.5,
+      "present": true,
+      "confidence": 0.9,
+      "raw_text": "W011 | பார்வதி கணேஷ் | ✓ | 17.5",
+      "has_correction": true,
+      "grade": null,
+      "needs_review": true,
+      "review_reasons": [
+        "Handwritten correction detected (crossed out, overwritten, or smudged value)"
+      ]
+    },
+    {
+      "worker_no": "W012",
+      "name": "ராஜாசி பபிணசிம்",
+      "date": "2026-12-02",
+      "kg": null,
+      "present": false,
+      "confidence": 0.9,
+      "raw_text": "W012 | ராஜாசி பபிணசிம் | X | -",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W013",
+      "name": "மீனா பெரேரா",
+      "date": "2026-12-02",
+      "kg": 26.0,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W013 | மீனா பெரேரா | ✓ | 26.0",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W014",
+      "name": "செல்வி அழகாலி",
+      "date": "2026-12-02",
+      "kg": 19.5,
+      "present": true,
+      "confidence": 0.92,
+      "raw_text": "W014 | செல்வி அழகாலி | ✓ | 15.5 19.5",
+      "has_correction": true,
+      "grade": null,
+      "needs_review": true,
+      "review_reasons": [
+        "Handwritten correction detected (crossed out, overwritten, or smudged value)"
+      ]
+    },
+    {
+      "worker_no": "W015",
+      "name": "கணேலு",
+      "date": "2026-12-02",
+      "kg": 22.5,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W015 | கணேலு | ✓ | 22.5",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "W016",
+      "name": "மன்சி சாமி",
+      "date": "2026-12-02",
+      "kg": 63.0,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "W016 | மன்சி சாமி | ✓ | 63",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": true,
+      "review_reasons": [
+        "Weight (63.0 kg) outside normal daily range (0–60 kg) for tea"
+      ]
+    }
+  ],
+  "flagged_count": 3,
+  "crop": "tea",
+  "_eval": {
+    "model": "gemini-3.6-flash",
+    "seconds": 11.5,
+    "api_calls": 1,
+    "image": "tea_page2.jpg",
+    "run_at": "2026-12-10 18:48:57"
+  }
+}

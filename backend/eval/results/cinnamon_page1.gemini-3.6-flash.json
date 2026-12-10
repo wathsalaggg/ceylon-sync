@@ -1,0 +1,91 @@
+{
+  "rows": [
+    {
+      "worker_no": "C001",
+      "name": "ගුණපාල සිරීවර්ධන",
+      "date": "2026-12-03",
+      "kg": 2.2,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "C001 | ගුණපාල සිරීවර්ධන | C5 | 2.2",
+      "has_correction": false,
+      "grade": "C5",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "C002",
+      "name": "ධර්මදාස වික්‍රමසිංහ",
+      "date": "2026-12-03",
+      "kg": 2.4,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "C002 | ධර්මදාස වික්‍රමසිංහ | H1 | 2.4",
+      "has_correction": false,
+      "grade": "H1",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "C003",
+      "name": "හේමලතා ගමගේ",
+      "date": "2026-12-03",
+      "kg": 1.1,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "C003 | හේමලතා ගමගේ | Alba | 1-1",
+      "has_correction": false,
+      "grade": "Alba",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "C004",
+      "name": "ජයන්ත මුතුසිංහ",
+      "date": "2026-12-03",
+      "kg": 1.8,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "C004 | ජයන්ත මුතුසිංහ | M5 | 1-8",
+      "has_correction": false,
+      "grade": "M5",
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "C005",
+      "name": "ජයසේන වික්‍රමසිංහ",
+      "date": "2026-12-03",
+      "kg": null,
+      "present": false,
+      "confidence": 0.9,
+      "raw_text": "C005 | ජයසේන වික්‍රමසිංහ | X | -",
+      "has_correction": false,
+      "grade": null,
+      "needs_review": false,
+      "review_reasons": []
+    },
+    {
+      "worker_no": "C006",
+      "name": "ලීලාවතී කරුණාරත්න",
+      "date": "2026-12-03",
+      "kg": 2.0,
+      "present": true,
+      "confidence": 0.95,
+      "raw_text": "C006 | ලීලාවතී කරුණාරත්න | C5 | 2.0",
+      "has_correction": false,
+      "grade": "C5",
+      "needs_review": false,
+      "review_reasons": []
+    }
+  ],
+  "flagged_count": 0,
+  "crop": "cinnamon",
+  "_eval": {
+    "model": "gemini-3.6-flash",
+    "seconds": 14.4,
+    "api_calls": 1,
+    "image": "cinnamon_page1.jpg",
+    "run_at": "2026-12-10 18:48:36"
+  }
+}
