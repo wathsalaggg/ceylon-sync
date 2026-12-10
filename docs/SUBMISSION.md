@@ -74,21 +74,26 @@ Simple mode opens with four big photo buttons (Photo of the book, Pay, Ask, How 
 - **Agent Development Kit (ADK)**: the "Talk to your estate" agent with 10 tools.
 - **Gemini Live API**: real-time voice proxy (`/ws/live`), built with automated tests, off by default (push-to-talk is the demo path).
 - **Speech-to-Text / Text-to-Speech**: done with Gemini (Gemini transcribes spoken questions; Gemini TTS speaks payslips and answers in Sinhala and Tamil).
-- **Add → "Gemini Embeddings"**: checks each name read from the page against the worker roster across Sinhala, Tamil and English spellings. [Only if the name check is merged tonight.]
+- **Add → "Gemini Embeddings"**: compares each name read from the page with the worker roster across Sinhala, Tamil and English spellings (gemini-embedding-001). Tuned on our test pages: it always tells a different worker from the same name in another script, but caught only 1 of 8 small misreads.
+- (Also built, under Gemini API: tea auction prices with **Google Search grounding** and source links. Search grounding isn't in our free tier, so it isn't shown in the video.)
 
 **How you use Google AI** (limit 1500)
 <!-- howai -->
-Gemini API, vision + structured output (free Flash models: gemini-3-flash-preview / gemini-3.6-flash; gemini-4-neon on Vertex AI): reads handwritten Sinhala and Tamil checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark per row.
+Gemini API, vision + structured output (free Flash models; gemini-4-neon on Vertex AI): reads handwritten Sinhala and Tamil checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark per row.
 
-ADK: the "Talk to your estate" agent has 10 tools (worker totals, top pluckers, block yield, payroll, advances, cinnamon, money flow, buyers, harvest, forecast).
+Gemma (gemma-4-31b-it): automatic backup when a Gemini model is out of quota or busy (tested live: 8/8 values right on the Tamil page).
 
-Gemini Flash (gemini-3.5-flash-lite): transcribes spoken questions, words payslips and weekly insights from facts computed by code.
+ADK: the "Talk to your estate" agent with 10 tools.
 
-Gemini TTS (gemini-3.8-flash-tts): speaks payslips, answers and UI text in Sinhala and Tamil.
+Gemini Flash: transcribes spoken questions, words payslips and weekly insights from facts computed by code.
 
-Gemini Live API: a real-time voice proxy with the same tools (built, off by default).
+Gemini TTS: speaks payslips, answers and UI text in Sinhala and Tamil.
 
-How we check: the AI never calculates. Code checks every number in spoken payslips, insights and agent answers against computed values, with safe fallbacks. Evaluation scripts score extraction against ground truth: live, 22/22 kg and attendance values right, 3/3 trap rows flagged (docs/EVALUATION.md).
+Gemini embeddings: checks names read from the page against the worker roster across scripts.
+
+Gemini Live API: real-time voice proxy (built, off by default). Google Search grounding: tea auction prices with sources (built; needs a paid key).
+
+How we check: the AI never calculates. Code checks every number in spoken payslips, insights and agent answers against computed values, with safe fallbacks. Scripts score extraction against ground truth: 22/22 kg and attendance values, 3/3 trap rows flagged (docs/EVALUATION.md).
 <!-- /howai -->
 
 **Architecture** (limit 1500)
@@ -152,6 +157,7 @@ Works end to end, running locally on the free Gemini API:
 Still mocked or missing:
 - Business, factory and buyer screens use a fictional demo estate.
 - Live API built but off; push-to-talk is the demo path.
+- Tea auction prices (Google Search grounding): built and tested, but grounding needs a paid key.
 - No offline mode or consent screen; not deployed.
 <!-- /works -->
 

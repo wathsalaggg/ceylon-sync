@@ -31,6 +31,8 @@ The 2026 multi-part estate wage and electronic ETF payments make mistakes more c
 | 🌿 | **Tea and cinnamon.** Cinnamon peelers are paid by grade (Alba, C5, H1, M5…); the cinnamon engine and screens handle grades and unpriced grades. | ✅ Built |
 | 💰 | **Business view.** Cash book, "money in → money out → left over", buyers and overdue payments, harvest by block and worker, and a next-month forecast shown as a range. | ✅ Built (fictional demo data) |
 | 💡 | **3 things to know this week.** Gemini writes three short insights, but only from numbers the tools returned. Code checks every number in the text. | ✅ Built |
+| 🔤 | **Name check.** Gemini embeddings compare each name read from the page with the worker roster, across Sinhala, Tamil and English spellings. A different worker under the same number is flagged. Small one-letter misreads usually aren't caught (1 of 8 in our test, see [Evaluation](docs/EVALUATION.md)). Turn off with `NAME_CHECK=off`. | ✅ Built |
+| 📈 | **Tea auction prices.** Gemini with Google Search grounding finds the latest Colombo Tea Auction averages by elevation, always with source links, labelled "information only, not used in payroll". | ✅ Built (needs a paid Gemini key: Search grounding isn't in the free tier) |
 | 👵 | **Simple mode for elders.** The default: four big photo buttons, a language chosen once on the first screen, and every screen can be read aloud. | ✅ Built |
 | ⏱️ | **Time saved and audit trail.** After a page is confirmed, the app shows the real time from photo to payroll, how many rows a person checked or changed, a comparison with your own by-hand timing, and a CSV audit trail (AI value, confidence, flag reasons, confirmed value). | ✅ Built |
 | 📱 | Offline PWA, consent and settings screens, cloud deployment | ⏳ Next (see [What's next](#whats-next)) |
@@ -56,6 +58,8 @@ The 2026 multi-part estate wage and electronic ETF payments make mistakes more c
 | **Gemini** (free: `gemini-3.5-flash-lite`; `gemini-3.8-flash` on Vertex AI) | Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts |
 | **Gemini text-to-speech** (`gemini-3.8-flash-tts`) | Speaks payslips, answers and UI text in Sinhala and Tamil |
 | **Gemma** (`gemma-4-31b-it`) | Backup model: when a Gemini model is out of quota or busy, photo reading and wording fall back to Gemma automatically (`backend/app/ai/fallback.py`). Tested live on the Tamil page: 8/8 values right, slower (67 s) |
+| **Gemini embeddings** (`gemini-embedding-001`) | Name check: compares names read from the page with the worker roster across scripts (`backend/app/ai/name_check.py`) |
+| **Google Search grounding** (Gemini API tool) | Tea auction prices with source links (`backend/app/ai/market_prices.py`); needs a paid key |
 | **Google AI Studio** | The Gemini API key and free tier the demo runs on come from AI Studio |
 | **Gemini Live API** (`gemini-live-2.5-flash-native-audio`) | Real-time voice over a WebSocket proxy (`/ws/live`), off by default (`LIVE_ENABLED=false`) |
 

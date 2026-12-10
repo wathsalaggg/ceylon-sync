@@ -7,7 +7,6 @@
 - Restart the back end and front end. Clear the browser's site data so the first-run language screen shows.
 - Have the handwritten Tamil page (`backend/samples/tea_page2.jpg`) printed or on paper, plus a phone to photograph it.
 - **Time one checkroll page done by hand** (calculator, stopwatch) before you record. After confirming the page in the app, type those minutes into the "By hand, one page takes" box: the app then shows the time saved on screen.
-- Press **Check latest prices** on the Business screen once before recording, so the tea auction prices are cached and appear instantly.
 - Screen at 1920×1080 at most, with browser zoom so text is easy to read. Record the voice-over separately if the room is noisy.
 
 | Time | Scene | On screen | Say (voice-over) |
@@ -18,15 +17,15 @@
 | 0:55–1:15 | **Time saved + audit trail** | The card at the top of Payroll: "Photo to payroll in …", rows checked, values changed, **time saved vs by hand**, the change you made (old → new), the Download audit trail button | "From photo to payroll took [Y seconds]; by hand it takes us [X minutes]. And every value a person changed is kept next to what the AI read, as an audit trail." |
 | 1:15–1:35 | **Payroll + spoken payslip** | Net pay card and register → press Play Payslip (Tamil) and let 5–8 s play | "The wages, EPF and ETF are calculated by tested code in integer cents, not by the AI. Each worker hears their own payslip in Tamil or Sinhala, and code checks every amount Gemini says." |
 | 1:35–2:00 | **Talk to your estate** | Talk to Estate → mic → ask in Sinhala "මේ මාසේ වැඩියෙන්ම දළු නෙළුවේ කවුද?" (who plucked the most this month?) → answer plays → point at the tool chips and the green **"Checked against your records"** badge | "The owner can just ask. A Google ADK agent answers from our data tools, and code checks every number in the answer against those tools before it is spoken. If a number can't be checked, it says so instead of guessing." |
-| 2:00–2:25 | **Factory check + business** | Factory Check → Load demo slips → red banner (83.5 kg, Rs 15,030) → amber note "2 slip rows need checking: the loss figure is provisional" → Business → money flow, "3 things to know", **tea auction prices with source links** | "Ceylon Sync finds kilos the factory never paid for: over 15,000 rupees here, marked provisional until unclear slip rows are checked. The business view shows money in and out, insights Gemini can only write from real numbers, and this week's tea auction prices from Google Search, with sources." |
+| 2:00–2:25 | **Factory check + business** | Factory Check → Load demo slips → red banner (83.5 kg, Rs 15,030) → amber note "2 slip rows need checking: the loss figure is provisional" → Business → money flow, "3 things to know" | "Ceylon Sync finds kilos the factory never paid for: over 15,000 rupees here, marked provisional until unclear slip rows are checked. The business view shows money in and out, insights Gemini can only write from real numbers." |
 | 2:25–2:40 | **Cinnamon + simple mode** | Cinnamon screen with grades → simple mode on a phone-sized window → press the speak button | "It works for cinnamon peelers paid by grade too, and the simple mode reads every screen aloud." |
-| 2:40–2:55 | **How it stays honest** | Architecture diagram | "Gemini reads and talks, Gemma steps in when Gemini is busy, embeddings check names against the roster, and code does every rupee of maths. People confirm anything unsure." |
+| 2:40–2:55 | **How it stays honest** | Architecture diagram | "Gemini reads and talks, Google's open Gemma model steps in when Gemini is out of quota, and code does every rupee of maths. People confirm anything unsure." |
 | 2:55–3:00 | **Close** | Logo + team name + repo URL | "Ceylon Sync, by Team Zen. Built with Gemini, Gemma and ADK." |
 
 **Check before uploading**
 - Under 3:00 (aim for 2:50).
 - Every Gemini step in the video is real, not demo data. The factory, business and cinnamon screens use a fictional demo estate: say "demo estate" once.
 - If Gemma answered instead of Gemini in a take, that's fine; don't claim the speed you saw from Gemini.
-- Only mention the name check (embeddings) and tea prices if they're merged and working when you record.
+- Don't show the tea auction prices card: Google Search grounding isn't in our free tier, so it shows an error. The name check is off in `.env` (`NAME_CHECK=off`) because the sample pages use different people than the demo roster.
 - No real worker names, faces without consent, API keys or `.env` contents on screen.
 - YouTube "Unlisted" or Drive "Anyone with the link can view". Open the link in a private window to check.
