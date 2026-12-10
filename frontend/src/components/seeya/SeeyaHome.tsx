@@ -52,9 +52,9 @@ export function SeeyaHome({ onGo, onAdvanced }: { onGo: (s: SeeyaScreen) => void
   return (
     <Shell wide>
       {/* Masthead */}
-      <header className="flex items-center justify-between gap-4 pb-3 rule-double">
-        <span className="serif italic text-2xl text-hill-tea">{t('app.title')}</span>
-        <div className="flex items-center gap-2">
+      <header className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 pb-3 rule-double">
+        <span className="serif italic text-2xl text-hill-tea whitespace-nowrap">{t('app.title')}</span>
+        <div className="ml-auto flex items-center gap-2">
         <nav data-tour="lang" aria-label={t('seeya.language')} className="flex items-center gap-1 text-lg">
           {LANGS.map((l, i) => (
             <span key={l.code} className="flex items-center">
