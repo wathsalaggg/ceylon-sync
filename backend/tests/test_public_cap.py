@@ -58,3 +58,14 @@ def test_non_ai_routes_are_never_capped() -> None:
     with patch.dict(os.environ, {"PUBLIC_AI_PER_IP_CAP": "0", "PUBLIC_AI_DAILY_CAP": "0"}):
         res = client.get("/api/demo/payroll", headers=PUBLIC)
     assert res.status_code == 200
+
+
+def test_public_mode_caps_requests_without_cloudflare_headers() -> None:
+    """On Render there may be no Cloudflare header: PUBLIC_MODE still applies the cap."""
+    client = TestClient(app)
+    env = {"PUBLIC_MODE": "true", "PUBLIC_AI_PER_IP_CAP": "1", "PUBLIC_AI_DAILY_CAP": "100"}
+    with patch.dict(os.environ, env):
+        first = client.post("/api/ask", json={"question": " "}, headers={"X-Visitor-Ip": "192.0.2.5"})
+        second = client.post("/api/ask", json={"question": " "}, headers={"X-Visitor-Ip": "192.0.2.5"})
+    assert first.status_code != 429
+    assert second.status_code == 429

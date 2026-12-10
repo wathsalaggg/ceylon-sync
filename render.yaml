@@ -1,0 +1,28 @@
+# Render blueprint for the Ceylon Sync back end (free web service).
+# The Gemini key is NOT stored here: add GEMINI_API_KEY in the Render dashboard (Environment).
+services:
+  - type: web
+    name: ceylon-sync-api
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: GOOGLE_GENAI_USE_VERTEXAI
+        value: "false"
+      - key: GEMINI_VISION_MODEL
+        value: gemini-3-flash-preview
+      - key: GEMINI_FAST_MODEL
+        value: gemini-3.5-flash-lite
+      - key: GEMINI_TTS_MODEL
+        value: gemini-3.8-flash-tts
+      - key: NAME_CHECK
+        value: "off"
+      - key: PUBLIC_MODE
+        value: "true"
+      - key: GEMINI_API_KEY
+        sync: false

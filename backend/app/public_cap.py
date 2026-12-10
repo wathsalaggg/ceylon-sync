@@ -1,8 +1,8 @@
 """Daily cap on AI calls from the public website, so visitors can't use up the Gemini quota.
 
 Requests that reach the back end through Cloudflare (the public site at ceylon-sync.pages.dev,
-via the tunnel) carry a `CF-Connecting-IP` header; local use (the team's own demo) doesn't and is
-never capped. Only routes that may call Gemini are counted. Limits reset every UTC day and can be
+via the tunnel) carry a `CF-Connecting-IP` header; on a hosted server set PUBLIC_MODE=true so every
+request is treated as public. Local use (the team's own demo) is never capped. Only routes that may call Gemini are counted. Limits reset every UTC day and can be
 changed in .env: PUBLIC_AI_DAILY_CAP (all visitors together) and PUBLIC_AI_PER_IP_CAP.
 """
 
@@ -48,13 +48,23 @@ def is_ai_route(method: str, path: str) -> bool:
     return any((m == "*" or m == method) and p.match(path) for m, p in AI_ROUTES)
 
 
+def public_mode() -> bool:
+    """PUBLIC_MODE=true on a hosted server (e.g. Render): every request counts as public."""
+    return os.environ.get("PUBLIC_MODE", "").strip().lower() in ("1", "true", "yes")
+
+
 def visitor_ip(request: Request) -> str | None:
-    """The visitor's IP if the request came through Cloudflare; None for local use."""
+    """The visitor's IP for public requests; None for local use (never capped).
+
+    Public means: the server runs with PUBLIC_MODE, or the request came through Cloudflare.
+    The Pages Function forwards the original visitor's IP as X-Visitor-Ip.
+    """
     cf_ip = request.headers.get("cf-connecting-ip")
-    if not cf_ip:
+    if not cf_ip and not public_mode():
         return None
-    # The Pages Function forwards the original visitor's IP; otherwise use Cloudflare's.
-    return request.headers.get("x-visitor-ip") or cf_ip
+    forwarded = (request.headers.get("x-forwarded-for") or "").split(",")[0].strip()
+    client = request.client.host if request.client else ""
+    return request.headers.get("x-visitor-ip") or cf_ip or forwarded or client or "unknown"
 
 
 class PublicAICap:
