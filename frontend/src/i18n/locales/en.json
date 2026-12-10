@@ -266,7 +266,9 @@
     "askHint": "Ask by voice, in your own words",
     "businessHint": "Money in, money out, what's left",
     "photoCaption": "Hill country, early morning",
-    "receiptTitle": "Estate account"
+    "receiptTitle": "Estate account",
+    "podiHello": "Hi, I'm Podi! Tap a big line to start. Press the round button on any screen to hear it.",
+    "podiLabel": "Podi, your helper. Tap to hear help."
   },
   "business": {
     "title": "Business overview",

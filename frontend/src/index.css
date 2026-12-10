@@ -289,3 +289,62 @@ body {
 }
 .hill .machine { background: var(--color-hill-tea); color: #f6efe0; }
 .hill h1, .hill h2, .hill h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.01em; }
+
+/* ===== Podi, the tea-bud helper ===================================================== */
+.podi svg * { transform-box: fill-box; }
+.podi .podi-body { transform-origin: 50% 100%; animation: podi-sway 3.6s ease-in-out infinite; }
+.podi .podi-eyes { transform-origin: 50% 50%; animation: podi-blink 4.6s infinite; }
+.podi .podi-arm-l { transform-origin: 100% 100%; animation: podi-arm-idle 3.6s ease-in-out infinite; }
+.podi .podi-arm-r { transform-origin: 0% 100%; animation: podi-arm-idle 3.6s ease-in-out infinite reverse; }
+.podi .podi-scarf-tail { transform-origin: 0% 0%; animation: podi-tail 2.4s ease-in-out infinite; }
+.podi .podi-mouth { opacity: 0; transition: opacity 120ms; }
+.podi .podi-dots, .podi .podi-sparkle { opacity: 0; }
+.podi .podi-shadow { transform-origin: 50% 50%; }
+.podi:hover .podi-body { animation: podi-hop 600ms cubic-bezier(.3,1.6,.5,1) 1; }
+
+/* idle + wave: smile */
+.podi-idle .podi-mouth-smile, .podi-wave .podi-mouth-smile { opacity: 1; }
+.podi-wave .podi-arm-r { animation: podi-wave 700ms ease-in-out 4; }
+
+/* talk: mouth opens and closes, a little bounce */
+.podi-talk .podi-mouth-talk { opacity: 1; transform-origin: 50% 50%; animation: podi-talk 260ms ease-in-out infinite alternate; }
+.podi-talk .podi-body { animation: podi-bob 520ms ease-in-out infinite alternate; }
+
+/* think: eyes up, head tilt, dots rise */
+.podi-think .podi-mouth-think { opacity: 1; }
+.podi-think .podi-eyes { animation: none; transform: translate(3px, -3px); }
+.podi-think .podi-body { animation: podi-tilt 2.2s ease-in-out infinite alternate; }
+.podi-think .podi-dots { animation: podi-dots 1.4s ease-in-out infinite; }
+.podi-think .podi-arm-r { animation: none; transform: rotate(-38deg) translate(-4px, 4px); }
+
+/* cheer: jump with both arms up and sparkles */
+.podi-cheer .podi-mouth-cheer { opacity: 1; }
+.podi-cheer .podi-body { animation: podi-jump 640ms cubic-bezier(.3,1.5,.5,1) infinite; }
+.podi-cheer .podi-arm-l { animation: none; transform: rotate(14deg); }
+.podi-cheer .podi-arm-r { animation: none; transform: rotate(-14deg); }
+.podi-cheer .podi-sparkle { animation: podi-spark 640ms ease-in-out infinite; }
+.podi-cheer .podi-shadow { animation: podi-shadow 640ms cubic-bezier(.3,1.5,.5,1) infinite; }
+
+/* worried: brows, wobble */
+.podi-worried .podi-mouth-worried { opacity: 1; }
+.podi-worried .podi-brows { opacity: 1; }
+.podi-worried .podi-body { animation: podi-wobble 900ms ease-in-out infinite; }
+
+@keyframes podi-sway { 0%,100% { transform: rotate(-2.5deg); } 50% { transform: rotate(2.5deg); } }
+@keyframes podi-blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+@keyframes podi-arm-idle { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(-6deg); } }
+@keyframes podi-tail { 0%,100% { transform: rotate(0deg); } 50% { transform: rotate(10deg); } }
+@keyframes podi-wave { 0%,100% { transform: rotate(18deg); } 50% { transform: rotate(-16deg); } }
+@keyframes podi-talk { from { transform: scaleY(.35); } to { transform: scaleY(1.1); } }
+@keyframes podi-bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+@keyframes podi-tilt { from { transform: rotate(-6deg); } to { transform: rotate(4deg); } }
+@keyframes podi-dots { 0% { opacity: 0; transform: translateY(6px); } 40%,80% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+@keyframes podi-jump { 0%,100% { transform: translateY(0) scaleY(1); } 15% { transform: translateY(0) scaleY(.92); } 50% { transform: translateY(-16px) scaleY(1.04); } }
+@keyframes podi-shadow { 0%,100% { transform: scaleX(1); } 50% { transform: scaleX(.7); } }
+@keyframes podi-spark { 0%,100% { opacity: 0; } 50% { opacity: 1; } }
+@keyframes podi-wobble { 0%,100% { transform: rotate(0deg); } 25% { transform: rotate(-4deg); } 75% { transform: rotate(4deg); } }
+@keyframes podi-hop { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .podi * { animation: none !important; }
+}

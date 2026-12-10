@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getJSON, postJSON } from '../../api'
 import { useAutoSay } from '../../hooks/useLang'
+import { useMascotWhile, type MascotMood } from '../../hooks/useMascot'
 import type { ExtractedRow, ExtractionResponse, PayrollSummaryResponse } from '../../types'
 import type { CinnamonPayrollResponse } from '../../types/business'
 import type { Crop, SeeyaPayroll } from './SeeyaPay'
@@ -57,6 +58,10 @@ export function SeeyaPhoto({ onBack, onPayroll }: { onBack: () => void; onPayrol
     error: t('seeya.error'),
   }
   useAutoSay(say[step])
+  const mood: Record<Step, MascotMood> = {
+    crop: 'idle', camera: 'idle', reading: 'think', review: 'idle', fix: 'idle', done: 'cheer', error: 'worried',
+  }
+  useMascotWhile(mood[step])
 
   const read = async (file: File) => {
     setStep('reading')

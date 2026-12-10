@@ -3,6 +3,7 @@ import { BigButton, Shell, SpeakButton } from './ui'
 import { useAutoSay, useLang } from '../../hooks/useLang'
 import { Icon } from '../kit/icons'
 import { PHOTOS } from '../kit/photos'
+import { Podi } from './Podi'
 import { formatDayMonth } from '../../utils/dates'
 
 export type SeeyaScreen = 'home' | 'photo' | 'pay' | 'ask' | 'business'
@@ -68,7 +69,10 @@ export function SeeyaHome({ onGo, onAdvanced }: { onGo: (s: SeeyaScreen) => void
               {greeting}
               <span className="block italic text-hill-tea text-[0.62em] leading-tight mt-2">{question}</span>
             </h1>
-            <SpeakButton text={say} />
+            <div className="flex flex-col items-center gap-2 -mt-2">
+              <Podi size={118} />
+              <SpeakButton text={say} size="md" />
+            </div>
           </div>
 
           <figure className="pinned mt-8 max-w-md mx-auto lg:mx-0">

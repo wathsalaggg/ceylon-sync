@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { getJSON } from '../../api'
 import { useAutoSay } from '../../hooks/useLang'
+import { setMascotMood } from '../../hooks/useMascot'
 import { formatRupees, spokenRupees } from '../../utils/money'
 import type { PayrollSummaryResponse } from '../../types'
 import type { CinnamonPayrollResponse } from '../../types/business'
@@ -78,6 +79,9 @@ export function SeeyaPay({ onBack, fromPhoto }: { onBack: () => void; fromPhoto:
   }, [crop, usePhoto])
 
   const payroll = usePhoto ? fromPhoto : demo?.crop === crop ? demo : null
+  useEffect(() => {
+    if (payroll) setMascotMood('cheer', 2600)
+  }, [payroll])
   const { lines, total } = payroll ? toLines(payroll) : { lines: [], total: 0 }
   const word = t('seeya.rupees')
   const totalSay = payroll ? t('seeya.payTotal', { count: lines.length, amount: spokenRupees(total, word) }) : null

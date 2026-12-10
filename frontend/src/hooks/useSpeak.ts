@@ -106,3 +106,8 @@ export function useSpeak() {
 
   return { speak, stop, speaking }
 }
+
+/** True while anything in the app is being read aloud (used by Podi, the mascot, to talk along). */
+export function useAnySpeaking(): boolean {
+  return useSyncExternalStore(subscribe, () => player.speaker !== null)
+}

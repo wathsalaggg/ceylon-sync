@@ -4,6 +4,7 @@ import { useSpeak } from '../../hooks/useSpeak'
 import { useLang } from '../../hooks/useLang'
 import { Icon, type IconName } from '../kit/icons'
 import { PHOTOS, type PhotoName } from '../kit/photos'
+import { useMascotWhile } from '../../hooks/useMascot'
 
 /** Round inked "listen" button. While speaking it fills and shows moving sound bars. */
 export function SpeakButton({ text, size = 'lg' }: { text: string; size?: 'lg' | 'md' }) {
@@ -136,6 +137,7 @@ export function Shell({ children, wide = false }: { children: ReactNode; wide?: 
 
 /** Big status line used for loading / error states. */
 export function StatusLine({ kind, children }: { kind: 'loading' | 'error'; children: ReactNode }) {
+  useMascotWhile(kind === 'loading' ? 'think' : 'worried')
   return (
     <p
       role={kind === 'error' ? 'alert' : 'status'}
