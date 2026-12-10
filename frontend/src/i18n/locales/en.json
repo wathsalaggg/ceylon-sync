@@ -256,7 +256,17 @@
     "sayAgain": "Say it again",
     "language": "Language",
     "demoNote": "This is demo data",
-    "workers": "workers"
+    "workers": "workers",
+    "morning": "Good morning",
+    "afternoon": "Good afternoon",
+    "evening": "Good evening",
+    "whatToday": "What would you like to do today?",
+    "photoHint": "Read today's checkroll page",
+    "payHint": "Each worker's pay, read aloud",
+    "askHint": "Ask by voice, in your own words",
+    "businessHint": "Money in, money out, what's left",
+    "photoCaption": "Hill country, early morning",
+    "receiptTitle": "Estate account"
   },
   "business": {
     "title": "Business overview",

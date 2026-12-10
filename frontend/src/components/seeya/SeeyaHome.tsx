@@ -1,8 +1,9 @@
 import { useTranslation } from 'react-i18next'
 import { BigButton, Shell, SpeakButton } from './ui'
 import { useAutoSay, useLang } from '../../hooks/useLang'
-import { Icon, LogoMark } from '../kit/icons'
+import { Icon } from '../kit/icons'
 import { PHOTOS } from '../kit/photos'
+import { formatDayMonth } from '../../utils/dates'
 
 export type SeeyaScreen = 'home' | 'photo' | 'pay' | 'ask' | 'business'
 
@@ -12,62 +13,89 @@ const LANGS = [
   { code: 'en', label: 'English' },
 ] as const
 
+function greetingKey(hour: number): 'seeya.morning' | 'seeya.afternoon' | 'seeya.evening' {
+  if (hour < 12) return 'seeya.morning'
+  if (hour < 17) return 'seeya.afternoon'
+  return 'seeya.evening'
+}
+
+/**
+ * Simple mode's front page, laid out like the first page of an estate book: today's date and a
+ * greeting for the time of day, a pinned photograph of the hills, and four numbered choices.
+ */
 export function SeeyaHome({ onGo, onAdvanced }: { onGo: (s: SeeyaScreen) => void; onAdvanced: () => void }) {
   const { t, i18n } = useTranslation()
   const lang = useLang()
-  const welcome = t('seeya.welcome')
-  useAutoSay(welcome)
+  const now = new Date()
+  const greeting = t(greetingKey(now.getHours()))
+  const question = t('seeya.whatToday')
+  const say = `${greeting}. ${question}`
+  useAutoSay(say)
+
+  const date = formatDayMonth(now, lang)
 
   return (
-    <Shell>
-      {/* Greeting over the estate */}
-      <section className="relative -mx-4 -mt-6 mb-6 min-h-[17rem] flex flex-col rounded-b-[2.25rem] overflow-hidden shadow-[var(--shadow-hard)]">
-        <img src={PHOTOS.estateHero} alt="" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 photo-scrim" />
-        <div className="relative flex items-center gap-2.5 px-5 pt-5">
-          <LogoMark size={40} />
-          <span className="text-lg font-bold text-white tracking-tight">{t('app.title')}</span>
-        </div>
-        <div className="relative mt-auto flex items-end gap-3 px-5 pb-6">
-          <p className="flex-1 text-[2rem] font-bold leading-[1.12] text-white">{welcome}</p>
-          <SpeakButton text={welcome} />
-        </div>
-      </section>
+    <Shell wide>
+      {/* Masthead */}
+      <header className="flex items-center justify-between gap-4 pb-3 rule-double">
+        <span className="serif italic text-2xl text-hill-tea">{t('app.title')}</span>
+        <nav aria-label={t('seeya.language')} className="flex items-center gap-1 text-lg">
+          {LANGS.map((l, i) => (
+            <span key={l.code} className="flex items-center">
+              {i > 0 && <span className="text-hill-rule px-1" aria-hidden="true">·</span>}
+              <button
+                type="button"
+                lang={l.code}
+                onClick={() => void i18n.changeLanguage(l.code)}
+                aria-pressed={lang === l.code}
+                className={`min-h-12 px-2 rounded-lg ${
+                  lang === l.code ? 'text-hill-ink font-semibold underline decoration-stamp decoration-2 underline-offset-8' : 'text-hill-ink-3 hover:text-hill-ink'
+                }`}
+              >
+                {l.label}
+              </button>
+            </span>
+          ))}
+        </nav>
+      </header>
 
-      <div className="space-y-4">
-        <BigButton icon="camera" label={t('seeya.photo')} onClick={() => onGo('photo')} tone="signal" photo="teaBuds" />
-        <BigButton icon="payslip" label={t('seeya.pay')} onClick={() => onGo('pay')} tone="signal" photo="pluckersField" />
-        <BigButton icon="mic" label={t('seeya.ask')} onClick={() => onGo('ask')} tone="signal" photo="pluckerElder" />
-        <BigButton icon="chart" label={t('seeya.business')} onClick={() => onGo('business')} tone="signal" photo="estateAerial" />
-      </div>
+      <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-14 gap-y-8 pt-8">
+        {/* Greeting + photograph */}
+        <section className="word-in">
+          <p className="text-base tracking-[0.18em] uppercase text-hill-ink-3">{date}</p>
+          <div className="flex items-start justify-between gap-4 mt-2">
+            <h1 className="serif text-[clamp(2.6rem,8vw,4.3rem)] leading-[1.02] text-hill-ink">
+              {greeting}
+              <span className="block italic text-hill-tea text-[0.62em] leading-tight mt-2">{question}</span>
+            </h1>
+            <SpeakButton text={say} />
+          </div>
 
-      <nav
-        aria-label={t('seeya.language')}
-        className="mt-8 grid grid-cols-3 gap-1 p-1 rounded-full bg-paper-2 border border-rule"
-      >
-        {LANGS.map((l) => (
+          <figure className="pinned mt-8 max-w-md mx-auto lg:mx-0">
+            <img src={PHOTOS.estateHero} alt="" className="w-full aspect-[4/3] object-cover" />
+            <figcaption className="serif italic text-hill-ink-2 text-lg text-center mt-2">{t('seeya.photoCaption')}</figcaption>
+          </figure>
+        </section>
+
+        {/* The four choices */}
+        <section aria-label={question} className="lg:pt-6">
+          <div className="border-t-2 border-hill-ink">
+            <BigButton index="01" icon="camera" label={t('seeya.photo')} hint={t('seeya.photoHint')} onClick={() => onGo('photo')} photo="teaBuds" />
+            <BigButton index="02" icon="payslip" label={t('seeya.pay')} hint={t('seeya.payHint')} onClick={() => onGo('pay')} photo="pluckersField" />
+            <BigButton index="03" icon="mic" label={t('seeya.ask')} hint={t('seeya.askHint')} onClick={() => onGo('ask')} photo="pluckerElder" />
+            <BigButton index="04" icon="chart" label={t('seeya.business')} hint={t('seeya.businessHint')} onClick={() => onGo('business')} photo="estateAerial" />
+          </div>
+
           <button
-            key={l.code}
             type="button"
-            onClick={() => void i18n.changeLanguage(l.code)}
-            aria-pressed={lang === l.code}
-            className={`min-h-14 rounded-full text-xl font-semibold transition-colors ${
-              lang === l.code ? 'bg-machine text-signal shadow-[var(--shadow-hard-sm)]' : 'text-ink-2 hover:bg-white'
-            }`}
+            onClick={onAdvanced}
+            className="group mt-6 min-h-14 px-2 -ml-2 rounded-lg flex items-center gap-2 text-lg text-hill-ink-2 hover:text-hill-ink"
           >
-            {l.label}
+            <Icon name="cog" size={22} />
+            <span className="underline decoration-hill-rule underline-offset-4 group-hover:decoration-hill-ink">{t('mode.advanced')}</span>
           </button>
-        ))}
-      </nav>
-
-      <button
-        type="button"
-        onClick={onAdvanced}
-        className="mt-4 w-full min-h-14 flex items-center justify-center gap-2 rounded-full border border-rule bg-card text-xl text-ink-2"
-      >
-        <Icon name="cog" size={24} />
-        {t('mode.advanced')}
-      </button>
+        </section>
+      </div>
     </Shell>
   )
 }

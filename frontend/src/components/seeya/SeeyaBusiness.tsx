@@ -4,8 +4,8 @@ import { getJSON } from '../../api'
 import { formatRupees, spokenRupees } from '../../utils/money'
 import type { InsightsResponse, MoneyFlow, MonthForecast } from '../../types/business'
 import { Icon } from '../kit/icons'
-import { RupeeReadout, Tag } from '../kit/parts'
 import { ScreenHeader, Shell, SpeakButton, StatusLine } from './ui'
+import { formatMonthYear } from '../../utils/dates'
 import { useAutoSay, useLang } from '../../hooks/useLang'
 
 interface Data {
@@ -54,6 +54,8 @@ export function SeeyaBusiness({ onBack }: { onBack: () => void }) {
     : ''
   useAutoSay(moneySay)
 
+  const monthLabel = formatMonthYear(new Date(), lang)
+
   return (
     <Shell>
       <ScreenHeader title={t('seeya.businessTitle')} onBack={onBack} sayText={moneySay ?? t('seeya.loading')} />
@@ -62,81 +64,87 @@ export function SeeyaBusiness({ onBack }: { onBack: () => void }) {
       {!data && !failed && <StatusLine kind="loading">{t('seeya.loading')}</StatusLine>}
 
       {data && lo && (
-        <div className="space-y-5">
-          <RupeeReadout size="xl" cents={data.flow.left_over_cents} label={t('seeya.leftOver')} />
+        <div className="space-y-10">
+          {/* The month as a printed estate receipt, stamped with what is left over. */}
+          <div className="relative">
+          <span
+            aria-hidden="true"
+            className="stamp-mark absolute z-10 right-4 sm:right-8 bottom-8 hidden min-[420px]:grid place-items-center w-28 h-28 text-center serif text-2xl leading-tight p-2 bg-transparent"
+          >
+            {t('seeya.leftOver')}
+          </span>
+          <div className="receipt relative px-6 sm:px-9 pt-9 pb-10 rotate-[-0.4deg]">
+            <div className="flex items-baseline justify-between gap-3 border-b-2 border-hill-ink pb-3">
+              <p className="serif text-2xl text-hill-ink">{t('seeya.receiptTitle')}</p>
+              <p className="text-base tracking-[0.15em] uppercase text-hill-ink-3">{monthLabel}</p>
+            </div>
 
-          {/* Money in vs out as one bar: money out is the cinnamon part, what is left is lime. */}
-          <div className="bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)] p-5 space-y-4">
-            <div className="h-10 flex gap-1 rounded-full overflow-hidden bg-paper-2" role="img" aria-label={moneySay ?? ''}>
+            <dl className="mt-5 space-y-3 text-xl">
+              <div className="flex items-end">
+                <dt className="flex items-center gap-2 text-hill-tea">
+                  <Icon name="moneyIn" size={22} strokeWidth={2} />
+                  {t('seeya.moneyIn')}
+                </dt>
+                <span className="leader" aria-hidden="true" />
+                <dd className="serif-num text-2xl text-hill-ink whitespace-nowrap">{formatRupees(data.flow.money_in_cents)}</dd>
+              </div>
+              <div className="flex items-end">
+                <dt className="flex items-center gap-2 text-cinnamon">
+                  <Icon name="moneyOut" size={22} strokeWidth={2} />
+                  {t('seeya.moneyOut')}
+                </dt>
+                <span className="leader" aria-hidden="true" />
+                <dd className="serif-num text-2xl text-hill-ink whitespace-nowrap">− {formatRupees(data.flow.money_out_cents)}</dd>
+              </div>
+            </dl>
+
+            {/* How much of what came in was spent: a printed bar, ink on paper. */}
+            <div className="mt-6 h-3 bg-hill-2 relative" role="img" aria-label={moneySay ?? ''}>
               <div
-                className="bg-cinnamon rounded-full"
+                className="absolute inset-y-0 left-0 bg-cinnamon/80"
                 style={{ width: `${Math.min(100, (data.flow.money_out_cents / Math.max(1, data.flow.money_in_cents)) * 100)}%` }}
               />
-              <div className="flex-1 bg-signal rounded-full" />
             </div>
-            <div className="grid grid-cols-1 min-[380px]:grid-cols-2 gap-3">
-              <div className="rounded-2xl bg-tea-2 px-4 py-3">
-                <p className="text-lg font-semibold text-tea flex items-center gap-1.5">
-                  <Icon name="moneyIn" size={22} strokeWidth={2.4} />
-                  {t('seeya.moneyIn')}
-                </p>
-                <p className="scale-digits text-xl font-bold text-ink tabular whitespace-nowrap mt-1">
-                  {formatRupees(data.flow.money_in_cents)}
-                </p>
-              </div>
-              <div className="rounded-2xl bg-cinnamon-2 px-4 py-3">
-                <p className="text-lg font-semibold text-cinnamon flex items-center gap-1.5">
-                  <Icon name="moneyOut" size={22} strokeWidth={2.4} />
-                  {t('seeya.moneyOut')}
-                </p>
-                <p className="scale-digits text-xl font-bold text-ink tabular whitespace-nowrap mt-1">
-                  {formatRupees(data.flow.money_out_cents)}
+
+            <div className="mt-7 pt-5 border-t-2 border-double border-hill-ink flex items-end justify-between gap-4">
+              <div>
+                <p className="text-lg text-hill-ink-2">{t('seeya.leftOver')}</p>
+                <p className="serif-num text-[clamp(2.6rem,10vw,4rem)] leading-none text-hill-ink mt-1 whitespace-nowrap">
+                  <span className="text-[0.45em] text-hill-ink-3 align-top mr-1">Rs</span>
+                  {formatRupees(data.flow.left_over_cents).replace(/^Rs\s*/, '')}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)] p-5 flex gap-4 items-start">
-            <span className="w-14 h-14 shrink-0 grid place-items-center rounded-2xl bg-sky-2 text-sky" aria-hidden="true">
-              <Icon name="trend" size={30} strokeWidth={2.2} />
-            </span>
+          </div>
+
+          <section className="flex gap-4 items-start border-y border-hill-rule py-5">
+            <Icon name="trend" size={30} strokeWidth={1.8} className="text-sky shrink-0 mt-1" />
             <div className="flex-1 min-w-0">
-              <p className="text-lg font-semibold text-sky">{t('seeya.nextMonth')}</p>
-              <p className="text-2xl font-bold text-ink mt-1 leading-snug">
+              <p className="text-lg text-hill-ink-3 uppercase tracking-[0.12em]">{t('seeya.nextMonth')}</p>
+              <p className="serif text-[1.65rem] text-hill-ink mt-1 leading-snug">
                 {t('seeya.between', { low: formatRupees(Math.round(lo.low)), high: formatRupees(Math.round(lo.high)) })}
               </p>
             </div>
             <SpeakButton text={forecastSay} size="md" />
-          </div>
+          </section>
 
           {insights && insights.insights.length > 0 && (
-            <section className="space-y-3">
-              <h2 className="text-[1.75rem] font-bold tracking-tight text-ink flex items-center gap-3 pt-2">
-                <span className="w-12 h-12 grid place-items-center rounded-2xl bg-signal text-machine" aria-hidden="true">
-                  <Icon name="note" size={26} />
-                </span>
-                {t('seeya.thingsToKnow')}
-              </h2>
-              <ol className="space-y-3">
+            <section>
+              <h2 className="serif text-[2rem] text-hill-ink pb-3 rule-double">{t('seeya.thingsToKnow')}</h2>
+              <ol>
                 {insights.insights.map((item, i) => (
-                  <li
-                    key={item.fact_id}
-                    className="flex gap-4 items-start p-4 bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)]"
-                  >
-                    <span
-                      className="w-12 h-12 shrink-0 grid place-items-center rounded-full bg-machine text-signal text-2xl font-bold tabular">
-                      {i + 1}
-                    </span>
-                    <p className="flex-1 text-xl leading-relaxed text-ink pt-1.5">{item.text}</p>
+                  <li key={item.fact_id} className="flex gap-5 items-start py-5 border-b border-hill-rule">
+                    <span className="serif-num text-4xl text-stamp w-10 shrink-0 leading-none pt-1">{i + 1}</span>
+                    <p className="flex-1 text-xl leading-relaxed text-hill-ink">{item.text}</p>
                     <SpeakButton text={item.text} size="md" />
                   </li>
                 ))}
               </ol>
             </section>
           )}
-          <p className="text-center">
-            <Tag tone="ink">{t('seeya.demoNote')}</Tag>
-          </p>
+          <p className="serif italic text-center text-hill-ink-3">{t('seeya.demoNote')}</p>
         </div>
       )}
     </Shell>

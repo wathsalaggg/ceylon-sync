@@ -1,52 +1,83 @@
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { LogoMark } from './kit/icons'
+import { Icon } from './kit/icons'
 import { PHOTOS } from './kit/photos'
 
+/**
+ * Each language greets in its own words and says "continue" in its own words: shown before a
+ * language is chosen, so these are not translated through i18n.
+ */
 const CHOICES = [
-  { code: 'si', label: 'සිංහල', hint: 'Sinhala' },
-  { code: 'ta', label: 'தமிழ்', hint: 'Tamil' },
-  { code: 'en', label: 'English', hint: 'English' },
+  { code: 'si', greet: 'ආයුබෝවන්', go: 'සිංහලෙන් ඉදිරියට', size: 'text-[clamp(3.4rem,11vw,6.5rem)]' },
+  { code: 'ta', greet: 'வணக்கம்', go: 'தமிழில் தொடருங்கள்', size: 'text-[clamp(2.8rem,9vw,5.2rem)]' },
+  { code: 'en', greet: 'Welcome', go: 'Continue in English', size: 'text-[clamp(2.8rem,9vw,5.2rem)]' },
 ] as const
 
-/** Shown once on the very first visit. Sinhala is first and largest. */
+/**
+ * First visit: the hill country at dawn. The estate photo drifts slowly under moving mist, and the
+ * three greetings are the buttons. Tapping one keeps it, fades the others, and walks on in.
+ */
 export function FirstRunLanguage({ onDone }: { onDone: () => void }) {
   const { i18n } = useTranslation()
+  const [chosen, setChosen] = useState<string | null>(null)
 
   const choose = (code: string) => {
-    void i18n.changeLanguage(code).then(onDone)
+    if (chosen) return
+    setChosen(code)
+    void i18n.changeLanguage(code)
+    window.setTimeout(onDone, 750)
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col">
-      <img src={PHOTOS.estatePath} alt="" className="absolute inset-0 w-full h-full object-cover" />
-      <div className="absolute inset-0 photo-scrim" />
-      <div className="relative flex-1 flex flex-col items-center justify-end gap-6 px-5 pt-16 pb-10">
-        <div className="flex flex-col items-center gap-3 mb-auto">
-          <LogoMark size={76} />
-          <span className="text-2xl font-bold text-white tracking-tight">Ceylon Sync</span>
-        </div>
-        <p className="text-[1.65rem] font-bold text-center leading-snug text-white w-full max-w-md">
-          භාෂාව තෝරන්න
-          <br />
-          மொழியைத் தேர்ந்தெடுங்கள்
-          <br />
-          <span className="text-white/75">Choose your language</span>
-        </p>
-        <div className="w-full max-w-md space-y-3">
-          {CHOICES.map((c, i) => (
-            <button
-              key={c.code}
-              type="button"
-              onClick={() => choose(c.code)}
-              className={`press w-full rounded-[1.75rem] font-bold flex items-center justify-between px-6 shadow-[var(--shadow-hard)] ${
-                i === 0 ? 'min-h-28 text-5xl bg-signal text-machine' : 'min-h-20 text-4xl bg-white text-ink'
-              }`}
-            >
-              <span>{c.label}</span>
-              <span className={`text-lg font-semibold ${i === 0 ? 'text-machine/70' : 'text-ink-3'}`}>{c.hint}</span>
-            </button>
-          ))}
-        </div>
+    <div className="relative min-h-screen overflow-hidden bg-[#0e1a13] text-white">
+      <img src={PHOTOS.estatePath} alt="" className="kenburns absolute inset-0 w-full h-full object-cover" />
+      <div className="mist absolute -inset-x-1/4 inset-y-0 pointer-events-none" aria-hidden="true" />
+      <div
+        className="absolute inset-0 pointer-events-none"
+        style={{ background: 'linear-gradient(180deg, rgb(14 26 19 / .55) 0%, rgb(14 26 19 / .05) 35%, rgb(14 26 19 / .78) 72%, rgb(14 26 19 / .95) 100%)' }}
+        aria-hidden="true"
+      />
+
+      <div className="relative min-h-screen max-w-6xl mx-auto px-6 sm:px-10 py-8 flex flex-col">
+        <header className="flex items-baseline justify-between word-in">
+          <span className="serif italic text-2xl tracking-tight">Ceylon Sync</span>
+          <span className="text-sm tracking-[0.2em] uppercase text-white/70">Sri Lanka · 2026</span>
+        </header>
+
+        <nav aria-label="Language · භාෂාව · மொழி" className="mt-auto pb-4 sm:pb-10">
+          <ul className="divide-y divide-white/20 border-t border-white/20">
+            {CHOICES.map((c, i) => {
+              const faded = chosen !== null && chosen !== c.code
+              return (
+                <li
+                  key={c.code}
+                  className="word-in transition-all duration-700"
+                  style={{ animationDelay: `${200 + i * 180}ms`, opacity: faded ? 0 : undefined, transform: faded ? 'translateY(12px)' : undefined }}
+                >
+                  <button
+                    type="button"
+                    lang={c.code}
+                    onClick={() => choose(c.code)}
+                    className="group w-full flex items-end justify-between gap-6 py-4 sm:py-5 text-left outline-none focus-visible:bg-white/10 rounded-lg"
+                  >
+                    <span className={`serif leading-[0.95] tracking-tight ${c.size} transition-transform duration-500 group-hover:translate-x-2`}>
+                      {c.greet}
+                    </span>
+                    <span className="hidden min-[440px]:flex items-center gap-3 pb-2 text-lg sm:text-xl text-white/80 group-hover:text-white whitespace-nowrap">
+                      {c.go}
+                      <span className="w-12 h-12 grid place-items-center rounded-full border border-white/50 transition-all duration-300 group-hover:bg-white group-hover:text-[#0e1a13] group-hover:translate-x-1">
+                        <Icon name="back" size={22} strokeWidth={2.2} className="rotate-180" />
+                      </span>
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+          <p className="mt-5 text-sm text-white/60 word-in" style={{ animationDelay: '900ms' }}>
+            භාෂාව තෝරන්න · மொழியைத் தேர்ந்தெடுங்கள் · Choose your language
+          </p>
+        </nav>
       </div>
     </div>
   )

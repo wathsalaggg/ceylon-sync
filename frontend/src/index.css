@@ -8,6 +8,11 @@
 @import "@fontsource/noto-sans-tamil/500.css";
 @import "@fontsource/noto-sans-tamil/600.css";
 @import "@fontsource/noto-sans-tamil/700.css";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource/noto-serif-sinhala/500.css";
+@import "@fontsource/noto-serif-sinhala/700.css";
+@import "@fontsource/noto-serif-tamil/500.css";
+@import "@fontsource/noto-serif-tamil/700.css";
 
 /*
  * Ceylon Sync design system: "estate app".
@@ -23,6 +28,22 @@
   --font-display: "Plus Jakarta Sans Variable", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
   --font-stencil: "Plus Jakarta Sans Variable", "Noto Sans Sinhala", "Noto Sans Tamil", system-ui, sans-serif;
   --font-mono: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  /* "Hill country" serif for simple mode and the language screen. */
+  --font-serif: "Fraunces Variable", "Noto Serif Sinhala", "Noto Serif Tamil", Georgia, serif;
+
+  /* Hill-country palette: estate-book paper, tea ink, stamp red, saffron. */
+  --color-hill: #f3ecdf;
+  --color-hill-2: #e9dfcc;
+  --color-hill-3: #dccfb4;
+  --color-hill-card: #fbf7ef;
+  --color-hill-rule: #cbbd9f;
+  --color-hill-ink: #1c231e;
+  --color-hill-ink-2: #4b534c;
+  --color-hill-ink-3: #7a7668;
+  --color-hill-tea: #1f4d36;
+  --color-hill-tea-2: #2f6b4c;
+  --color-stamp: #b23a24;
+  --color-saffron: #cf8a22;
 
   /* Surfaces and text */
   --color-paper: #f4f5f1;      /* page background */
@@ -167,3 +188,104 @@ body {
   outline: 3px solid var(--color-tea);
   outline-offset: 2px;
 }
+
+
+/* ===== Hill country (simple mode + language screen) ===================================== */
+.hill {
+  background-color: var(--color-hill);
+  color: var(--color-hill-ink);
+  /* faint paper grain */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.35 0 0 0 0 0.28 0 0 0 0 0.18 0 0 0 0.07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.serif { font-family: var(--font-serif); font-optical-sizing: auto; }
+.serif-num { font-family: "Fraunces Variable", Georgia, serif; font-variant-numeric: lining-nums tabular-nums; }
+
+/* Double printed rule, like an estate book's header line */
+.rule-double { border-top: 1px solid var(--color-hill-rule); box-shadow: 0 3px 0 -2px var(--color-hill-rule); }
+
+/* Ledger row: a soft paper wash sweeps in from the left on hover/focus */
+.ledger-row {
+  background-image: linear-gradient(90deg, var(--color-hill-2), var(--color-hill-2));
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 380ms cubic-bezier(.2,.7,.2,1), transform 120ms ease;
+}
+.ledger-row:hover, .ledger-row:focus-visible { background-size: 100% 100%; }
+.ledger-row:active { transform: scale(0.992); }
+.ledger-row .row-num { transition: color 200ms ease; }
+.ledger-row:hover .row-num, .ledger-row:focus-visible .row-num { color: var(--color-stamp); }
+.ledger-row .row-arrow { transition: transform 300ms cubic-bezier(.2,.7,.2,1); }
+.ledger-row:hover .row-arrow, .ledger-row:focus-visible .row-arrow { transform: translateX(6px); }
+
+/* A pinned photograph: white mat, slight tilt, settles on hover */
+.pinned {
+  background: #fffdf8;
+  padding: 10px 10px 36px;
+  box-shadow: 0 1px 1px rgb(60 45 20 / .12), 0 14px 30px -14px rgb(60 45 20 / .45);
+  transform: rotate(-1.6deg);
+  transition: transform 500ms cubic-bezier(.2,.7,.2,1);
+}
+.pinned:hover { transform: rotate(0deg) scale(1.01); }
+
+/* Rubber stamp */
+.stamp-mark {
+  color: var(--color-stamp);
+  border: 5px double var(--color-stamp);
+  font-weight: 700;
+  border-radius: 999px;
+  transform: rotate(-11deg);
+  opacity: .95;
+  animation: stamp-in 520ms cubic-bezier(.2,1.6,.4,1) both 250ms;
+}
+@keyframes stamp-in { from { transform: rotate(-11deg) scale(2.2); opacity: 0; } to { transform: rotate(-11deg) scale(1); opacity: .95; } }
+
+/* Receipt slip with torn/perforated top and bottom edges */
+.receipt {
+  background: #fffdf7;
+  --tooth: radial-gradient(circle at 8px 0, transparent 6px, #000 6.5px);
+  -webkit-mask: var(--tooth) top / 16px 51% repeat-x, radial-gradient(circle at 8px 100%, transparent 6px, #000 6.5px) bottom / 16px 51% repeat-x;
+  mask: var(--tooth) top / 16px 51% repeat-x, radial-gradient(circle at 8px 100%, transparent 6px, #000 6.5px) bottom / 16px 51% repeat-x;
+  filter: drop-shadow(0 10px 18px rgb(60 45 20 / .18));
+}
+.leader { flex: 1; border-bottom: 2px dotted var(--color-hill-rule); margin: 0 .5rem .45rem; min-width: 1.5rem; }
+
+/* Language screen: slow zoom on the estate photo and drifting mist */
+@keyframes kenburns { from { transform: scale(1.06) translate3d(0,0,0); } to { transform: scale(1.18) translate3d(-2%,-1.5%,0); } }
+.kenburns { animation: kenburns 26s ease-in-out infinite alternate; transform-origin: 60% 40%; }
+@keyframes mist { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
+.mist {
+  background:
+    radial-gradient(40% 30% at 30% 60%, rgb(255 255 255 / .38), transparent 70%),
+    radial-gradient(35% 25% at 75% 45%, rgb(255 255 255 / .3), transparent 70%),
+    radial-gradient(50% 30% at 50% 80%, rgb(255 255 255 / .22), transparent 70%);
+  filter: blur(8px);
+  animation: mist 18s ease-in-out infinite alternate;
+}
+@keyframes word-in { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
+.word-in { animation: word-in 900ms cubic-bezier(.2,.7,.2,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .kenburns, .mist, .word-in, .stamp-mark { animation: none; }
+  .ledger-row, .pinned { transition: none; }
+}
+
+/* Inside simple mode, re-ink the shared tokens so every simple screen matches the hill look:
+   lime becomes saffron, the glowing green panel becomes flat tea ink, cards become paper. */
+.hill {
+  --color-paper: var(--color-hill);
+  --color-paper-2: var(--color-hill-2);
+  --color-paper-3: var(--color-hill-3);
+  --color-card: var(--color-hill-card);
+  --color-rule: var(--color-hill-rule);
+  --color-ink: var(--color-hill-ink);
+  --color-ink-2: var(--color-hill-ink-2);
+  --color-ink-3: var(--color-hill-ink-3);
+  --color-machine: var(--color-hill-tea);
+  --color-signal: #f2c46b;
+  --color-tea: var(--color-hill-tea-2);
+  --color-tea-2: #e1e7d6;
+  --shadow-hard: 0 1px 1px rgb(60 45 20 / .1), 0 12px 28px -16px rgb(60 45 20 / .4);
+  --shadow-hard-sm: 0 1px 1px rgb(60 45 20 / .08), 0 6px 14px -10px rgb(60 45 20 / .35);
+}
+.hill .machine { background: var(--color-hill-tea); color: #f6efe0; }
+.hill h1, .hill h2, .hill h3 { font-family: var(--font-serif); font-weight: 600; letter-spacing: -0.01em; }
