@@ -54,7 +54,7 @@ export function SeeyaBusiness({ onBack }: { onBack: () => void }) {
     : ''
   useAutoSay(moneySay)
 
-  const monthLabel = formatMonthYear(new Date(), lang)
+  const monthLabel = data ? formatMonthYear(new Date(`${data.flow.month}-01T00:00:00`), lang) : ''
 
   return (
     <Shell>
