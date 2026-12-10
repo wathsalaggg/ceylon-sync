@@ -8,14 +8,15 @@ import { PHOTOS } from './kit/photos'
  * language is chosen, so these are not translated through i18n.
  */
 const CHOICES = [
-  { code: 'si', greet: 'ආයුබෝවන්', go: 'සිංහලෙන් ඉදිරියට', size: 'text-[clamp(3.4rem,11vw,6.5rem)]' },
-  { code: 'ta', greet: 'வணக்கம்', go: 'தமிழில் தொடருங்கள்', size: 'text-[clamp(2.8rem,9vw,5.2rem)]' },
-  { code: 'en', greet: 'Welcome', go: 'Continue in English', size: 'text-[clamp(2.8rem,9vw,5.2rem)]' },
+  { code: 'si', greet: 'ආයුබෝවන්', go: 'සිංහලෙන් ඉදිරියට' },
+  { code: 'ta', greet: 'வணக்கம்', go: 'தமிழில் தொடருங்கள்' },
+  { code: 'en', greet: 'Welcome', go: 'Continue in English' },
 ] as const
 
 /**
- * First visit: the hill country at dawn. The estate photo drifts slowly under moving mist, and the
- * three greetings are the buttons. Tapping one keeps it, fades the others, and walks on in.
+ * First visit: the cover of the estate book. A plucker's photo beside (or above) the page, and
+ * three printed rows, one per language, each greeting in its own script. The whole row is the
+ * button. Tapping one ticks it, fades the others, and walks on in.
  */
 export function FirstRunLanguage({ onDone }: { onDone: () => void }) {
   const { i18n } = useTranslation()
@@ -29,56 +30,53 @@ export function FirstRunLanguage({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <div className="relative min-h-screen overflow-hidden bg-[#0e1a13] text-white">
-      <img src={PHOTOS.estatePath} alt="" className="kenburns absolute inset-0 w-full h-full object-cover" />
-      <div className="mist absolute -inset-x-1/4 inset-y-0 pointer-events-none" aria-hidden="true" />
-      <div
-        className="absolute inset-0 pointer-events-none"
-        style={{ background: 'linear-gradient(180deg, rgb(14 26 19 / .55) 0%, rgb(14 26 19 / .05) 35%, rgb(14 26 19 / .78) 72%, rgb(14 26 19 / .95) 100%)' }}
-        aria-hidden="true"
+    <div className="hill min-h-dvh lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+      <img
+        src={PHOTOS.pluckerElder}
+        alt=""
+        className="w-full h-[34vh] min-h-56 lg:h-dvh lg:sticky lg:top-0 object-cover object-[50%_30%]"
       />
 
-      <div className="relative min-h-screen max-w-6xl mx-auto px-6 sm:px-10 py-8 flex flex-col">
-        <header className="flex items-baseline justify-between word-in">
-          <span className="serif italic text-2xl tracking-tight">Ceylon Sync</span>
-          <span className="text-sm tracking-[0.2em] uppercase text-white/70">Sri Lanka · 2026</span>
+      <main className="w-full max-w-2xl mx-auto px-5 sm:px-10 lg:px-14 pt-6 pb-10 lg:py-10 flex flex-col justify-center">
+        <header className="pb-3 rule-double">
+          <span className="serif italic text-2xl text-hill-tea">Ceylon Sync</span>
         </header>
 
-        <nav aria-label="Language · භාෂාව · மொழி" className="mt-auto pb-4 sm:pb-10">
-          <ul className="divide-y divide-white/20 border-t border-white/20">
+        <nav aria-label="Language · භාෂාව · மொழி">
+          <ul>
             {CHOICES.map((c, i) => {
-              const faded = chosen !== null && chosen !== c.code
+              const picked = chosen === c.code
+              const faded = chosen !== null && !picked
               return (
                 <li
                   key={c.code}
-                  className="word-in transition-all duration-700"
-                  style={{ animationDelay: `${200 + i * 180}ms`, opacity: faded ? 0 : undefined, transform: faded ? 'translateY(12px)' : undefined }}
+                  className="word-in transition-[opacity,transform] duration-700"
+                  style={{ animationDelay: `${150 + i * 160}ms`, opacity: faded ? 0 : undefined, transform: faded ? 'translateY(12px)' : undefined }}
                 >
                   <button
                     type="button"
                     lang={c.code}
                     onClick={() => choose(c.code)}
-                    className="group w-full flex items-end justify-between gap-6 py-4 sm:py-5 text-left outline-none focus-visible:bg-white/10 rounded-lg"
+                    className="ledger-row w-full flex items-center gap-5 px-2 sm:px-4 py-5 sm:py-6 text-left border-b border-hill-rule outline-none focus-visible:ring-2 focus-visible:ring-hill-tea"
+                    style={{ backgroundSize: picked ? '100% 100%' : undefined }}
                   >
-                    <span className={`serif leading-[0.95] tracking-tight ${c.size} transition-transform duration-500 group-hover:translate-x-2`}>
-                      {c.greet}
+                    <span className="flex-1 min-w-0 flex flex-col gap-2">
+                      <span className="serif font-medium leading-[1.15] text-hill-ink text-[clamp(2.6rem,6vw,4rem)]">{c.greet}</span>
+                      <span className="text-xl text-hill-ink-2">{c.go}</span>
                     </span>
-                    <span className="hidden min-[440px]:flex items-center gap-3 pb-2 text-lg sm:text-xl text-white/80 group-hover:text-white whitespace-nowrap">
-                      {c.go}
-                      <span className="w-12 h-12 grid place-items-center rounded-full border border-white/50 transition-all duration-300 group-hover:bg-white group-hover:text-[#0e1a13] group-hover:translate-x-1">
-                        <Icon name="back" size={22} strokeWidth={2.2} className="rotate-180" />
-                      </span>
+                    <span
+                      className="row-arrow w-16 h-16 shrink-0 grid place-items-center rounded-full bg-hill-tea text-hill"
+                      aria-hidden="true"
+                    >
+                      <Icon name={picked ? 'check' : 'back'} size={30} strokeWidth={2.2} className={picked ? '' : 'rotate-180'} />
                     </span>
                   </button>
                 </li>
               )
             })}
           </ul>
-          <p className="mt-5 text-sm text-white/60 word-in" style={{ animationDelay: '900ms' }}>
-            භාෂාව තෝරන්න · மொழியைத் தேர்ந்தெடுங்கள் · Choose your language
-          </p>
         </nav>
-      </div>
+      </main>
     </div>
   )
 }

@@ -249,23 +249,12 @@ body {
 }
 .leader { flex: 1; border-bottom: 2px dotted var(--color-hill-rule); margin: 0 .5rem .45rem; min-width: 1.5rem; }
 
-/* Language screen: slow zoom on the estate photo and drifting mist */
-@keyframes kenburns { from { transform: scale(1.06) translate3d(0,0,0); } to { transform: scale(1.18) translate3d(-2%,-1.5%,0); } }
-.kenburns { animation: kenburns 26s ease-in-out infinite alternate; transform-origin: 60% 40%; }
-@keyframes mist { from { transform: translateX(-12%); } to { transform: translateX(12%); } }
-.mist {
-  background:
-    radial-gradient(40% 30% at 30% 60%, rgb(255 255 255 / .38), transparent 70%),
-    radial-gradient(35% 25% at 75% 45%, rgb(255 255 255 / .3), transparent 70%),
-    radial-gradient(50% 30% at 50% 80%, rgb(255 255 255 / .22), transparent 70%);
-  filter: blur(8px);
-  animation: mist 18s ease-in-out infinite alternate;
-}
+/* Language screen and simple mode: words rise in */
 @keyframes word-in { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: none; filter: none; } }
 .word-in { animation: word-in 900ms cubic-bezier(.2,.7,.2,1) both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .kenburns, .mist, .word-in, .stamp-mark { animation: none; }
+  .word-in, .stamp-mark { animation: none; }
   .ledger-row, .pinned { transition: none; }
 }
 
