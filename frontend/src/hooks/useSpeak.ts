@@ -12,12 +12,18 @@ const player = {
   url: null as string | null,
   request: 0,
   speaker: null as string | null,
+  /** The caller whose last request could not be spoken in its language, shown for a few seconds. */
+  failed: null as string | null,
 }
 const listeners = new Set<() => void>()
 
+function notifyAll() {
+  listeners.forEach((notify) => notify())
+}
+
 function setSpeaker(id: string | null) {
   player.speaker = id
-  listeners.forEach((notify) => notify())
+  notifyAll()
 }
 
 function subscribe(notify: () => void) {
@@ -36,6 +42,7 @@ function releaseAudio() {
 
 function stopAll() {
   player.request += 1
+  player.failed = null
   releaseAudio()
   if ('speechSynthesis' in window) window.speechSynthesis.cancel()
   setSpeaker(null)
@@ -49,6 +56,7 @@ function stopAll() {
 export function useSpeak() {
   const id = useId()
   const speaking = useSyncExternalStore(subscribe, () => player.speaker === id)
+  const unavailable = useSyncExternalStore(subscribe, () => player.failed === id)
 
   const stop = useCallback(() => stopAll(), [])
 
@@ -90,13 +98,24 @@ export function useSpeak() {
       } catch {
         if (player.request !== request) return
         releaseAudio()
-        if ('speechSynthesis' in window) {
+        // Only a device voice for this language: one without it reads Sinhala letters as "question mark".
+        const voice = 'speechSynthesis' in window
+          ? window.speechSynthesis.getVoices().find((v) => v.lang.toLowerCase().startsWith(code))
+          : undefined
+        if (voice) {
           const utterance = new SpeechSynthesisUtterance(text)
+          utterance.voice = voice
           utterance.lang = BROWSER_VOICE[code] ?? 'en-GB'
           utterance.rate = 0.9
           utterance.onend = finished
           window.speechSynthesis.speak(utterance)
         } else {
+          player.failed = id
+          window.setTimeout(() => {
+            if (player.failed !== id || player.request !== request) return
+            player.failed = null
+            notifyAll()
+          }, 5000)
           finished()
         }
       }
@@ -104,7 +123,7 @@ export function useSpeak() {
     [id],
   )
 
-  return { speak, stop, speaking }
+  return { speak, stop, speaking, unavailable }
 }
 
 /** Audio played outside this player (payslips, agent answers) that is playing right now. */

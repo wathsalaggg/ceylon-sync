@@ -10,9 +10,10 @@ import { useMascotWhile } from '../../hooks/useMascot'
 export function SpeakButton({ text, size = 'lg' }: { text: string; size?: 'lg' | 'md' }) {
   const { t } = useTranslation()
   const lang = useLang()
-  const { speak, stop, speaking } = useSpeak()
+  const { speak, stop, speaking, unavailable } = useSpeak()
   const dims = size === 'lg' ? 'w-16 h-16' : 'w-14 h-14'
   return (
+    <span className="relative shrink-0">
     <button
       type="button"
       onClick={() => (speaking ? stop() : void speak(text, lang))}
@@ -38,6 +39,15 @@ export function SpeakButton({ text, size = 'lg' }: { text: string; size?: 'lg' |
         <Icon name="speaker" size={size === 'lg' ? 28 : 24} strokeWidth={2} />
       )}
     </button>
+    {/* Said in words when the voice fails, so a tap that plays nothing is never a mystery. */}
+    <span role="status" className="absolute right-0 top-full mt-2 z-20">
+      {unavailable && (
+        <span className="block w-56 rounded-2xl bg-hill-ink text-hill px-4 py-3 text-lg leading-snug shadow-[var(--shadow-hard)]">
+          {t('seeya.voiceUnavailable')}
+        </span>
+      )}
+    </span>
+    </span>
   )
 }
 

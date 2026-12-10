@@ -202,6 +202,7 @@
     "business": "How is my business",
     "welcome": "Hello! What would you like to do?",
     "listen": "Listen",
+    "voiceUnavailable": "The voice is not working right now.",
     "back": "Back",
     "yes": "Yes",
     "no": "No",
