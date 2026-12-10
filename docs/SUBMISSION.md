@@ -75,24 +75,24 @@ Simple mode opens with four big photo buttons (Photo of the book, Pay, Ask, How 
 
 **How you use Google AI** (limit 1500)
 <!-- howai -->
-Gemini API, vision + structured output (gemini-3.6-flash; gemini-4-neon on Vertex AI): reads handwritten Sinhala and Tamil checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark per row. Chosen because it reads both scripts and handwriting without training.
+Gemini API, vision + structured output (free Flash models: gemini-3-flash-preview / gemini-3.6-flash; gemini-4-neon on Vertex AI): reads handwritten Sinhala and Tamil checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark per row.
 
-ADK: the "Talk to your estate" agent has 10 tools (worker totals, top pluckers, block yield, payroll, advances, cinnamon, money flow, buyers, harvest, forecast). It is told never to invent numbers, and the UI shows its tool calls.
+ADK: the "Talk to your estate" agent has 10 tools (worker totals, top pluckers, block yield, payroll, advances, cinnamon, money flow, buyers, harvest, forecast).
 
-Gemini flash (gemini-3.5-flash): transcribes spoken questions, writes payslip explanations and weekly insights from facts computed by code.
+Gemini Flash (gemini-3.5-flash-lite): transcribes spoken questions, words payslips and weekly insights from facts computed by code.
 
 Gemini TTS (gemini-3.8-flash-tts): speaks payslips, answers and UI text in Sinhala and Tamil.
 
-Gemini Live API: a real-time voice WebSocket proxy using the same tools (built, off by default).
+Gemini Live API: a real-time voice proxy with the same tools (built, off by default).
 
-How we check results: the AI never calculates; spoken payslip amounts and insight numbers are checked by code, with a template fallback. Extraction was tested on 3 handwritten pages against ground truth: 22/22 rows correct (docs/EVALUATION.md).
+How we check: the AI never calculates. Code checks every number in spoken payslips, insights and agent answers against computed values, with safe fallbacks. Evaluation scripts score extraction against ground truth: live, 22/22 kg and attendance values right, 3/3 trap rows flagged (docs/EVALUATION.md).
 <!-- /howai -->
 
 **Architecture** (limit 1500)
 <!-- arch -->
 - Interface: React 19 + Vite + TypeScript, Tailwind, i18next (si / ta / en). Simple mode and full mode.
 - Back end: Python 3.12 FastAPI. Routes for extract, payroll, payslip audio, factory check, ask (text, voice and a Live API WebSocket), speak, and business data.
-- Deterministic engine (app/core, no AI): wages, cinnamon pay, factory reconciliation, cash book, analytics and forecast, in integer cents, with 150 pytest tests.
+- Deterministic engine (app/core, no AI): wages, cinnamon pay, factory reconciliation, cash book, analytics and forecast, in integer cents, with 201 pytest tests.
 - AI layer (app/ai): Gemini vision extraction with flag rules, an ADK agent with 10 tools, payslip voice with amount checks, weekly insights with number checks, Gemini TTS.
 - Guards between AI and money: confidence < 0.85, corrections, missing or impossible kg go to a person; numbers in AI text must match code output.
 - Data: a fictional demo estate (tea and cinnamon) in JSON.
@@ -139,18 +139,17 @@ https://github.com/wathsalaggg/ceylon-sync
 
 **What works today** (limit 1000)
 <!-- works -->
-Works end to end, running locally:
-- Photo of a handwritten checkroll page → Gemini rows with confidence → flagged rows confirmed by a person → payroll (tea and cinnamon).
-- Spoken payslips in Tamil and Sinhala with amount checks.
-- Push-to-talk questions answered by the ADK agent from data tools, spoken back.
-- Factory slip check, cash book, money flow, buyers, harvest analytics, forecast ranges and weekly insights.
-- Simple mode and full mode in si / ta / en; 150 back-end tests pass.
+Works end to end, running locally on the free Gemini API:
+- Photo of a handwritten checkroll → Gemini rows with confidence → flagged rows confirmed by a person → payroll (tea and cinnamon), with the real photo-to-payroll time and a CSV audit trail of every change.
+- The payslip on screen, spoken in Tamil or Sinhala, with amount checks.
+- Voice or typed questions answered by the ADK agent, every number checked.
+- Factory slip check with flagged rows, cash book, buyers, harvest, forecast, insights.
+- Simple and full mode in si / ta / en; 201 back-end tests pass.
 
 Still mocked or missing:
 - Business, factory and buyer screens use a fictional demo estate.
-- After a photo-based payroll, the spoken payslip still uses demo data.
-- The Live API path is built but off by default; push-to-talk is the demo path.
-- No offline mode, consent screen, settings screen or audit trail yet, and not deployed.
+- Live API built but off; push-to-talk is the demo path.
+- No offline mode or consent screen; not deployed.
 <!-- /works -->
 
 ---
@@ -159,22 +158,22 @@ Still mocked or missing:
 
 **Risks and safeguards** (limit 1000)
 <!-- risks -->
-Wrong numbers mean underpaid workers, so: the AI never calculates; wages, EPF, ETF and totals are tested code in integer cents. Misreads: rows with confidence below 0.85, crossed-out numbers, missing kg or impossible weights must be confirmed by a person. Wrong spoken amounts: code checks every amount and falls back to a fixed template. Invented facts: insights may only use numbers tools returned.
+Wrong numbers mean underpaid workers, so the AI never calculates: wages, EPF, ETF and totals are tested code in integer cents. Misreads: low confidence (<0.85), crossed-out numbers, missing kg or impossible weights go to a person, on checkroll pages and factory slips. Code checks every number in spoken payslips, insights and agent answers; if one isn't in the tool results, a safe message is used. An audit trail keeps the AI value and the confirmed value.
 
-Privacy: demo data is fictional; photos aren't saved; no keys in the browser; we only collect what payroll needs. A real deployment needs PDPA consent and a retention limit.
+Privacy: demo data is fictional; photos aren't saved; keys stay on the server. On the free tier Google may use requests, so real estates need a paid key or Vertex AI, plus PDPA consent.
 
-Limitations: tested on only 22 rows from 2 writers; no Tamil speaker has checked Tamil names or speech yet; free-form agent answers aren't number-checked yet; factory slip confidence isn't used for flags yet; wage rules need an accountant's check; free-tier quota is limited.
+Limits: only 22 test rows; Sinhala names misread at 0.95 confidence (pay is linked by worker number, which was right); no Tamil speaker check yet; wage rules need an accountant.
 <!-- /risks -->
 
 **What's next** (limit 1000)
 <!-- next -->
-1. Pilot with 2–3 small tea and cinnamon estates: test real kangani handwriting, measure payroll time saved, and have Tamil and Sinhala speakers check names and spoken payslips.
-2. Add an audit trail (photo, AI value, confirmed value), a PDPA consent screen and per-estate wage settings.
+1. Pilot with 2–3 small tea and cinnamon estates: test real kangani handwriting, measure payroll time saved with the built-in timer, and have Tamil and Sinhala speakers check names and spoken payslips.
+2. A PDPA consent screen, per-estate wage settings, and keep the page photo with the audit trail.
 3. An offline phone app that queues photos where there's no signal, deployed on Cloud Run and Firebase Hosting.
 4. Send each worker their payslip as an SMS or WhatsApp voice note.
-5. Turn on the Live API for hands-free questions in the field, and check agent answers against tool numbers.
+5. Turn on the Live API for hands-free questions in the field.
 6. Add rubber and coconut, and export EPF/ETF filing files.
-Small estates can reach it through smallholder societies and tea factories, which already deal with thousands of growers.
+Small estates can be reached through smallholder societies and tea factories, which already deal with thousands of growers.
 <!-- /next -->
 
 ---
@@ -182,7 +181,7 @@ Small estates can reach it through smallholder societies and tea factories, whic
 ## Bonus points
 
 **Did your team claim the Gemini credits from Google?**
-[TEAM: Yes only if one of you claimed them between 1 and 7 Dec. Attach the proof (screenshot of the claim or credit). Otherwise No.]
+No.
 
 **Did your team use Google Antigravity to build it?**
 Yes. [TEAM: attach a screenshot of the ceylon-sync project open in Antigravity.]

@@ -23,16 +23,17 @@ The 2026 multi-part estate wage and electronic ETF payments make mistakes more c
 
 | | Feature | Status |
 |---|---|---|
-| 📸 | **Snap the book.** Gemini reads a handwritten Sinhala or Tamil checkroll page into rows (worker, present, kg, cinnamon grade). Each row gets a confidence score. Rows with low confidence, crossed-out numbers or impossible values are highlighted, and a person must confirm them before payroll. | ✅ Built (3 real test pages, 22/22 rows correct, see [Evaluation](docs/EVALUATION.md)) |
+| 📸 | **Snap the book.** Gemini reads a handwritten Sinhala or Tamil checkroll page into rows (worker, present, kg, cinnamon grade). Each row gets a confidence score. Rows with low confidence, crossed-out numbers or impossible values are highlighted, and a person must confirm them before payroll. | ✅ Built (3 real test pages: 22/22 kg and attendance values right, 3/3 trap rows flagged, see [Evaluation](docs/EVALUATION.md)) |
 | 🧮 | **Payroll in integer cents.** A deterministic wage engine (no AI) works out day pay, over-kilo pay, allowances, advances, EPF 8% / 12% and ETF 3%. | ✅ Built and unit-tested |
 | 🔊 | **Spoken payslips.** Each worker hears their own pay explained in Tamil or Sinhala (Gemini text-to-speech). The spoken text is checked against the computed amounts; if it doesn't match, a fixed template is used instead. | ✅ Built |
-| 🗣️ | **Talk to your estate.** The owner asks by voice in Sinhala, Tamil, Singlish or English ("who plucked the most this month?"). An ADK agent answers by calling 10 data tools, so the numbers come from code, not from the model. The app shows which tools were used. | ✅ Built (push-to-talk). A Gemini Live API real-time path is built but off by default. |
-| 🏭 | **Factory check.** Photograph the factory payment slip. Ceylon Sync compares what the estate delivered with what the factory accepted and shows the unpaid kilograms and the money lost. | ✅ Built |
+| 🗣️ | **Talk to your estate.** The owner asks by voice in Sinhala, Tamil, Singlish or English ("who plucked the most this month?"). An ADK agent answers by calling 10 data tools, so the numbers come from code, not from the model. Every number in the answer is checked against the tool results; if one isn't there, a safe message is used instead. The app shows the tools used and whether the answer was checked. | ✅ Built (push-to-talk). A Gemini Live API real-time path is built but off by default. |
+| 🏭 | **Factory check.** Photograph the factory payment slip. Ceylon Sync compares what the estate delivered with what the factory accepted and shows the unpaid kilograms and the money lost. Hard-to-read slip rows are flagged, and the loss is marked provisional until a person checks them. | ✅ Built |
 | 🌿 | **Tea and cinnamon.** Cinnamon peelers are paid by grade (Alba, C5, H1, M5…); the cinnamon engine and screens handle grades and unpriced grades. | ✅ Built |
 | 💰 | **Business view.** Cash book, "money in → money out → left over", buyers and overdue payments, harvest by block and worker, and a next-month forecast shown as a range. | ✅ Built (fictional demo data) |
 | 💡 | **3 things to know this week.** Gemini writes three short insights, but only from numbers the tools returned. Code checks every number in the text. | ✅ Built |
 | 👵 | **Simple mode for elders.** The default: four big photo buttons, a language chosen once on the first screen, and every screen can be read aloud. | ✅ Built |
-| 📱 | Offline PWA, consent and settings screens, audit trail, cloud deployment | ⏳ Next (see [What's next](#whats-next)) |
+| ⏱️ | **Time saved and audit trail.** After a page is confirmed, the app shows the real time from photo to payroll, how many rows a person checked or changed, a comparison with your own by-hand timing, and a CSV audit trail (AI value, confidence, flag reasons, confirmed value). | ✅ Built |
+| 📱 | Offline PWA, consent and settings screens, cloud deployment | ⏳ Next (see [What's next](#whats-next)) |
 
 ### Screenshots
 
@@ -50,9 +51,9 @@ The 2026 multi-part estate wage and electronic ETF payments make mistakes more c
 
 | Google AI product | What it does in Ceylon Sync |
 |---|---|
-| **Gemini API** (Google AI Studio, or Vertex AI), vision + structured output (`gemini-3.6-flash`; `gemini-4-neon` on Vertex AI) | Reads handwritten checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark for each row |
+| **Gemini API** (Google AI Studio, or Vertex AI), vision + structured output (free: `gemini-3-flash-preview`; `gemini-4-neon` on Vertex AI) | Reads handwritten checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark for each row |
 | **Agent Development Kit (ADK)** | The "Talk to your estate" agent. It has 10 tools (worker totals, top pluckers, block yield, payroll, advances, cinnamon, money flow, buyers, harvest, forecast) and is told never to invent a number |
-| **Gemini** (`gemini-3.5-flash`; `gemini-3.8-flash` on Vertex AI) | Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts |
+| **Gemini** (free: `gemini-3.5-flash-lite`; `gemini-3.8-flash` on Vertex AI) | Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts |
 | **Gemini text-to-speech** (`gemini-3.8-flash-tts`) | Speaks payslips, answers and UI text in Sinhala and Tamil |
 | **Gemini Live API** (`gemini-live-2.5-flash-native-audio`) | Real-time voice over a WebSocket proxy (`/ws/live`), off by default (`LIVE_ENABLED=false`) |
 
@@ -78,7 +79,7 @@ Full write-up, including known limitations: [docs/RESPONSIBLE_AI.md](docs/RESPON
 | Part | Choice |
 |---|---|
 | AI | Gemini API / Vertex AI (vision, structured output, TTS), Agent Development Kit, Gemini Live API |
-| Back end | Python 3.12, FastAPI, pydantic v2, pytest (150 tests) |
+| Back end | Python 3.12, FastAPI, pydantic v2, pytest (201 tests) |
 | Front end | React 19, Vite, TypeScript (strict), Tailwind CSS v4, i18next (සිංහල / தமிழ் / English), Plus Jakarta Sans + Noto Sans Sinhala / Tamil |
 | Data | Fictional demo estate (tea and cinnamon) in JSON |
 
@@ -107,12 +108,12 @@ docs/         architecture, responsible AI, evaluation, decisions, demo script
 ```bash
 cp .env.example .env     # never commit .env
 ```
-Set your key (the other values in `.env.example` are already the free-tier models):
+Set your key. Free models have a small daily quota (about 20 requests per model), so if one returns 429, switch to another Flash model in `.env`:
 ```ini
 GOOGLE_GENAI_USE_VERTEXAI=false
 GEMINI_API_KEY=your-ai-studio-key
-GEMINI_VISION_MODEL=gemini-3.6-flash
-GEMINI_FAST_MODEL=gemini-3.5-flash
+GEMINI_VISION_MODEL=gemini-3-flash-preview
+GEMINI_FAST_MODEL=gemini-3.5-flash-lite
 GEMINI_TTS_MODEL=gemini-3.8-flash-tts
 ```
 For Vertex AI instead, set `GOOGLE_GENAI_USE_VERTEXAI=true` and `GOOGLE_CLOUD_PROJECT`, and remove the `GEMINI_*_MODEL` lines. `LIVE_ENABLED=true` turns on the Gemini Live API WebSocket.
@@ -123,7 +124,7 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pytest                      # 150 tests, no network needed
+pytest                      # 201 tests, no network needed
 uvicorn app.main:app --reload
 ```
 Health check: http://127.0.0.1:8000/health · API docs: http://127.0.0.1:8000/docs
@@ -147,7 +148,7 @@ Each result is saved as `<image>.extract.json` next to the photo, and can be com
 
 - Test with real kangani handwriting on several estates, and have Tamil and Sinhala readers check every name and spoken payslip.
 - Offline phone app (PWA) that queues photos when there's no signal.
-- Consent screen, per-estate settings and an audit trail (photo, AI value, confirmed value) for every confirmed row.
+- Consent screen, per-estate settings, and keeping the page photo with the audit trail.
 - Deploy on Cloud Run + Firebase Hosting, and send payslips as SMS or WhatsApp voice notes.
 - More crops (rubber, coconut) and export to EPF/ETF filing formats.
 

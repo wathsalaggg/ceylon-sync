@@ -13,6 +13,9 @@ Ceylon Sync handles people's wages. A wrong number means a worker is paid too li
 | **The agent makes up an answer** | The ADK agent must answer from its 10 data tools, and the screen shows which tools it called, so the owner can see where an answer came from. |
 | **Workers can't check their own pay** | Payslips are spoken in Tamil or Sinhala, so workers who can't read can still hear and question them. |
 | **Elders and people new to phones are left out** | Simple mode is the default: four big buttons, Sinhala first, and everything can be read aloud. A usability test script is in [USABILITY_TEST.md](USABILITY_TEST.md). |
+| **A wrong number in a spoken answer** | Every number in the agent's answer must appear in what its tools returned (or in the question). If one doesn't, the answer is replaced by a short safe message in the user's language, and the screen shows whether the answer was checked. (`answer_check.py`) |
+| **Factory slip misread** | Factory slip rows are flagged like checkroll rows (confidence below 0.85, corrections, missing or impossible kg, accepted more than delivered, unreadable date), and the money lost is marked *provisional* until a person checks them. |
+| **No record of what a person changed** | After confirming a page, an audit trail shows every value the person changed against what the AI read, and downloads as a CSV with the AI's confidence and flag reasons. |
 | **Leaked secrets** | The Gemini API key (or Vertex AI credentials) stays on the server. No keys are in the code, the repo or the browser; `.env` is git-ignored. |
 
 ## Privacy
@@ -31,13 +34,13 @@ Ceylon Sync handles people's wages. A wrong number means a worker is paid too li
 ## Known limitations (being honest)
 
 - **Small test.** Handwriting reading was tested on 3 pages and 22 rows written by 2 people ([EVALUATION.md](EVALUATION.md)). Real kangani handwriting, faded pencil and torn pages are not tested yet.
-- **Speed.** Reading one page took 24–85 seconds with the first model, and about 11 seconds with `gemini-3.6-flash` (10 Dec).
+- **Speed.** Reading one page took 24–85 seconds with the first model, and 10–14 seconds with the free Gemini Flash models (10 Dec).
 - **Free tier.** The demo runs on the free Gemini API. On the free tier Google may use requests to improve its products, and quota is limited, so we only send fictional data. A real estate should use a paid key or Vertex AI.
-- **Agent answers are not number-checked.** Payslips and weekly insights check every number, but the free-form "Talk to your estate" answer is not yet checked the same way; it relies on the agent's instructions and the visible tool log.
-- **Factory slips:** the confidence of the factory slip reading is not yet used to flag rows the way checkroll rows are.
-- **Demo data in places.** After a photo-based payroll, the spoken payslip still uses the demo estate's data.
+- **Names can be misread with high confidence.** In the live evaluation, 8 of 16 checked names (all Sinhala) were read wrongly while the AI reported 0.95 confidence, so the confidence rule did not catch them. Pay is linked by worker number, which was right every time, but names still need a person's eye.
+- **The answer check is practical, not perfect.** It catches invented numbers, but a number can pass if it happens to match an unrelated tool value, and numbers written as words aren't checked. A correct answer with a number the model worked out itself is replaced by the safe message.
+- **Factory slip losses with unreadable rows.** A slip row with no usable date or kg is left out, so that day counts as 0 kg from the factory and the loss can look bigger. The loss is marked provisional and the rows are listed until a person checks them.
 - **Wage rules need an expert check.** The rules follow a written spec. Details such as which pay counts toward the EPF/ETF base, and whether a blank kg means 0 kg or "not recorded", should be confirmed with an estate accountant before real use.
-- **Not built yet:** offline use, the consent and settings screens, and an audit trail recording the photo, the AI's value and the confirmed value for every row.
+- **Not built yet:** offline use, and the consent and settings screens. The audit trail records the AI's value, its confidence and the confirmed value for every row, but not the photo itself.
 - **Forecasts are estimates.** They use a moving average plus simple seasonality and are shown as ranges, not promises.
 
 ## What a person always decides
