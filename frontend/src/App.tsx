@@ -16,7 +16,7 @@ import { LogoMark } from './components/kit/icons'
 import type { PayrollSummaryResponse } from './types'
 import type { CinnamonPayrollResponse } from './types/business'
 import type { PageRun } from './utils/audit'
-import { Podi } from './components/seeya/Podi'
+import { PodiRoamer } from './components/seeya/PodiRoamer'
 import { PodiTour, type TourStep } from './components/seeya/PodiTour'
 
 export default function App() {
@@ -98,19 +98,17 @@ export default function App() {
       </main>
 
       {/* Podi, the helper: tap for a spoken hint, or take the tour */}
-      <div className="fixed right-3 bottom-3 sm:right-6 sm:bottom-6 z-40 flex items-end gap-2">
+      {!touring && <PodiRoamer />}
+      <div className="fixed right-3 bottom-24 sm:right-6 z-40">
         <button
           type="button"
           onClick={() => setTouring(true)}
           aria-label={t('tour.start')}
           title={t('tour.start')}
-          className="mb-5 w-11 h-11 grid place-items-center rounded-full bg-[#1f4d36] text-xl shadow-[var(--shadow-hard)] hover:bg-[#2f6b4c] hover:scale-105 transition-transform"
+          className="w-11 h-11 grid place-items-center rounded-full bg-[#1f4d36] text-xl shadow-[var(--shadow-hard)] hover:bg-[#2f6b4c] hover:scale-105 transition-transform"
         >
           <span aria-hidden="true">👣</span>
         </button>
-        <div className="drop-shadow-[0_8px_14px_rgb(60_45_20/0.25)]">
-          <Podi size={84} />
-        </div>
       </div>
       {touring && <PodiTour steps={tour} onClose={() => setTouring(false)} />}
 
