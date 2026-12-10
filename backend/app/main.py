@@ -21,6 +21,7 @@ from app.api.market import router as market_router
 from app.api.money import router as money_router
 from app.api.payroll import router as payroll_router
 from app.api.payslip_audio import router as audio_router
+from app.api.samples import router as samples_router
 from app.api.speak import router as speak_router
 
 app = FastAPI(
@@ -65,6 +66,7 @@ app.include_router(buyers_router)
 app.include_router(money_router)
 app.include_router(insights_router)
 app.include_router(speak_router)
+app.include_router(samples_router)
 app.include_router(market_router)
 
 

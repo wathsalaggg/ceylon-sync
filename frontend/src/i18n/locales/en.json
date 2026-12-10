@@ -67,7 +67,15 @@
     "noData": "No checkroll data loaded yet. Upload an image above to start.",
     "errorPayroll": "Could not work out the payroll. Please try again.",
     "gradeTitle": "Quality grade: {{grade}}",
-    "processing": "Working out the payroll…"
+    "processing": "Working out the payroll…",
+    "gallery": {
+      "title": "Try a handwritten page",
+      "hint": "Three checkroll pages we wrote by hand in our family estate's format (made-up names). Tap one and Gemini reads it live.",
+      "teaSi": "Tea · Sinhala",
+      "teaTa": "Tea · Tamil, messy",
+      "cinnamon": "Cinnamon · grades",
+      "saved": "The free AI service is busy right now, so this is Gemini's saved reading of this page from our 10 December test. Upload your own photo to read live."
+    }
   },
   "payroll": {
     "title": "Estate Payroll",

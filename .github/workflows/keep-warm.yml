@@ -1,0 +1,12 @@
+# Wakes the free Render back end every 10 minutes so judges and visitors never wait for a cold start.
+name: keep-render-warm
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping the back end
+        run: curl -fsS --max-time 90 https://ceylon-sync-api.onrender.com/health || true

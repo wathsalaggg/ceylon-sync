@@ -65,11 +65,24 @@ const SAMPLE_CHECKROLL_ROWS: ExtractedRow[] = [
   },
 ]
 
+/** Wall-clock time in ms, for the photo-to-payroll timer (only called from event handlers). */
+function nowMs(): number {
+  return Date.now()
+}
+
+/** The team's three handwritten test pages, in the format of our family estate's checkroll. */
+const GALLERY = [
+  { name: 'tea_page1', src: '/samples/tea_page1.jpg', crop: 'tea' as const, label: 'review.gallery.teaSi' },
+  { name: 'tea_page2', src: '/samples/tea_page2.jpg', crop: 'tea' as const, label: 'review.gallery.teaTa' },
+  { name: 'cinnamon_page1', src: '/samples/cinnamon_page1.jpg', crop: 'cinnamon' as const, label: 'review.gallery.cinnamon' },
+]
+
 export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }: SnapReviewProps) {
   const { t } = useTranslation()
   const [crop, setCrop] = useState<'tea' | 'cinnamon'>('tea')
   const [rows, setRows] = useState<ExtractedRow[]>([])
   const [isExtracting, setIsExtracting] = useState(false)
+  const [savedNote, setSavedNote] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
   const [nameCheckSkipped, setNameCheckSkipped] = useState(false)
@@ -77,28 +90,42 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
   const [aiRows, setAiRows] = useState<ExtractedRow[]>([])
   const [runStart, setRunStart] = useState<{ at: number; readMs: number | null; fileName: string | null } | null>(null)
 
-  const handleFileUpload = async (event: ChangeEvent<HTMLInputElement>) => {
-    const file = event.target.files?.[0]
-    if (!file) return
-
+  // Read a photo with Gemini. For the gallery's handwritten test pages, fall back to the saved
+  // reading from the 10 Dec live test (clearly labelled) if the free AI quota is busy.
+  const extractFile = async (file: File, cropFor: 'tea' | 'cinnamon', sample?: string) => {
     setErrorMessage(null)
+    setSavedNote(false)
     setIsExtracting(true)
-    const startedAt = Date.now()
+    const startedAt = nowMs()
 
     const formData = new FormData()
     formData.append('file', file)
 
     try {
-      const response = await fetch(`/api/extract?crop=${crop}`, {
+      // Gallery pages give the live reading 20 s; after that the saved reading is shown instead.
+      const controller = new AbortController()
+      const timer = sample ? window.setTimeout(() => controller.abort(), 20000) : 0
+      let response = await fetch(`/api/extract?crop=${cropFor}`, {
         method: 'POST',
         body: formData,
+        signal: controller.signal,
+      }).catch((err: unknown) => {
+        if (sample) return new Response(null, { status: 504 })
+        throw err
       })
+      window.clearTimeout(timer)
 
+      let saved = false
+      if (!response.ok && sample) {
+        response = await fetch(`/api/samples/${sample}/saved`)
+        saved = response.ok
+      }
       if (!response.ok) {
         throw new Error('extract failed')
       }
 
       const data: ExtractionResponse = await response.json()
+      setSavedNote(saved)
       // Initialize is_resolved based on needs_review
       const preparedRows = data.rows.map((r) => ({
         ...r,
@@ -107,12 +134,24 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
       setRows(preparedRows)
       setNameCheckSkipped(data.name_check === 'skipped')
       setAiRows(preparedRows.map((r) => ({ ...r })))
-      setRunStart({ at: startedAt, readMs: Date.now() - startedAt, fileName: file.name })
+      setRunStart({ at: startedAt, readMs: saved ? null : nowMs() - startedAt, fileName: file.name })
     } catch {
       setErrorMessage(t('review.errorUpload'))
     } finally {
       setIsExtracting(false)
     }
+  }
+
+  const handleFileUpload = async (event: ChangeEvent<HTMLInputElement>) => {
+    const file = event.target.files?.[0]
+    if (!file) return
+    await extractFile(file, crop)
+  }
+
+  const readGalleryPage = async (page: (typeof GALLERY)[number]) => {
+    setCrop(page.crop)
+    const blob = await (await fetch(page.src)).blob()
+    await extractFile(new File([blob], `${page.name}.jpg`, { type: 'image/jpeg' }), page.crop, page.name)
   }
 
   const loadSampleData = () => {
@@ -276,6 +315,33 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
             {t('review.loadSample')}
           </ActionButton>
         </div>
+
+        {/* Handwritten test pages: tap one and Gemini reads it live */}
+        <div className="pt-2">
+          <p className="font-semibold text-ink">{t('review.gallery.title')}</p>
+          <p className="text-sm text-ink-3 mt-0.5">{t('review.gallery.hint')}</p>
+          <div className="mt-3 grid grid-cols-3 gap-3 sm:gap-4">
+            {GALLERY.map((page) => (
+              <button
+                key={page.name}
+                type="button"
+                disabled={isExtracting}
+                onClick={() => void readGalleryPage(page)}
+                className="group text-left rounded-2xl overflow-hidden border border-rule bg-card hover:border-tea focus-visible:outline-3 focus-visible:outline-tea disabled:opacity-60 disabled:cursor-wait"
+              >
+                <img src={page.src} alt={t(page.label)} loading="lazy" className="w-full aspect-[3/4] object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]" />
+                <span className="block px-3 py-2 text-sm font-medium text-ink">{t(page.label)}</span>
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {savedNote && (
+          <div role="status" className="rounded-2xl bg-amber-2 text-amber px-4 py-3 flex items-start gap-2 font-medium">
+            <Icon name="note" size={20} strokeWidth={2.2} className="shrink-0 mt-0.5" />
+            <span>{t('review.gallery.saved')}</span>
+          </div>
+        )}
 
         {errorMessage && (
           <div role="alert" className="rounded-2xl bg-alert-2 text-alert px-4 py-3 flex items-start gap-2 font-medium">
