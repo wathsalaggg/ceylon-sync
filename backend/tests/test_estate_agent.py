@@ -274,3 +274,29 @@ def test_chat_fallback_reads_tool_calls_from_chat_history() -> None:
     r = ask_estate_agent("Who owes advances?", lang="en", client=mock_client)
     assert r.verified is True
     assert [tc.name for tc in r.tool_calls] == ["advances_due"]
+
+
+def test_real_client_is_replaced_by_a_fresh_one_per_question() -> None:
+    """ADK runs every question in a new event loop, so a shared client must not be reused."""
+    from unittest.mock import patch as _patch
+
+    from google import genai as _genai
+
+    from app.ai import estate_agent as ea
+
+    shared = _genai.Client(api_key="test-key-not-real", vertexai=False)
+    fresh = object()
+    seen = []
+
+    def fake_construct(model, client):
+        seen.append(client)
+        raise RuntimeError("stop after model construction")
+
+    with _patch.object(ea, "build_client", return_value=fresh), _patch.object(
+        ea.Gemini, "model_construct", side_effect=fake_construct
+    ):
+        try:
+            ea.ask_estate_agent("Who plucked the most?", client=shared)
+        except RuntimeError:
+            pass
+    assert seen and seen[0] is fresh

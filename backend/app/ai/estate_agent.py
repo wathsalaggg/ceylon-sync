@@ -6,7 +6,7 @@ Numbers MUST strictly come from tool results; models are instructed never to inv
 
 from typing import Any
 import uuid
-from google import adk
+from google import adk, genai
 from google.adk.models.google_llm import Gemini
 from google.adk.runners import InMemoryRunner, Runner
 from google.adk.sessions import InMemorySessionService
@@ -21,7 +21,7 @@ from app.ai.business_tools import (
     money_flow_summary,
     next_month_forecast,
 )
-from app.ai.client import get_client
+from app.ai.client import build_client, get_client
 from app.ai.estate_tools import (
     advances_due,
     block_yield,
@@ -214,12 +214,16 @@ def ask_estate_agent(
 
     # Configure agent with specific client if provided
     agent = estate_adk_agent
+    if isinstance(client, genai.Client):
+        # A real (cached) client: give ADK its own, because each run uses a new event loop and a
+        # shared client fails on the second question with "Event loop is closed".
+        client = build_client()
     if client is not None:
         gemini_model = Gemini.model_construct(model=FAST_MODEL, client=client)
         agent = estate_adk_agent.clone(update={"model": gemini_model})
     else:
         try:
-            genai_client = get_client()
+            genai_client = build_client()
             gemini_model = Gemini.model_construct(model=FAST_MODEL, client=genai_client)
             agent = estate_adk_agent.clone(update={"model": gemini_model})
         except Exception:

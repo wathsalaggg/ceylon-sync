@@ -30,7 +30,15 @@ def uses_vertex_ai() -> bool:
 
 @lru_cache(maxsize=1)
 def get_client() -> genai.Client:
-    """Return a cached Google GenAI client for Vertex AI or the Gemini API.
+    """Return a cached Google GenAI client for Vertex AI or the Gemini API."""
+    return build_client()
+
+
+def build_client() -> genai.Client:
+    """Build a new Google GenAI client for Vertex AI or the Gemini API.
+
+    The ADK agent needs a fresh one per question: it runs each question in a new event loop,
+    and a client's async connection can't be reused once its first loop has closed.
 
     Raises:
         GeminiNotConfiguredError (a RuntimeError): if the key, project or credentials are missing.
