@@ -6,6 +6,8 @@ import type { CinnamonPayrollResponse } from '../types/business'
 import { Icon } from './kit/icons'
 import { ActionButton, CropSwitch, Page, PhotoBanner, RupeeReadout, Tag, UnitReadout } from './kit/parts'
 import { PHOTOS } from './kit/photos'
+import { PageRunCard } from './PageRunCard'
+import type { PageRun } from '../utils/audit'
 
 type PayModel = 'piece_rate' | 'share'
 
@@ -21,10 +23,12 @@ function initials(name: string | null, fallback: string | null): string {
 interface CinnamonViewProps {
   /** Payroll worked out from a reviewed checkroll photo; shown instead of the demo land. */
   photoPayroll?: CinnamonPayrollResponse | null
+  /** The checkroll page the photo payroll came from. */
+  pageRun?: PageRun | null
   onShowDemo?: () => void
 }
 
-export function CinnamonView({ photoPayroll = null, onShowDemo }: CinnamonViewProps) {
+export function CinnamonView({ photoPayroll = null, pageRun = null, onShowDemo }: CinnamonViewProps) {
   const { t } = useTranslation()
   const [model, setModel] = useState<PayModel>('piece_rate')
   const [demoData, setDemoData] = useState<CinnamonPayrollResponse | null>(null)
@@ -60,6 +64,8 @@ export function CinnamonView({ photoPayroll = null, onShowDemo }: CinnamonViewPr
           </ActionButton>
         )}
       </PhotoBanner>
+
+      {photoPayroll && pageRun && <PageRunCard run={pageRun} />}
 
       {!photoPayroll && (
         <div className="max-w-xl">

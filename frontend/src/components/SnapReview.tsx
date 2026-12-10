@@ -7,10 +7,11 @@ import type { CinnamonPayrollResponse } from '../types/business'
 import { Icon } from './kit/icons'
 import { ActionButton, CropSwitch, IconPlate, Machine, Page, PhotoBanner, Tag, UnitReadout } from './kit/parts'
 import { PHOTOS } from './kit/photos'
+import type { PageRun } from '../utils/audit'
 
 interface SnapReviewProps {
-  onPayrollCalculated: (payroll: PayrollSummaryResponse) => void
-  onCinnamonPayrollCalculated: (payroll: CinnamonPayrollResponse) => void
+  onPayrollCalculated: (payroll: PayrollSummaryResponse, run: PageRun) => void
+  onCinnamonPayrollCalculated: (payroll: CinnamonPayrollResponse, run: PageRun) => void
 }
 
 const SAMPLE_CHECKROLL_ROWS: ExtractedRow[] = [
@@ -71,6 +72,9 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
   const [isExtracting, setIsExtracting] = useState(false)
   const [isSending, setIsSending] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  // Real timings and the AI's original reading, for the time-saved card and the audit trail.
+  const [aiRows, setAiRows] = useState<ExtractedRow[]>([])
+  const [runStart, setRunStart] = useState<{ at: number; readMs: number | null; fileName: string | null } | null>(null)
 
   const handleFileUpload = async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
@@ -78,6 +82,7 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
 
     setErrorMessage(null)
     setIsExtracting(true)
+    const startedAt = Date.now()
 
     const formData = new FormData()
     formData.append('file', file)
@@ -99,6 +104,8 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
         is_resolved: !r.needs_review,
       }))
       setRows(preparedRows)
+      setAiRows(preparedRows.map((r) => ({ ...r })))
+      setRunStart({ at: startedAt, readMs: Date.now() - startedAt, fileName: file.name })
     } catch {
       setErrorMessage(t('review.errorUpload'))
     } finally {
@@ -109,6 +116,8 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
   const loadSampleData = () => {
     setErrorMessage(null)
     setRows(SAMPLE_CHECKROLL_ROWS)
+    setAiRows(SAMPLE_CHECKROLL_ROWS.map((r) => ({ ...r })))
+    setRunStart({ at: Date.now(), readMs: null, fileName: null })
   }
 
   const handleCellChange = <K extends keyof ExtractedRow>(
@@ -143,6 +152,16 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
 
     setIsSending(true)
     setErrorMessage(null)
+    const run: PageRun = {
+      crop,
+      source: runStart?.fileName ? 'photo' : 'sample',
+      fileName: runStart?.fileName ?? null,
+      startedAt: runStart?.at ?? Date.now(),
+      readMs: runStart?.readMs ?? null,
+      confirmedAt: Date.now(),
+      aiRows: aiRows.length === rows.length ? aiRows : rows,
+      confirmedRows: rows.map((r) => ({ ...r })),
+    }
 
     try {
       if (crop === 'cinnamon') {
@@ -158,7 +177,7 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
           peelers: [...peelers.values()],
           rules: land.rules,
         })
-        onCinnamonPayrollCalculated(cinnamon)
+        onCinnamonPayrollCalculated(cinnamon, run)
         return
       }
 
@@ -173,7 +192,7 @@ export function SnapReview({ onPayrollCalculated, onCinnamonPayrollCalculated }:
           raw_text: r.raw_text,
         })),
       })
-      onPayrollCalculated(summary)
+      onPayrollCalculated(summary, run)
     } catch {
       setErrorMessage(t('review.errorPayroll'))
     } finally {

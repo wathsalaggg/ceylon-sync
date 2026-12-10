@@ -5,10 +5,14 @@ import { formatRupees } from '../utils/money'
 import { Icon } from './kit/icons'
 import { ActionButton, Page, PhotoBanner, RupeeReadout, UnitReadout } from './kit/parts'
 import { PHOTOS } from './kit/photos'
+import { PageRunCard } from './PageRunCard'
+import type { PageRun } from '../utils/audit'
 
 interface PayrollViewProps {
   payrollData: PayrollSummaryResponse | null
   onUpdatePayroll: (data: PayrollSummaryResponse) => void
+  /** The checkroll page this payroll came from (photo or sample), if any. */
+  pageRun?: PageRun | null
 }
 
 /** First letters of a worker's name for the round avatar. */
@@ -39,7 +43,7 @@ function MoneyStat({ cents, label, tone = 'ink' }: { cents: number; label: strin
   )
 }
 
-export function PayrollView({ payrollData, onUpdatePayroll }: PayrollViewProps) {
+export function PayrollView({ payrollData, onUpdatePayroll, pageRun = null }: PayrollViewProps) {
   const { t, i18n } = useTranslation()
   const currentLang = (i18n.resolvedLanguage ?? i18n.language ?? 'ta').startsWith('si') ? 'si' : 'ta'
 
@@ -154,6 +158,9 @@ export function PayrollView({ payrollData, onUpdatePayroll }: PayrollViewProps) 
           {audioError}
         </p>
       )}
+
+      {/* Time from photo to payroll, and what the person changed */}
+      {payrollData && pageRun && <PageRunCard run={pageRun} />}
 
       {/* Estate totals */}
       {payrollData && (

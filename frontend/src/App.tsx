@@ -15,12 +15,15 @@ import { useAppMode } from './hooks/useAppMode'
 import { LogoMark } from './components/kit/icons'
 import type { PayrollSummaryResponse } from './types'
 import type { CinnamonPayrollResponse } from './types/business'
+import type { PageRun } from './utils/audit'
 
 export default function App() {
   const { t } = useTranslation()
   const [activeTab, setActiveTab] = useState<TabKey>('home')
   const [payrollData, setPayrollData] = useState<PayrollSummaryResponse | null>(null)
   const [cinnamonPhotoPayroll, setCinnamonPhotoPayroll] = useState<CinnamonPayrollResponse | null>(null)
+  // The checkroll page behind the current photo payroll: timings and audit trail.
+  const [pageRun, setPageRun] = useState<PageRun | null>(null)
   const { mode, setMode, langChosen, markLangChosen } = useAppMode()
 
   // Each tab is its own page: start it at the top, not where the last one was scrolled.
@@ -28,13 +31,15 @@ export default function App() {
     window.scrollTo({ top: 0 })
   }, [activeTab])
 
-  const handlePayrollCalculated = (summary: PayrollSummaryResponse) => {
+  const handlePayrollCalculated = (summary: PayrollSummaryResponse, run: PageRun) => {
     setPayrollData(summary)
+    setPageRun(run)
     setActiveTab('payroll')
   }
 
-  const handleCinnamonPayrollCalculated = (payroll: CinnamonPayrollResponse) => {
+  const handleCinnamonPayrollCalculated = (payroll: CinnamonPayrollResponse, run: PageRun) => {
     setCinnamonPhotoPayroll(payroll)
+    setPageRun(run)
     setActiveTab('cinnamon')
   }
 
@@ -58,11 +63,16 @@ export default function App() {
         {activeTab === 'payroll' && (
           <PayrollView
             payrollData={payrollData}
-            onUpdatePayroll={setPayrollData}
+            pageRun={pageRun}
+            onUpdatePayroll={(data) => {
+              // Demo payroll replaces the photo payroll, so its timings no longer apply.
+              setPayrollData(data)
+              setPageRun(null)
+            }}
           />
         )}
         {activeTab === 'cinnamon' && (
-          <CinnamonView photoPayroll={cinnamonPhotoPayroll} onShowDemo={() => setCinnamonPhotoPayroll(null)} />
+          <CinnamonView photoPayroll={cinnamonPhotoPayroll} pageRun={pageRun} onShowDemo={() => setCinnamonPhotoPayroll(null)} />
         )}
         {activeTab === 'business' && <BusinessView />}
         {activeTab === 'factory' && <FactoryView />}

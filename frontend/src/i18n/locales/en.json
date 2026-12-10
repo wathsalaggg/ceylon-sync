@@ -328,7 +328,8 @@
     "manualLabel": "By hand, one page takes",
     "minutes": "minutes",
     "manualHint": "Time one page by hand with a stopwatch and enter it here to compare.",
-    "saved": "{{time}} saved on this page ({{times}}× faster)"
+    "saved": "{{time}} saved on this page ({{times}}× faster)",
+    "sampleHint": "The sample page has no photo, so it is not compared. Snap a real page to see the time saved."
   },
   "audit": {
     "download": "Download audit trail (CSV)",
