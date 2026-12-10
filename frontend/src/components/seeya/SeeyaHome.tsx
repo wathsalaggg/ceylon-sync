@@ -5,6 +5,7 @@ import { useAutoSay, useLang } from '../../hooks/useLang'
 import { Icon } from '../kit/icons'
 import { PHOTOS } from '../kit/photos'
 import { Podi } from './Podi'
+import { ThemeToggle } from '../ThemeToggle'
 import { PodiTour, type TourStep } from './PodiTour'
 import { formatDayMonth } from '../../utils/dates'
 
@@ -53,6 +54,7 @@ export function SeeyaHome({ onGo, onAdvanced }: { onGo: (s: SeeyaScreen) => void
       {/* Masthead */}
       <header className="flex items-center justify-between gap-4 pb-3 rule-double">
         <span className="serif italic text-2xl text-hill-tea">{t('app.title')}</span>
+        <div className="flex items-center gap-2">
         <nav data-tour="lang" aria-label={t('seeya.language')} className="flex items-center gap-1 text-lg">
           {LANGS.map((l, i) => (
             <span key={l.code} className="flex items-center">
@@ -71,6 +73,8 @@ export function SeeyaHome({ onGo, onAdvanced }: { onGo: (s: SeeyaScreen) => void
             </span>
           ))}
         </nav>
+        <ThemeToggle />
+        </div>
       </header>
 
       <div className="grid lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-x-14 gap-y-8 pt-8">

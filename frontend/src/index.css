@@ -353,3 +353,77 @@ body {
 .podi-walking .podi .podi-body { animation: podi-waddle 300ms ease-in-out infinite alternate; }
 @keyframes podi-waddle { from { transform: rotate(-7deg) translateY(0); } to { transform: rotate(7deg) translateY(-6px); } }
 @media (prefers-reduced-motion: reduce) { .podi-walking .podi .podi-body { animation: none; } }
+
+/* ===== Dark mode (the default; light mode is a toggle) ================================
+   Every colour in the app is a token, so dark mode re-inks the tokens here. Warm, low-glare
+   greens for the office screens; a night version of the estate-book paper for simple mode. */
+.dark {
+  color-scheme: dark;
+  --color-paper: #0f1411;
+  --color-paper-2: #171e19;
+  --color-paper-3: #212a23;
+  --color-card: #161d18;
+  --color-rule: #29332c;
+  --color-margin: #29332c;
+  --color-ink: #e8efe9;
+  --color-ink-2: #b4c1b8;
+  --color-ink-3: #85938a;
+  --color-machine: #17382a;
+  --color-machine-2: #1d4232;
+  --color-machine-3: #26503d;
+  --color-steel: #8fa79a;
+  --color-signal: #c9ef6a;
+  --color-signal-dim: #a6c95a;
+  --color-tea: #6cc794;
+  --color-tea-2: #16291f;
+  --color-cinnamon: #e8916a;
+  --color-cinnamon-2: #2b1c15;
+  --color-amber: #f0b54d;
+  --color-amber-2: #2a2214;
+  --color-alert: #ff7b6f;
+  --color-alert-2: #2f1714;
+  --color-sky: #74b8e2;
+  --color-sky-2: #13222c;
+  --shadow-hard: 0 1px 2px rgb(0 0 0 / .4), 0 12px 32px -14px rgb(0 0 0 / .7);
+  --shadow-hard-sm: 0 1px 2px rgb(0 0 0 / .35), 0 6px 14px -8px rgb(0 0 0 / .6);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / .4), 0 24px 48px -16px rgb(0 0 0 / .75);
+
+  /* Simple mode at night: dark estate-book paper, warm ink */
+  --color-hill: #131813;
+  --color-hill-2: #1c221d;
+  --color-hill-3: #262e27;
+  --color-hill-card: #181e19;
+  --color-hill-rule: #39423a;
+  --color-hill-ink: #eee6d4;
+  --color-hill-ink-2: #c6bda9;
+  --color-hill-ink-3: #938c7c;
+  --color-hill-tea: #86c9a0;
+  --color-hill-tea-2: #a6dbb9;
+  --color-stamp: #ff8364;
+  --color-saffron: #e9a646;
+}
+.dark body { background: var(--color-paper); color: var(--color-ink); }
+.dark .hill { --color-signal: #f2c46b; --color-tea-2: #1d2b21; }
+.dark .hill .machine { background: #1d3a2b; color: #eee6d4; }
+
+/* Fixed white surfaces become cards; frosted bars become dark glass */
+.dark .bg-white { background-color: var(--color-card); }
+.dark .bg-white\/95 { background-color: rgb(22 29 24 / .95); }
+.dark .bg-white\/85 { background-color: rgb(22 29 24 / .85); }
+.dark .bg-\[\#eef8d2\] { background-color: #1d2a17; }
+.dark .glass { background: rgb(15 20 17 / .45); }
+
+/* The receipt and the pinned photo stay paper: light objects lying on a dark desk */
+.dark .receipt, .dark .pinned {
+  --color-hill-ink: #1c231e;
+  --color-hill-ink-2: #4b534c;
+  --color-hill-ink-3: #7a7668;
+  --color-hill-rule: #cbbd9f;
+  --color-hill-2: #e9dfcc;
+  --color-hill-tea: #1f4d36;
+  --color-cinnamon: #b4562f;
+  --color-sky: #2a6f97;
+  color: #1c231e;
+}
+.dark .receipt { filter: drop-shadow(0 14px 26px rgb(0 0 0 / .6)); }
+.dark .hill { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }

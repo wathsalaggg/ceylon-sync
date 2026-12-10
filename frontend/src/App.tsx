@@ -102,9 +102,11 @@ export default function App() {
         <button
           type="button"
           onClick={() => setTouring(true)}
-          className="mb-6 min-h-11 px-4 rounded-full bg-[#1f4d36] text-[#f3ecdf] font-semibold shadow-[var(--shadow-hard)] hover:bg-[#2f6b4c]"
+          aria-label={t('tour.start')}
+          title={t('tour.start')}
+          className="mb-5 w-11 h-11 grid place-items-center rounded-full bg-[#1f4d36] text-xl shadow-[var(--shadow-hard)] hover:bg-[#2f6b4c] hover:scale-105 transition-transform"
         >
-          {t('tour.start')}
+          <span aria-hidden="true">👣</span>
         </button>
         <div className="drop-shadow-[0_8px_14px_rgb(60_45_20/0.25)]">
           <Podi size={84} />

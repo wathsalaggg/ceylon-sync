@@ -400,5 +400,9 @@
     "f6": "Compare the factory slip with your own kilos and find leaf that was never paid for.",
     "f7": "Ask out loud. Every number in my answer is checked against your records.",
     "f8": "And this button opens the simple mode for older growers. Have a good harvest!"
+  },
+  "theme": {
+    "toLight": "Switch to light mode",
+    "toDark": "Switch to dark mode"
   }
 }

@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import { Icon, LogoMark, type IconName } from './kit/icons'
+import { ThemeToggle } from './ThemeToggle'
 
 export type TabKey = 'home' | 'review' | 'payroll' | 'cinnamon' | 'business' | 'factory' | 'talk'
 
@@ -86,6 +87,7 @@ export function Navigation({ activeTab, onSelectTab, onSimpleMode }: NavigationP
           })}
         </div>
 
+        <ThemeToggle />
         <button
           type="button"
           onClick={onSimpleMode}
