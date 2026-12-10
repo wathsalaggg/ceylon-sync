@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { postJSON } from '../../api'
 import { useAutoSay, useLang } from '../../hooks/useLang'
-import { useSpeak } from '../../hooks/useSpeak'
+import { trackAudio, useSpeak } from '../../hooks/useSpeak'
 import type { AskEstateResponse, AskVoiceResponse } from '../../types'
 import { AnswerCheckBadge } from '../AnswerCheckBadge'
 import { Icon } from '../kit/icons'
@@ -55,7 +55,7 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
     setPhase('answered')
     if (audioB64) {
       audioRef.current?.pause()
-      audioRef.current = new Audio(`data:audio/wav;base64,${audioB64}`)
+      audioRef.current = trackAudio(new Audio(`data:audio/wav;base64,${audioB64}`))
       void audioRef.current.play().catch(() => speak(text, lang))
     } else {
       void speak(text, lang)

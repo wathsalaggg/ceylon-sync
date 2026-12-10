@@ -7,6 +7,7 @@ import { ActionButton, Page, PhotoBanner, RupeeReadout, UnitReadout } from './ki
 import { PHOTOS } from './kit/photos'
 import { PageRunCard } from './PageRunCard'
 import type { PageRun } from '../utils/audit'
+import { trackAudio } from '../hooks/useSpeak'
 
 interface PayrollViewProps {
   payrollData: PayrollSummaryResponse | null
@@ -95,7 +96,7 @@ export function PayrollView({ payrollData, onUpdatePayroll, pageRun = null }: Pa
 
       const blob = await response.blob()
       const url = URL.createObjectURL(blob)
-      const audio = new Audio(url)
+      const audio = trackAudio(new Audio(url))
 
       audio.onended = () => {
         setIsPlaying(false)

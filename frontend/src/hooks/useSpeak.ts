@@ -107,7 +107,30 @@ export function useSpeak() {
   return { speak, stop, speaking }
 }
 
+/** Audio played outside this player (payslips, agent answers) that is playing right now. */
+const playing = new Set<HTMLAudioElement>()
+
+/**
+ * Let Podi talk along with audio this player didn't start (a payslip or an answer from the
+ * back end): register the element and Podi's mouth moves while it plays.
+ */
+export function trackAudio(audio: HTMLAudioElement): HTMLAudioElement {
+  const on = () => {
+    playing.add(audio)
+    listeners.forEach((notify) => notify())
+  }
+  const off = () => {
+    playing.delete(audio)
+    listeners.forEach((notify) => notify())
+  }
+  audio.addEventListener('play', on)
+  audio.addEventListener('pause', off)
+  audio.addEventListener('ended', off)
+  audio.addEventListener('error', off)
+  return audio
+}
+
 /** True while anything in the app is being read aloud (used by Podi, the mascot, to talk along). */
 export function useAnySpeaking(): boolean {
-  return useSyncExternalStore(subscribe, () => player.speaker !== null)
+  return useSyncExternalStore(subscribe, () => player.speaker !== null || playing.size > 0)
 }

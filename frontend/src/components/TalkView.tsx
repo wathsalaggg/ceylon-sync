@@ -5,6 +5,7 @@ import { AnswerCheckBadge } from './AnswerCheckBadge'
 import { Icon, type IconName } from './kit/icons'
 import { Caption, Machine, Page, PhotoBanner, Sheet } from './kit/parts'
 import { PHOTOS } from './kit/photos'
+import { trackAudio } from '../hooks/useSpeak'
 
 export function TalkView() {
   const { t, i18n } = useTranslation()
@@ -49,7 +50,7 @@ export function TalkView() {
       }
       const blob = new Blob([bytes], { type: 'audio/wav' })
       const url = URL.createObjectURL(blob)
-      const audio = new Audio(url)
+      const audio = trackAudio(new Audio(url))
       audio.onended = () => URL.revokeObjectURL(url)
       void audio.play()
     } catch {
