@@ -55,6 +55,8 @@ The 2026 multi-part estate wage and electronic ETF payments make mistakes more c
 | **Agent Development Kit (ADK)** | The "Talk to your estate" agent. It has 10 tools (worker totals, top pluckers, block yield, payroll, advances, cinnamon, money flow, buyers, harvest, forecast) and is told never to invent a number |
 | **Gemini** (free: `gemini-3.5-flash-lite`; `gemini-3.8-flash` on Vertex AI) | Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts |
 | **Gemini text-to-speech** (`gemini-3.8-flash-tts`) | Speaks payslips, answers and UI text in Sinhala and Tamil |
+| **Gemma** (`gemma-4-31b-it`) | Backup model: when a Gemini model is out of quota or busy, photo reading and wording fall back to Gemma automatically (`backend/app/ai/fallback.py`). Tested live on the Tamil page: 8/8 values right, slower (67 s) |
+| **Google AI Studio** | The Gemini API key and free tier the demo runs on come from AI Studio |
 | **Gemini Live API** (`gemini-live-2.5-flash-native-audio`) | Real-time voice over a WebSocket proxy (`/ws/live`), off by default (`LIVE_ENABLED=false`) |
 
 All model names live in [`backend/app/ai/models.py`](backend/app/ai/models.py) and can be changed in `.env`. The demo runs on the **Gemini API free tier** with an AI Studio key; Vertex AI is supported for production.

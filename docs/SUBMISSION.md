@@ -66,12 +66,15 @@ Main flow:
 Simple mode opens with four big photo buttons (Photo of the book, Pay, Ask, How is my business) and a speak button on every screen, so a grower who rarely uses a phone can use it alone.
 <!-- /built -->
 
-**Google AI products used** (tick these)
-- Gemini API
-- Vertex AI
-- Agent Development Kit (ADK)
-- Gemini Live API
-- Speech-to-Text / Text-to-Speech (Gemini TTS: only tick if the judges count Gemini TTS here)
+**Google AI products used** (tick these: each one does real work in the code)
+- **Gemini API**: reads checkroll photos and factory slips, words payslips and insights, answers questions.
+- **Google AI Studio**: the Gemini API key and free tier the demo runs on come from AI Studio. [TEAM: add "prompts were tested there" only if you did.]
+- **Vertex AI**: the app runs on Vertex AI too (`GOOGLE_GENAI_USE_VERTEXAI=true`); our first evaluation on 5 Dec ran on Vertex AI with gemini-4-neon.
+- **Gemma**: backup model. When a Gemini model is out of quota or busy, photo reading and wording fall back to gemma-4-31b-it automatically (tested live: 8/8 values right).
+- **Agent Development Kit (ADK)**: the "Talk to your estate" agent with 10 tools.
+- **Gemini Live API**: real-time voice proxy (`/ws/live`), built with automated tests, off by default (push-to-talk is the demo path).
+- **Speech-to-Text / Text-to-Speech**: done with Gemini (Gemini transcribes spoken questions; Gemini TTS speaks payslips and answers in Sinhala and Tamil).
+- **Add → "Gemini Embeddings"**: checks each name read from the page against the worker roster across Sinhala, Tamil and English spellings. [Only if the name check is merged tonight.]
 
 **How you use Google AI** (limit 1500)
 <!-- howai -->
@@ -181,7 +184,7 @@ Small estates can be reached through smallholder societies and tea factories, wh
 ## Bonus points
 
 **Did your team claim the Gemini credits from Google?**
-No.
+Yes. [TEAM: attach the screenshot of the claim from the dashboard link, or of the credit.]
 
 **Did your team use Google Antigravity to build it?**
 Yes. [TEAM: attach a screenshot of the ceylon-sync project open in Antigravity.]
