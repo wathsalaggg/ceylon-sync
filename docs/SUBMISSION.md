@@ -24,27 +24,29 @@ Future of Work
 
 **The problem and who it affects** (limit 1500)
 <!-- problem -->
-Sri Lanka's small and medium tea estates and cinnamon lands still run on a paper checkroll. Every day a kangani (field supervisor) writes each plucker's attendance and kilos of green leaf by hand. At the end of the month a clerk spends days with a calculator working out day pay, over-kilo pay, allowances, advances, EPF (8% / 12%) and ETF (3%). Mistakes are easy, and the 2026 multi-part estate wage and electronic ETF payments make them more costly.
+Our own family runs a tea and cinnamon smallholding in Sri Lanka. We do the checkroll and payroll work ourselves, so we know these problems first-hand. [TEAM: how many workers you have, and how long payroll takes by hand each month.]
+
+Small and medium tea estates and cinnamon lands still run on a paper checkroll. Every day a kangani (field supervisor) writes each plucker's attendance and kilos of green leaf by hand. At the end of the month a clerk spends days with a calculator working out day pay, over-kilo pay, allowances, advances, EPF (8% / 12%) and ETF (3%). Mistakes are easy, and the 2026 multi-part estate wage and electronic ETF payments make them more costly.
 
 The people this hurts most are the pluckers, many of them Tamil-speaking women, who often can't read their printed payslip and so can't check it. Owners have a second problem: no quick way to see whether the tea factory paid for every kilo that left the estate. Cinnamon growers face the same paperwork, with pay by grade.
 
 Existing estate software expects someone to type everything in or to buy new devices, which small estates and older owners don't do. So the paper book stays, and the time, errors and mistrust stay with it.
 
-[TEAM: add your evidence here, for example who you spoke to (an estate clerk, a kangani, a family member who runs an estate) and one number they gave you, such as "the clerk at a 40-worker estate spends about 3 days a month on payroll".]
+We built Ceylon Sync to fix the problems we face ourselves. Our family members are our first users.
 <!-- /problem -->
 
 **Impact in your track** (limit 1000)
 <!-- impact -->
-Ceylon Sync turns the clerk's monthly calculator work into a photo, a quick check and one click.
+Ceylon Sync turns the clerk's monthly calculator work into a photo, a quick check and one click. Our own family, who run a tea and cinnamon smallholding, are the first users.
 
 How we measure it:
-- Time per checkroll page: [TEAM: X minutes by hand vs Y seconds with Ceylon Sync, timed by you]. Gemini reads a checkroll page in about 11 seconds, and payroll for 12 workers is computed instantly.
+- Time: the app has a built-in photo-to-payroll timer. [TEAM: X minutes by hand vs Y seconds with Ceylon Sync, timed on your own pages]. Gemini reads a page in about 11 seconds, and payroll for 12 workers is instant.
 - Steps saved: no retyping. The paper book stays, and only flagged rows need a person.
 - Accuracy: 22 of 22 handwritten rows read correctly in our test, and the impossible 63 kg entry was flagged.
 - Money recovered: in the demo, the factory check finds 83.5 kg that was never paid for, worth Rs 15,030 in one month.
 - Trust: every worker can hear their payslip in their own language, so disputes can be settled on the spot.
 
-With a real estate we would track hours spent on payroll each month, corrections after payday, and unpaid factory kilos found.
+On our own land we will track payroll hours each month, corrections after payday, and unpaid factory kilos found.
 <!-- /impact -->
 
 ---
@@ -74,8 +76,8 @@ Simple mode opens with four big photo buttons (Photo of the book, Pay, Ask, How 
 - **Agent Development Kit (ADK)**: the "Talk to your estate" agent with 10 tools.
 - **Gemini Live API**: real-time voice proxy (`/ws/live`), built with automated tests, off by default (push-to-talk is the demo path).
 - **Speech-to-Text / Text-to-Speech**: done with Gemini (Gemini transcribes spoken questions; Gemini TTS speaks payslips and answers in Sinhala and Tamil).
-- **Add → "Gemini Embeddings"**: compares each name read from the page with the worker roster across Sinhala, Tamil and English spellings (gemini-embedding-001). Tuned on our test pages: it always tells a different worker from the same name in another script, but caught only 1 of 8 small misreads.
-- (Also built, under Gemini API: tea auction prices with **Google Search grounding** and source links. Search grounding isn't in our free tier, so it isn't shown in the video.)
+- **Add → "Gemini Embeddings"**: compares each name read from the page with the worker roster across Sinhala, Tamil and English spellings (gemini-embedding-001). Tuned on our test pages: it always tells a different worker from the same name in another script, but caught only 1 of 8 small misreads. Built but off in the live demo: our sample pages use different people than the demo roster.
+- (Also built, under Gemini API: tea auction prices with **Google Search grounding** and source links. Built and tested but not live: grounding needs a paid key, so it is off in the demo and not shown in the video.)
 
 **How you use Google AI** (limit 1500)
 <!-- howai -->
@@ -89,7 +91,7 @@ Gemini Flash: transcribes spoken questions, words payslips and weekly insights f
 
 Gemini TTS: speaks payslips, answers and UI text in Sinhala and Tamil.
 
-Gemini embeddings: checks names read from the page against the worker roster across scripts.
+Gemini embeddings: checks names read from the page against the worker roster across scripts (built; off in the live demo).
 
 Gemini Live API: real-time voice proxy (built, off by default). Google Search grounding: tea auction prices with sources (built; needs a paid key).
 
@@ -123,13 +125,15 @@ Upload `docs/architecture.png`.
 
 **What makes it different** (limit 1000)
 <!-- different -->
-Today, estates either do payroll by hand or buy estate software that needs every number typed in, often in English, with new hardware.
+Today, estates do payroll by hand or buy software that needs every number typed in, often in English.
 
-Ceylon Sync is different in four ways:
-1. It keeps the paper book. The checkroll stays exactly as it is; a phone photo is the only new step.
-2. It speaks to workers, not just owners. Each plucker hears their own payslip in Tamil or Sinhala, which no estate tool we know of does.
-3. The AI never does the maths. Gemini reads and talks; tested code calculates; anything unsure goes to a person; numbers in AI speech are checked by code. That makes AI safe enough for wages.
-4. It is built for the people who actually run small estates: Sinhala-first, a simple mode for elders, voice questions in Singlish, and both tea and cinnamon. It also checks the factory, so owners find money they were never paid.
+Ceylon Sync is different:
+1. It speaks to workers, not just owners. Each plucker hears their own payslip in Tamil or Sinhala.
+2. The AI never does money maths. Gemini reads and talks; tested code calculates. Every number the AI says in payslips, insights and agent answers is checked by code.
+3. It keeps the paper book. A phone photo is the only new step.
+4. It checks the factory, so owners find kilos they were never paid for.
+5. It is built for elders: Sinhala-first, a simple mode with big buttons, and Podi, a tea-bud guide who walks through every screen and speaks in Sinhala, Tamil or English.
+6. It keeps working on the free quota: if Gemini is busy, Gemma takes over automatically.
 <!-- /different -->
 
 ---
@@ -148,18 +152,20 @@ https://ceylon-sync.pages.dev
 
 **What works today** (limit 1000)
 <!-- works -->
-Works end to end, running locally on the free Gemini API:
-- Photo of a handwritten checkroll → Gemini rows with confidence → flagged rows confirmed by a person → payroll (tea and cinnamon), with the real photo-to-payroll time and a CSV audit trail of every change.
-- The payslip on screen, spoken in Tamil or Sinhala, with amount checks.
-- Voice or typed questions answered by the ADK agent, every number checked.
-- Factory slip check with flagged rows, cash book, buyers, harvest, forecast, insights.
-- Simple and full mode in si / ta / en; 238 back-end tests pass.
+Live at https://ceylon-sync.pages.dev (free Gemini API, daily AI cap):
+- Snap & Review gallery: tap one of our three handwritten checkroll pages and Gemini reads it live. If the free quota is busy, Gemini's saved reading from our 10 Dec test is shown, labelled as saved.
+- Own photo → rows with confidence → flagged rows confirmed → payroll (tea and cinnamon), with a timer and CSV audit trail.
+- Spoken payslips in Tamil or Sinhala, amounts checked.
+- Voice or typed questions to the ADK agent, numbers checked.
+- Factory check, cash book, buyers, harvest, forecast, insights.
+- Simple and full mode in si/ta/en, Podi guided tour; 238 back-end tests pass.
 
-Still mocked or missing:
+Off or limited:
 - Business, factory and buyer screens use a fictional demo estate.
-- Live API built but off; push-to-talk is the demo path.
-- Tea auction prices (Google Search grounding): built and tested, but grounding needs a paid key.
-- No offline mode or consent screen. Live at ceylon-sync.pages.dev (Cloudflare Pages + Render).
+- Live API built but off; push-to-talk used.
+- Tea auction prices (Search grounding): built and tested, needs a paid key.
+- Embeddings name check built but off: sample pages use other people than the demo roster.
+- No offline mode or consent screen.
 <!-- /works -->
 
 ---
@@ -172,7 +178,7 @@ Wrong numbers mean underpaid workers, so the AI never calculates: wages, EPF, ET
 
 Privacy: demo data is fictional; photos aren't saved; keys stay on the server. On the free tier Google may use requests, so real estates need a paid key or Vertex AI, plus PDPA consent.
 
-Limits: only 22 test rows; Sinhala names misread at 0.95 confidence (pay is linked by worker number, which was right); no Tamil speaker check yet; wage rules need an accountant.
+Limits: only 22 test rows; Sinhala names misread at 0.95 confidence (pay is linked by worker number, which was right); Sinhala and Tamil text checked by Sinhala and Tamil speakers in our family and team, small fixes ongoing; wage rules need an accountant.
 <!-- /risks -->
 
 **What's next** (limit 1000)
