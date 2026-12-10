@@ -12,7 +12,7 @@ import { CinnamonView } from './components/CinnamonView'
 import { FirstRunLanguage } from './components/FirstRunLanguage'
 import { SeeyaApp } from './components/seeya/SeeyaApp'
 import { useAppMode } from './hooks/useAppMode'
-import { LogoMark } from './components/kit/icons'
+import { Icon, LogoMark } from './components/kit/icons'
 import type { PayrollSummaryResponse } from './types'
 import type { CinnamonPayrollResponse } from './types/business'
 import type { PageRun } from './utils/audit'
@@ -104,10 +104,10 @@ export default function App() {
           type="button"
           onClick={() => setTouring(true)}
           aria-label={t('tour.start')}
-          title={t('tour.start')}
-          className="w-11 h-11 grid place-items-center rounded-full bg-[#1f4d36] text-xl shadow-[var(--shadow-hard)] hover:bg-[#2f6b4c] hover:scale-105 transition-transform"
+          className="min-h-11 px-3 sm:px-4 flex items-center gap-2 rounded-full bg-signal text-machine font-semibold shadow-[var(--shadow-hard)] hover:scale-105 transition-transform"
         >
-          <span aria-hidden="true">👣</span>
+          <Icon name="play" size={18} strokeWidth={2.2} />
+          <span className="hidden sm:inline">{t('tour.start')}</span>
         </button>
       </div>
       {touring && <PodiTour steps={tour} onClose={() => setTouring(false)} />}
