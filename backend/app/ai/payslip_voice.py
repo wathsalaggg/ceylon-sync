@@ -7,6 +7,7 @@ Flow:
 4. Audio is converted to standard 24kHz 16-bit mono WAV and cached in backend/.cache/.
 """
 
+import hashlib
 import io
 import re
 from pathlib import Path
@@ -219,10 +220,16 @@ def generate_tts_wav(text: str, client=None) -> bytes:
     return ensure_wav(audio_bytes, sample_rate=24000)
 
 
-def get_cached_audio_path(worker_no: str, lang: str) -> Path:
-    """Return local disk cache path for worker audio."""
+def payslip_digest(payslip: Payslip) -> str:
+    """Short hash of every payslip amount, so changed pay never reuses old audio."""
+    return hashlib.sha256(payslip.model_dump_json().encode("utf-8")).hexdigest()[:12]
+
+
+def get_cached_audio_path(worker_no: str, lang: str, digest: str | None = None) -> Path:
+    """Return local disk cache path for worker audio (keyed by the payslip's contents)."""
     CACHE_DIR.mkdir(parents=True, exist_ok=True)
-    return CACHE_DIR / f"payslip_{worker_no}_{lang}.wav"
+    suffix = f"_{digest}" if digest else ""
+    return CACHE_DIR / f"payslip_{worker_no}_{lang}{suffix}.wav"
 
 
 def get_or_generate_spoken_payslip(
@@ -233,7 +240,7 @@ def get_or_generate_spoken_payslip(
 ) -> bytes:
     """Retrieve cached audio or generate spoken payslip WAV audio."""
     worker_no = payslip.worker_no or "unknown"
-    cache_path = get_cached_audio_path(worker_no, lang)
+    cache_path = get_cached_audio_path(worker_no, lang, payslip_digest(payslip))
 
     if use_cache and cache_path.is_file():
         return cache_path.read_bytes()

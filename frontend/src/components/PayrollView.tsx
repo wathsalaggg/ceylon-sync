@@ -72,14 +72,17 @@ export function PayrollView({ payrollData, onUpdatePayroll }: PayrollViewProps) 
     }
   }
 
-  const handlePlayAudio = async (workerNo: string) => {
-    setAudioWorkerNo(workerNo)
+  // Speak exactly the payslip on screen (photo-based or demo), so voice and screen always match.
+  const handlePlayAudio = async (slip: Payslip) => {
+    setAudioWorkerNo(slip.worker_no)
     setIsPlaying(true)
     setAudioError(null)
 
     try {
-      const response = await fetch(`/api/payslip/${workerNo}/audio?lang=${selectedLang}`, {
+      const response = await fetch('/api/payslip/audio', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ payslip: slip, lang: selectedLang }),
       })
 
       if (!response.ok) {
@@ -315,7 +318,7 @@ export function PayrollView({ payrollData, onUpdatePayroll }: PayrollViewProps) 
                           {slip.worker_no && (
                             <button
                               type="button"
-                              onClick={() => handlePlayAudio(slip.worker_no!)}
+                              onClick={() => handlePlayAudio(slip)}
                               disabled={isPlaying}
                               title={t('payroll.table.playAudio')}
                               className={`press min-h-11 pl-2 pr-2 sm:pr-4 inline-flex items-center gap-2 rounded-full font-semibold whitespace-nowrap cursor-pointer disabled:cursor-not-allowed transition-colors ${
