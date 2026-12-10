@@ -147,3 +147,31 @@ export interface CinnamonPayrollResponse {
   total_net_cents: number
   needs_review_count: number
 }
+
+/** Colombo Tea Auction averages found by Google Search. Information only: never used in payroll. */
+export interface ElevationPrice {
+  elevation: 'high' | 'medium' | 'low'
+  avg_cents_per_kg: number
+}
+
+export interface PriceSource {
+  title: string
+  uri: string
+}
+
+export interface TeaMarketPrices {
+  available: boolean
+  reason: string | null
+  lang: string
+  sale_date: string | null
+  sale_number: string | null
+  prices: ElevationPrice[]
+  trend: string | null
+  sources: PriceSource[]
+  search_queries: string[]
+  fetched_at: string
+  cached: boolean
+  model: string | null
+  disclaimer: string
+  used_in_payroll: boolean
+}

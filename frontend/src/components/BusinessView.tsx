@@ -10,9 +10,10 @@ import type {
   MoneyFlow,
   MonthForecast,
   SeriesForecast,
+  TeaMarketPrices,
 } from '../types/business'
 import { Icon, type IconName } from './kit/icons'
-import { Caption, IconPlate, Page, PhotoBanner, RupeeReadout, Sheet, Tag } from './kit/parts'
+import { ActionButton, Caption, IconPlate, Page, PhotoBanner, RupeeReadout, Sheet, Tag } from './kit/parts'
 
 interface BusinessData {
   flow: MoneyFlow
@@ -131,6 +132,127 @@ function RangeRow({ label, f, money }: { label: string; f: SeriesForecast; money
         </span>
       </div>
     </li>
+  )
+}
+
+/**
+ * Latest Colombo Tea Auction averages from Google Search (via Gemini grounding).
+ * Loaded only on a button press (small free quota). Information only: never used in payroll.
+ */
+function TeaPricesCard({ lang }: { lang: string }) {
+  const { t } = useTranslation()
+  const [state, setState] = useState<'idle' | 'loading' | 'error' | 'done'>('idle')
+  const [result, setResult] = useState<TeaMarketPrices | null>(null)
+
+  const check = () => {
+    setState('loading')
+    getJSON<TeaMarketPrices>(`/api/market/tea-prices?lang=${lang}`)
+      .then((r) => {
+        setResult(r)
+        setState('done')
+      })
+      .catch(() => setState('error'))
+  }
+
+  // A result in another language is stale once the user switches language.
+  const shown = state === 'done' && result && result.lang === lang ? result : null
+  const hasPrices = !!shown && shown.available && shown.sources.length > 0 && shown.prices.length > 0
+
+  return (
+    <Card
+      title={t('market.title')}
+      icon="trend"
+      tone="cinnamon"
+      aside={
+        <ActionButton tone="paper" icon="trend" onClick={check} disabled={state === 'loading'}>
+          {shown ? t('market.refresh') : t('market.check')}
+        </ActionButton>
+      }
+    >
+      {!shown && state !== 'loading' && state !== 'error' && <p className="text-ink-2">{t('market.intro')}</p>}
+
+      {state === 'loading' && (
+        <p className="flex items-center gap-2 font-semibold text-ink-2" aria-live="polite">
+          <Icon name="wait" size={22} className="animate-pulse text-tea" />
+          {t('market.loading')}
+        </p>
+      )}
+
+      {state === 'error' && (
+        <p role="alert" className="rounded-2xl bg-alert-2 text-alert font-semibold px-4 py-3 flex items-center gap-2">
+          <Icon name="warning" size={20} strokeWidth={2.4} className="shrink-0" />
+          {t('market.error')}
+        </p>
+      )}
+
+      {shown && !hasPrices && (
+        <p className="rounded-2xl bg-amber-2 text-ink px-4 py-3 flex items-start gap-2">
+          <Icon name="warning" size={20} strokeWidth={2.4} className="shrink-0 mt-0.5 text-amber" />
+          {t('market.notAvailable')}
+        </p>
+      )}
+
+      {shown && hasPrices && (
+        <div className="space-y-5">
+          <div className="flex flex-wrap items-center gap-2 text-ink-2">
+            {shown.sale_date && (
+              <Tag tone="ink" icon="note">
+                {t('market.saleDate')}: {shown.sale_date}
+              </Tag>
+            )}
+            {shown.sale_number && <Tag tone="ink">{t('market.saleNumber', { number: shown.sale_number })}</Tag>}
+            {shown.cached && (
+              <span className="text-sm text-ink-3">
+                {t('market.cached', { time: new Date(shown.fetched_at).toLocaleString() })}
+              </span>
+            )}
+          </div>
+          <ul className="grid gap-3 sm:grid-cols-3">
+            {shown.prices.map((p) => (
+              <li key={p.elevation} className="rounded-2xl bg-paper p-4">
+                <Caption className="text-ink-3">{t(`market.${p.elevation}`)}</Caption>
+                <p className="mt-1 tabular font-bold text-2xl text-ink whitespace-nowrap">{formatRupees(p.avg_cents_per_kg)}</p>
+                <p className="text-sm text-ink-3">{t('market.perKg')}</p>
+              </li>
+            ))}
+          </ul>
+          {shown.trend && (
+            <p className="flex items-start gap-2 text-lg leading-relaxed text-ink">
+              <Icon name="trend" size={20} className="shrink-0 mt-1 text-tea" />
+              {shown.trend}
+            </p>
+          )}
+          <div>
+            <Caption className="text-ink-3 block mb-2">{t('market.sources')}</Caption>
+            <ul className="space-y-1.5">
+              {shown.sources.map((s) => (
+                <li key={s.uri}>
+                  <a
+                    href={s.uri}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sky font-semibold underline underline-offset-2 break-all hover:text-ink"
+                  >
+                    {s.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      )}
+
+      <div className="mt-5 rounded-2xl bg-sky-2 text-sky text-sm px-4 py-3 space-y-1">
+        <p className="flex items-start gap-2">
+          <Icon name="question" size={18} className="shrink-0 mt-0.5" />
+          {t('market.webNote')}
+        </p>
+        <p className="flex items-start gap-2 font-semibold">
+          <Icon name="payslip" size={18} className="shrink-0 mt-0.5" />
+          {t('market.infoOnly')}
+        </p>
+      </div>
+    </Card>
   )
 }
 
@@ -292,6 +414,8 @@ export function BusinessView() {
           </ol>
         </section>
       )}
+
+      <TeaPricesCard lang={lang} />
 
       <div className="grid lg:grid-cols-2 gap-6 items-start">
         <Card
