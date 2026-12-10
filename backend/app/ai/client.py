@@ -13,6 +13,7 @@ from google import genai
 from google.auth.exceptions import DefaultCredentialsError
 
 from app.ai.env import load_env
+from app.ai.fallback import FallbackClient, fallback_models
 
 load_env()
 
@@ -50,7 +51,9 @@ def build_client() -> genai.Client:
                 "GOOGLE_GENAI_USE_VERTEXAI is false but GEMINI_API_KEY is not set. "
                 "Get a key at https://aistudio.google.com/apikey and put it in .env."
             )
-        return genai.Client(api_key=api_key, vertexai=False)
+        client = genai.Client(api_key=api_key, vertexai=False)
+        # Free-tier quota is small: let photo reading and wording fall back to Gemma when needed.
+        return FallbackClient(client) if fallback_models() else client
 
     project = os.environ.get("GOOGLE_CLOUD_PROJECT")
     if not project:

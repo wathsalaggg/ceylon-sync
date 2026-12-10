@@ -22,6 +22,7 @@ from app.ai.business_tools import (
     next_month_forecast,
 )
 from app.ai.client import build_client, get_client
+from app.ai.fallback import FallbackClient
 from app.ai.estate_tools import (
     advances_due,
     block_yield,
@@ -214,16 +215,20 @@ def ask_estate_agent(
 
     # Configure agent with specific client if provided
     agent = estate_adk_agent
-    if isinstance(client, genai.Client):
+    if isinstance(client, (genai.Client, FallbackClient)):
         # A real (cached) client: give ADK its own, because each run uses a new event loop and a
         # shared client fails on the second question with "Event loop is closed".
         client = build_client()
+    if isinstance(client, FallbackClient):
+        client = client.inner  # ADK calls the async client directly
     if client is not None:
         gemini_model = Gemini.model_construct(model=FAST_MODEL, client=client)
         agent = estate_adk_agent.clone(update={"model": gemini_model})
     else:
         try:
             genai_client = build_client()
+            if isinstance(genai_client, FallbackClient):
+                genai_client = genai_client.inner
             gemini_model = Gemini.model_construct(model=FAST_MODEL, client=genai_client)
             agent = estate_adk_agent.clone(update={"model": gemini_model})
         except Exception:
