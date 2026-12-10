@@ -61,7 +61,7 @@ def test_gemini_api_client_uses_api_key() -> None:
     with patch.dict(os.environ, env, clear=True), patch("app.ai.client.genai.Client") as client_cls:
         get_client()
     get_client.cache_clear()
-    client_cls.assert_called_once_with(api_key="test-key-not-real", vertexai=False)
+    client_cls.assert_called_once_with(api_key="test-key-not-real", vertexai=False, http_options={"api_version": "v1beta"})
 
 
 def test_gemini_api_without_key_raises() -> None:

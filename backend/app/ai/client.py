@@ -51,7 +51,8 @@ def build_client() -> genai.Client:
                 "GOOGLE_GENAI_USE_VERTEXAI is false but GEMINI_API_KEY is not set. "
                 "Get a key at https://aistudio.google.com/apikey and put it in .env."
             )
-        client = genai.Client(api_key=api_key, vertexai=False)
+        # v1beta: newer SDKs default to v1, which has no TTS model and rejects speech settings.
+        client = genai.Client(api_key=api_key, vertexai=False, http_options={"api_version": "v1beta"})
         # Free-tier quota is small: let photo reading and wording fall back to Gemma when needed.
         return FallbackClient(client) if fallback_models() else client
 
