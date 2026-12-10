@@ -13,7 +13,7 @@ export function SeeyaApp({ onAdvanced }: { onAdvanced: () => void }) {
   const home = () => setScreen('home')
 
   return (
-    <div className="hill min-h-screen">
+    <div className={`hill min-h-screen ${screen !== 'home' ? 'pb-16' : ''}`}>
       {screen === 'business' && <SeeyaBusiness onBack={home} />}
       {screen === 'pay' && <SeeyaPay onBack={home} fromPhoto={payroll} />}
       {screen === 'ask' && <SeeyaAsk onBack={home} />}
