@@ -5,7 +5,7 @@ Photograph the handwritten checkroll book, run payroll in seconds, let every wor
 
 > DevFest Sri Lanka 2026 · AI Kasthiram · Track 4: Future of Work · Team Zen
 >
-> 🌐 **Live demo:** https://ceylon-sync.pages.dev (back end runs on the team's computer through a Cloudflare tunnel; AI calls from public visitors are capped per day to protect the free Gemini quota)
+> 🌐 **Live demo:** https://ceylon-sync.pages.dev (front end on Cloudflare Pages, back end on Render; AI calls from public visitors are capped per day to protect the free Gemini quota. The free Render server sleeps when idle, so the first request can take up to a minute.)
 >
 > 🎬 **Demo video:** _link to be added_ · 🏗️ [Architecture](docs/ARCHITECTURE.md) · 🛡️ [Responsible AI](docs/RESPONSIBLE_AI.md) · 📊 [Evaluation](docs/EVALUATION.md)
 
@@ -154,7 +154,7 @@ Each result is saved as `<image>.extract.json` next to the photo, and can be com
 
 - **Front end:** Cloudflare Pages project `ceylon-sync`, built from this repo (`frontend/`, `npm run build` → `dist`). Publish the latest `main` with `scripts/deploy.sh` (uses a Pages deploy hook kept in `.env`).
 - **`/api`:** a Pages Function (`frontend/functions/api/[[path]].js`) forwards requests to the back end at `BACKEND_URL`.
-- **Back end:** runs on the team's computer behind a Cloudflare quick tunnel: `scripts/serve-public.sh`. The Gemini key stays on that computer.
+- **Back end:** Render free web service `ceylon-sync-api` (https://ceylon-sync-api.onrender.com), defined in `render.yaml`. The Gemini key is set in Render's dashboard, never in the repo. `scripts/serve-public.sh` (local back end + Cloudflare tunnel) is the fallback.
 - **Quota guard:** visitors coming through Cloudflare get a daily cap on AI calls (`PUBLIC_AI_DAILY_CAP`, default 60, and `PUBLIC_AI_PER_IP_CAP`, default 15). Local use isn't capped (`backend/app/public_cap.py`).
 
 ## What's next
