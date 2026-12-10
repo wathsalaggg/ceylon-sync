@@ -392,7 +392,7 @@ body {
   --color-saffron: #e9a646;
 }
 .dark body { background: var(--color-paper); color: var(--color-ink); }
-.dark .hill { --color-signal: #f2c46b; --color-tea-2: #1d2b21; }
+.dark .hill { --color-signal: #f2c46b; --color-tea-2: #1d2b21; --color-machine: #1d3a2b; }
 .dark .hill .machine { background: #1d3a2b; color: #eee6d4; }
 
 /* Fixed white surfaces become cards; frosted bars become dark glass */
