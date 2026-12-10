@@ -31,7 +31,7 @@ export function Navigation({ activeTab, onSelectTab, onSimpleMode }: NavigationP
   const currentLanguage = i18n.resolvedLanguage ?? i18n.language ?? 'en'
 
   const tabs = (
-    <nav className="flex gap-1 overflow-x-auto [scrollbar-width:none]" aria-label={t('nav.sections')}>
+    <nav data-tour="tabs" className="flex gap-1 overflow-x-auto [scrollbar-width:none]" aria-label={t('nav.sections')}>
       {TABS.map((tab) => {
         const on = activeTab === tab.key
         return (
@@ -89,6 +89,7 @@ export function Navigation({ activeTab, onSelectTab, onSimpleMode }: NavigationP
         <button
           type="button"
           onClick={onSimpleMode}
+          data-tour="simple-mode"
           aria-label={t('mode.simple')}
           className="press h-10 px-4 rounded-full bg-signal text-machine font-semibold flex items-center gap-1.5 shrink-0"
         >

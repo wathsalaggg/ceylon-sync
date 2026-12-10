@@ -16,6 +16,8 @@ import { LogoMark } from './components/kit/icons'
 import type { PayrollSummaryResponse } from './types'
 import type { CinnamonPayrollResponse } from './types/business'
 import type { PageRun } from './utils/audit'
+import { Podi } from './components/seeya/Podi'
+import { PodiTour, type TourStep } from './components/seeya/PodiTour'
 
 export default function App() {
   const { t } = useTranslation()
@@ -25,6 +27,22 @@ export default function App() {
   // The checkroll page behind the current photo payroll: timings and audit trail.
   const [pageRun, setPageRun] = useState<PageRun | null>(null)
   const { mode, setMode, langChosen, markLangChosen } = useAppMode()
+  const [touring, setTouring] = useState(false)
+  const tab = (key: TabKey, text: string, label: string): TourStep => ({
+    target: '[data-tour="banner"]',
+    text: `${t(label)}: ${t(text)}`,
+    before: () => setActiveTab(key),
+  })
+  const tour: TourStep[] = [
+    { target: '[data-tour="tabs"]', text: t('tour.f1'), before: () => setActiveTab('home') },
+    tab('review', 'tour.f2', 'nav.snapReview'),
+    tab('payroll', 'tour.f3', 'nav.payroll'),
+    tab('cinnamon', 'tour.f4', 'nav.cinnamon'),
+    tab('business', 'tour.f5', 'nav.business'),
+    tab('factory', 'tour.f6', 'nav.factory'),
+    tab('talk', 'tour.f7', 'nav.talk'),
+    { target: '[data-tour="simple-mode"]', text: t('tour.f8') },
+  ]
 
   // Each tab is its own page: start it at the top, not where the last one was scrolled.
   useEffect(() => {
@@ -78,6 +96,21 @@ export default function App() {
         {activeTab === 'factory' && <FactoryView />}
         {activeTab === 'talk' && <TalkView />}
       </main>
+
+      {/* Podi, the helper: tap for a spoken hint, or take the tour */}
+      <div className="fixed right-3 bottom-3 sm:right-6 sm:bottom-6 z-40 flex items-end gap-2">
+        <button
+          type="button"
+          onClick={() => setTouring(true)}
+          className="mb-6 min-h-11 px-4 rounded-full bg-[#1f4d36] text-[#f3ecdf] font-semibold shadow-[var(--shadow-hard)] hover:bg-[#2f6b4c]"
+        >
+          {t('tour.start')}
+        </button>
+        <div className="drop-shadow-[0_8px_14px_rgb(60_45_20/0.25)]">
+          <Podi size={84} />
+        </div>
+      </div>
+      {touring && <PodiTour steps={tour} onClose={() => setTouring(false)} />}
 
       <footer className="mt-auto border-t border-rule bg-card">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-wrap items-center justify-between gap-3">

@@ -375,5 +375,30 @@
     "webNote": "From Google Search · may be out of date. Check with your broker or factory.",
     "infoOnly": "Information only, not used in your payroll.",
     "cached": "Saved result from {{time}}"
+  },
+  "tour": {
+    "title": "Podi's tour",
+    "start": "Walk me through",
+    "next": "Next",
+    "back": "Back",
+    "skip": "Skip tour",
+    "done": "Done!",
+    "stepOf": "{{n}} of {{total}}",
+    "s1": "Hi, I'm Podi! Let me show you around. It only takes a minute.",
+    "s2": "Take a photo of today's checkroll page. I read every row, and you check anything I'm not sure about.",
+    "s3": "Here is everyone's pay, worked out by the computer, not guessed. Each worker can hear their own payslip.",
+    "s4": "Ask me anything about your land, out loud, in your own words.",
+    "s5": "See the money that came in, what went out, and what is left.",
+    "s6": "Press this round button on any screen and I will read it to you.",
+    "s7": "Change the language here any time: Sinhala, Tamil or English.",
+    "s8": "The clerk's full office is here. That's it, you're ready!",
+    "f1": "These are the office screens. Let's walk through them together.",
+    "f2": "Upload the checkroll photo. Gemini reads it, and unsure, crossed-out or impossible values are flagged for a person.",
+    "f3": "Wages, EPF and ETF in exact cents, by tested code. Then each worker hears their payslip in Tamil or Sinhala.",
+    "f4": "Peelers are paid by grade, and grades without a price are marked.",
+    "f5": "Money in and out, buyers, harvest and next month's estimate, with three things to know.",
+    "f6": "Compare the factory slip with your own kilos and find leaf that was never paid for.",
+    "f7": "Ask out loud. Every number in my answer is checked against your records.",
+    "f8": "And this button opens the simple mode for older growers. Have a good harvest!"
   }
 }

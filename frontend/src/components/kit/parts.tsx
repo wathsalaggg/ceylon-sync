@@ -256,7 +256,7 @@ export function PhotoBanner({
   position?: string
 }) {
   return (
-    <section className="relative overflow-hidden rounded-[2rem] min-h-[15rem] sm:min-h-[17rem] flex items-end shadow-[var(--shadow-hard)]">
+    <section data-tour="banner" className="relative overflow-hidden rounded-[2rem] min-h-[15rem] sm:min-h-[17rem] flex items-end shadow-[var(--shadow-hard)]">
       <img
         src={PHOTOS[photo]}
         alt=""

@@ -348,3 +348,8 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .podi * { animation: none !important; }
 }
+
+/* Podi waddling between tour stops */
+.podi-walking .podi .podi-body { animation: podi-waddle 300ms ease-in-out infinite alternate; }
+@keyframes podi-waddle { from { transform: rotate(-7deg) translateY(0); } to { transform: rotate(7deg) translateY(-6px); } }
+@media (prefers-reduced-motion: reduce) { .podi-walking .podi .podi-body { animation: none; } }
