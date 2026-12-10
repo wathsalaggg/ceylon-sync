@@ -15,6 +15,10 @@ export function FactoryView() {
 
   const fileInputRef = useRef<HTMLInputElement | null>(null)
 
+  // Reason codes come from the backend review rules; translate them, falling back to the English reason.
+  const reviewReasons = (codes: string[] = [], reasons: string[] = []) =>
+    codes.map((code, i) => t(`factory.slipReview.codes.${code}`, { defaultValue: reasons[i] ?? code }))
+
   const loadDemoFactoryCheck = async () => {
     setIsLoading(true)
     setErrorMessage(null)
@@ -63,6 +67,10 @@ export function FactoryView() {
       }
     }
   }
+
+  // Flagged slip rows that do not sit on a reconciled day (e.g. unreadable date) are listed under the notice.
+  const recordDates = new Set(report?.records.map((r) => r.date) ?? [])
+  const unplacedReviews = (report?.slip_reviews ?? []).filter((r) => !r.date || !recordDates.has(r.date.trim()))
 
   return (
     <Page>
@@ -172,6 +180,32 @@ export function FactoryView() {
             </div>
           )}
 
+          {/* Slip rows the AI was unsure about: the loss figure stays provisional until a person checks them */}
+          {report.provisional && (report.needs_review_count ?? 0) > 0 && (
+            <div role="status" className="rounded-2xl bg-amber-2 text-amber px-4 py-3 flex items-start gap-3">
+              <Icon name="warning" size={22} strokeWidth={2.2} className="shrink-0 mt-0.5" />
+              <div className="min-w-0">
+                <p className="font-semibold">{t('factory.provisionalNotice', { count: report.needs_review_count })}</p>
+                <p className="text-ink-2 text-sm mt-0.5">{t('factory.provisionalHint')}</p>
+                {unplacedReviews.length > 0 && (
+                  <div className="mt-2">
+                    <p className="text-sm font-semibold">{t('factory.unplacedTitle')}</p>
+                    <ul className="mt-1 space-y-1 text-sm text-ink-2">
+                      {unplacedReviews.map((r, i) => (
+                        <li key={i} className="tabular">
+                          <span className="font-semibold text-ink">{r.date || t('factory.slipReview.unknownDate')}</span>
+                          {r.kg !== null && <> · {r.kg.toFixed(1)} kg</>}
+                          {' · '}
+                          {reviewReasons(r.review_codes, r.review_reasons).join('; ')}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Summary stat cards */}
           <div className="grid gap-4 lg:grid-cols-[1fr_1fr_1.1fr] items-stretch">
             <div className="bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard-sm)] overflow-hidden flex">
@@ -249,13 +283,41 @@ export function FactoryView() {
                   {report.records.map((row, i) => {
                     const isShortage = row.status === 'shortage'
                     const isExcess = row.status === 'excess'
+                    const needsReview = row.needs_review === true
                     return (
                       <tr
                         key={row.date}
-                        className={`transition-colors ${isShortage ? 'bg-amber-2/60' : 'hover:bg-paper'}`}
+                        className={`transition-colors ${
+                          needsReview
+                            ? 'bg-amber-2/60 shadow-[inset_4px_0_0_var(--color-amber)]'
+                            : isShortage
+                              ? 'bg-amber-2/60'
+                              : 'hover:bg-paper'
+                        }`}
                       >
                         <td className="w-11 pl-4 text-center text-sm text-ink-3">{i + 1}</td>
-                        <td className="py-3 px-3 font-semibold text-ink whitespace-nowrap">{row.date}</td>
+                        <td className="py-3 px-3 font-semibold text-ink">
+                          <span className="whitespace-nowrap">{row.date}</span>
+                          {needsReview && (
+                            <div className="mt-1.5 font-normal">
+                              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-2 text-amber font-semibold text-sm px-2.5 py-0.5 whitespace-nowrap">
+                                <Icon name="warning" size={14} strokeWidth={2.4} />
+                                {t('factory.slipReview.needsReview')}
+                                {typeof row.confidence === 'number' && (
+                                  <span className="tabular text-ink-2 font-medium">
+                                    · {t('factory.slipReview.confidence', { pct: Math.round(row.confidence * 100) })}
+                                  </span>
+                                )}
+                              </span>
+                              <span className="sr-only">{t('factory.slipReview.reasons')}: </span>
+                              <ul className="list-disc pl-4 mt-1 space-y-0.5 text-sm text-ink-2 min-w-48">
+                                {reviewReasons(row.review_codes, row.review_reasons).map((reason, j) => (
+                                  <li key={j}>{reason}</li>
+                                ))}
+                              </ul>
+                            </div>
+                          )}
+                        </td>
                         <td className="py-3 px-3 text-right text-ink">{row.estate_kg.toFixed(1)}</td>
                         <td className="py-3 px-3 text-right text-ink">{row.factory_kg.toFixed(1)}</td>
                         <td

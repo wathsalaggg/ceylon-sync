@@ -64,10 +64,21 @@ export interface ToolCallRecord {
   result: unknown
 }
 
-export interface AskVoiceResponse {
-  transcript: string
+/** Number check done by code: every number in the answer must be in a tool result. */
+export interface AnswerCheckFields {
+  verified: boolean
+  unverified_numbers: string[]
+  /** Debug only: the agent's draft when it failed the check. Never show or speak it. */
+  unchecked_answer?: string | null
+}
+
+export interface AskEstateResponse extends AnswerCheckFields {
   answer: string
   tool_calls: ToolCallRecord[]
+}
+
+export interface AskVoiceResponse extends AskEstateResponse {
+  transcript: string
   audio_b64: string
 }
 
@@ -81,6 +92,22 @@ export interface DailyReconciliation {
   estimated_loss_cents: number
   is_discrepancy: boolean
   status: 'matched' | 'shortage' | 'excess' | string
+  /** The factory slip row behind this day needs a person to check it. */
+  needs_review?: boolean
+  review_codes?: string[]
+  review_reasons?: string[]
+  confidence?: number | null
+}
+
+/** Review verdict for one factory slip row read from a photo. */
+export interface SlipRowReview {
+  date: string | null
+  kg: number | null
+  confidence: number
+  has_correction: boolean
+  needs_review: boolean
+  review_codes: string[]
+  review_reasons: string[]
 }
 
 export interface ReconciliationReport {
@@ -94,4 +121,8 @@ export interface ReconciliationReport {
   total_delivery_days: number
   discrepancy_count: number
   records: DailyReconciliation[]
+  /** Slip rows a person must check; while any exist the loss total is provisional. */
+  slip_reviews?: SlipRowReview[]
+  needs_review_count?: number
+  provisional?: boolean
 }

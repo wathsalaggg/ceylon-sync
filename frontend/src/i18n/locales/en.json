@@ -119,6 +119,8 @@
     "transcriptLabel": "You asked",
     "answerLabel": "Estate Assistant",
     "toolCallsTitle": "Numbers came from (Tool Transparency)",
+    "checkedBadge": "Checked against your records",
+    "uncheckedBadge": "Could not check against your records",
     "playAgain": "Listen to Answer",
     "sampleQuestionsTitle": "Try asking:",
     "sampleQ1": "Who plucked the most leaf this month?",
@@ -159,7 +161,25 @@
     "noDiscrepancy": "All deliveries match factory receipts within moisture tolerance.",
     "shortageAlert": "Discrepancy detected: {{count}} day(s) have unpaid leaf shortages totaling {{missing}} kg.",
     "errorLoad": "Could not load the factory check. Please try again.",
-    "errorCheck": "Could not check this factory slip. Please try a clearer photo."
+    "errorCheck": "Could not check this factory slip. Please try a clearer photo.",
+    "provisionalNotice": "{{count}} slip row(s) need checking: the loss figure is provisional.",
+    "provisionalHint": "These rows were hard to read on the slip photo. Check them against the paper slip before you raise the loss with the factory.",
+    "unplacedTitle": "Slip rows that could not be matched to a day",
+    "slipReview": {
+      "needsReview": "Needs checking",
+      "reasons": "Why check this row",
+      "confidence": "AI confidence {{pct}}%",
+      "unknownDate": "Date unreadable",
+      "codes": {
+        "low_confidence": "The AI is not sure it read this row correctly",
+        "correction": "A number on the slip is crossed out, overwritten or smudged",
+        "kg_missing": "Accepted kg is missing or unreadable",
+        "kg_negative": "Accepted kg is a negative number",
+        "kg_too_high": "Accepted kg is too high for one day",
+        "accepted_over_delivered": "Accepted kg is more than the delivered kg",
+        "date_unreadable": "Delivery date is missing or unreadable"
+      }
+    }
   },
   "crop": {
     "tea": "Tea",
@@ -296,5 +316,31 @@
     "s3": "Pay and hear payslips",
     "open": "Open",
     "cropsTitle": "Tea and cinnamon, one office"
+  },
+  "timer": {
+    "fromPhoto": "This checkroll photo",
+    "fromSample": "Sample page (no photo)",
+    "title": "Photo to payroll in {{time}}",
+    "rows": "rows read",
+    "readTime": "for Gemini to read the page",
+    "checked": "rows a person checked",
+    "changed": "values a person changed",
+    "manualLabel": "By hand, one page takes",
+    "minutes": "minutes",
+    "manualHint": "Time one page by hand with a stopwatch and enter it here to compare.",
+    "saved": "{{time}} saved on this page ({{times}}× faster)"
+  },
+  "audit": {
+    "download": "Download audit trail (CSV)",
+    "title": "Audit trail: what the AI read and what a person changed",
+    "noChanges": "No values were changed. Every row was kept as the AI read it.",
+    "note": "The CSV keeps, for every row: the AI's value, its confidence, why it was flagged, and the value a person confirmed.",
+    "blank": "(blank)",
+    "field": {
+      "name": "Name",
+      "present": "Present",
+      "kg": "Kilos",
+      "grade": "Grade"
+    }
   }
 }
