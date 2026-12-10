@@ -5,6 +5,8 @@ Photograph the handwritten checkroll book, run payroll in seconds, let every wor
 
 > DevFest Sri Lanka 2026 · AI Kasthiram · Track 4: Future of Work · Team Zen
 >
+> 🌐 **Live demo:** https://ceylon-sync.pages.dev (back end runs on the team's computer through a Cloudflare tunnel; AI calls from public visitors are capped per day to protect the free Gemini quota)
+>
 > 🎬 **Demo video:** _link to be added_ · 🏗️ [Architecture](docs/ARCHITECTURE.md) · 🛡️ [Responsible AI](docs/RESPONSIBLE_AI.md) · 📊 [Evaluation](docs/EVALUATION.md)
 
 ![Ceylon Sync home](docs/screenshots/home.jpg)
@@ -149,6 +151,13 @@ cd backend && source .venv/bin/activate
 python scripts/feasibility_extract.py samples/tea_page1.jpg samples/tea_page2.jpg samples/cinnamon_page1.jpg
 ```
 Each result is saved as `<image>.extract.json` next to the photo, and can be compared with `<name>.truth.json`.
+
+## Live deployment
+
+- **Front end:** Cloudflare Pages project `ceylon-sync`, built from this repo (`frontend/`, `npm run build` → `dist`) on every push to `main`.
+- **`/api`:** a Pages Function (`frontend/functions/api/[[path]].js`) forwards requests to the back end at `BACKEND_URL`.
+- **Back end:** runs on the team's computer behind a Cloudflare quick tunnel: `scripts/serve-public.sh`. The Gemini key stays on that computer.
+- **Quota guard:** visitors coming through Cloudflare get a daily cap on AI calls (`PUBLIC_AI_DAILY_CAP`, default 60, and `PUBLIC_AI_PER_IP_CAP`, default 15). Local use isn't capped (`backend/app/public_cap.py`).
 
 ## What's next
 

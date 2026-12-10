@@ -143,7 +143,8 @@ Ceylon Sync is different in four ways:
 https://github.com/wathsalaggg/ceylon-sync
 
 **Live link**
-[Optional. Leave empty unless deployed and kept running until 3 Jan.]
+https://ceylon-sync.pages.dev
+[TEAM: this works only while your computer runs `scripts/serve-public.sh` (back end + tunnel). Keep it running until 3 Jan, or remove the link. AI calls from visitors are capped per day.]
 
 **What works today** (limit 1000)
 <!-- works -->
@@ -158,7 +159,7 @@ Still mocked or missing:
 - Business, factory and buyer screens use a fictional demo estate.
 - Live API built but off; push-to-talk is the demo path.
 - Tea auction prices (Google Search grounding): built and tested, but grounding needs a paid key.
-- No offline mode or consent screen; not deployed.
+- No offline mode or consent screen. Live at ceylon-sync.pages.dev (back end on our computer via a Cloudflare tunnel).
 <!-- /works -->
 
 ---
