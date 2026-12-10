@@ -108,7 +108,7 @@ docs/         architecture, responsible AI, evaluation, decisions, demo script
 ## Running it locally
 
 ### 1. Prerequisites
-- Python 3.12+, Node.js 20+
+- [uv](https://docs.astral.sh/uv/) (it installs Python 3.12+ if needed), Node.js 20+
 - A free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). No billing needed.
 - (Optional) Vertex AI instead: a Google Cloud project with billing on, and `gcloud auth application-default login`.
 
@@ -129,11 +129,9 @@ For Vertex AI instead, set `GOOGLE_GENAI_USE_VERTEXAI=true` and `GOOGLE_CLOUD_PR
 ### 3. Back end
 ```bash
 cd backend
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-pytest                      # 238 tests, no network needed
-uvicorn app.main:app --reload
+uv sync                     # creates backend/.venv from pyproject.toml + uv.lock
+uv run pytest               # no network needed
+uv run uvicorn app.main:app --reload
 ```
 Health check: http://127.0.0.1:8000/health · API docs: http://127.0.0.1:8000/docs
 
@@ -147,8 +145,8 @@ Open http://localhost:5173 and choose a language. The app opens in **simple mode
 
 ### 5. Try the checkroll reader on the sample pages
 ```bash
-cd backend && source .venv/bin/activate
-python scripts/feasibility_extract.py samples/tea_page1.jpg samples/tea_page2.jpg samples/cinnamon_page1.jpg
+cd backend
+uv run python scripts/feasibility_extract.py samples/tea_page1.jpg samples/tea_page2.jpg samples/cinnamon_page1.jpg
 ```
 Each result is saved as `<image>.extract.json` next to the photo, and can be compared with `<name>.truth.json`.
 

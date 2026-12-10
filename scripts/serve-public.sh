@@ -6,7 +6,7 @@
 # from BACKEND_URL in the Cloudflare Pages project "ceylon-sync" (Settings > Variables and Secrets),
 # update BACKEND_URL there and redeploy (Deployments > ... > Retry deployment).
 #
-# Needs: backend/.venv set up, a filled-in .env, and cloudflared (https://github.com/cloudflare/cloudflared).
+# Needs: backend/.venv set up (cd backend && uv sync), a filled-in .env, and cloudflared (https://github.com/cloudflare/cloudflared).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
