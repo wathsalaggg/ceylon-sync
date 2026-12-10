@@ -49,7 +49,7 @@ def transcribe_audio_bytes(
     )
 
     prompt = (
-        "You are an accurate multilingual speech-to-text transcriber for a Sri Lankan tea estate. "
+        "You are an accurate multilingual speech-to-text transcriber for a Sri Lankan tea or cinnamon estate. "
         "Transcribe the attached spoken audio into text. The speaker may speak in Sinhala (සිංහල), "
         "Tamil (தமிழ்), English, or Singlish/Tanglish. "
         "CRITICAL: Output ONLY the exact transcription text, without commentary, labels, or formatting."

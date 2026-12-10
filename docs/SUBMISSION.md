@@ -24,7 +24,7 @@ Future of Work
 
 **The problem and who it affects** (limit 1500)
 <!-- problem -->
-Sri Lanka's small and medium tea estates still run on a paper checkroll. Every day a kangani (field supervisor) writes each plucker's attendance and kilos of green leaf by hand. At the end of the month a clerk spends days with a calculator working out day pay, over-kilo pay, allowances, advances, EPF (8% / 12%) and ETF (3%). Mistakes are easy, and the 2026 multi-part estate wage and electronic ETF payments make them more costly.
+Sri Lanka's small and medium tea estates and cinnamon lands still run on a paper checkroll. Every day a kangani (field supervisor) writes each plucker's attendance and kilos of green leaf by hand. At the end of the month a clerk spends days with a calculator working out day pay, over-kilo pay, allowances, advances, EPF (8% / 12%) and ETF (3%). Mistakes are easy, and the 2026 multi-part estate wage and electronic ETF payments make them more costly.
 
 The people this hurts most are the pluckers, many of them Tamil-speaking women, who often can't read their printed payslip and so can't check it. Owners have a second problem: no quick way to see whether the tea factory paid for every kilo that left the estate. Cinnamon growers face the same paperwork, with pay by grade.
 

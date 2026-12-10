@@ -13,7 +13,7 @@ Photograph the handwritten checkroll book, run payroll in seconds, let every wor
 
 ## The problem
 
-On small and medium tea estates, a kangani (field supervisor) writes each worker's attendance and plucked kilograms (දළු) by hand in a paper checkroll book. Then:
+On small and medium tea estates and cinnamon lands, a kangani (field supervisor) writes each worker's attendance and kilograms (tea leaf, දළු, or cinnamon quills by grade) by hand in a paper checkroll book. Then:
 
 - A clerk spends days each month working out wages, over-kilo pay, advances, EPF and ETF with a calculator.
 - Many workers can't read their payslip, so they can't check it.

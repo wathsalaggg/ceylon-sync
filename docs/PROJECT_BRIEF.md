@@ -1,14 +1,14 @@
 # Ceylon Sync — Project Brief
 
 ## Overview
-**Ceylon Sync** is a voice-first AI estate office for small and medium Sri Lankan tea estates, built with Gemini for **DevFest Sri Lanka 2026 — AI Kasthiram (Track 4: Future of Work)**.
+**Ceylon Sync** is a voice-first AI estate office for small and medium Sri Lankan tea and cinnamon growers, built with Gemini for **DevFest Sri Lanka 2026 — AI Kasthiram (Track 4: Future of Work)**.
 
 - **Team:** Team Zen — Wathsala Gamarachchi & Dilsara Gamarachchi
 - **License:** MIT
 - **Repository:** `https://github.com/wathsalaggg/ceylon-sync`
 
 ## Problem Statement
-On small and medium Sri Lankan tea estates, a *kangani* (field supervisor) records daily worker attendance and plucked green-leaf kilograms (දළු) by hand in a paper checkroll book:
+On small and medium Sri Lankan tea estates and cinnamon lands, a *kangani* (field supervisor) records daily worker attendance and plucked green-leaf kilograms (දළු) by hand in a paper checkroll book:
 - Clerks spend days each month manually computing multi-part wages, cash advances, and statutory EPF/ETF with a calculator.
 - Estate workers frequently cannot read or independently verify their printed payslips.
 - Estate owners lack a fast way to reconcile total plucked weight against tea factory payment slips.

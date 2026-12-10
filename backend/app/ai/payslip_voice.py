@@ -146,7 +146,7 @@ def generate_payslip_explanation(payslip: Payslip, lang: str = "ta", client=None
 
     lang_name = "Sinhala" if lang == "si" else "Tamil"
 
-    prompt = f"""You are a polite, warm estate payroll assistant speaking to a Sri Lankan tea estate worker.
+    prompt = f"""You are a polite, warm estate payroll assistant speaking to a Sri Lankan tea or cinnamon estate worker.
 Language requested: {lang_name} ({lang}).
 
 Worker details and strictly computed financial figures:
