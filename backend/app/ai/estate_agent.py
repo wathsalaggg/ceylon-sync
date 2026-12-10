@@ -13,6 +13,7 @@ from google.adk.sessions import InMemorySessionService
 from google.genai import types
 from pydantic import BaseModel, Field
 
+from app.ai.answer_check import check_answer_numbers, safe_message
 from app.ai.business_tools import (
     buyers_summary,
     cinnamon_summary,
@@ -103,6 +104,92 @@ class AskEstateResponse(BaseModel):
         default_factory=list,
         description="List of tool executions used to derive the answer",
     )
+    verified: bool = Field(
+        default=True,
+        description="True when every number in the answer was found in the tool results",
+    )
+    unverified_numbers: list[str] = Field(
+        default_factory=list,
+        description="Numbers in the agent's draft that no tool result backs up",
+    )
+    unchecked_answer: str | None = Field(
+        default=None,
+        description="Debug only: the agent's original draft when it failed the number check. Never shown or spoken.",
+    )
+
+
+# Sri Lankan statutory rates the payroll code applies (EPF 8% employee, 12% employer,
+# ETF 3%). The agent may name them when explaining a payroll_summary result.
+STATUTORY_RATE_NUMBERS = ("8", "12", "3")
+
+
+def apply_number_check(
+    response: AskEstateResponse, question: str, lang: str | None
+) -> AskEstateResponse:
+    """Code checks the AI's numbers: replace an answer whose numbers are not in the tool results."""
+    check = check_answer_numbers(
+        response.answer,
+        tool_results=[tc.result for tc in response.tool_calls],
+        question=question,
+        tool_args=[tc.args for tc in response.tool_calls],
+        extra_allowed=STATUTORY_RATE_NUMBERS
+        if any(tc.name == "payroll_summary" for tc in response.tool_calls)
+        else (),
+    )
+    if check.verified:
+        return response.model_copy(update={"verified": True, "unverified_numbers": []})
+    return response.model_copy(
+        update={
+            "answer": safe_message(lang),
+            "verified": False,
+            "unverified_numbers": check.unverified_numbers,
+            "unchecked_answer": response.answer,
+        }
+    )
+
+
+def _tool_records_from_afc_history(history: Any) -> list[ToolCallRecord]:
+    """Tool calls made by the SDK's automatic function calling (chat fallback path).
+
+    Without these the fallback answer has no tool results and cannot pass the number check.
+    """
+    if not isinstance(history, list):
+        return []
+    records: list[ToolCallRecord] = []
+    pending: list[tuple[str, dict[str, Any]]] = []
+    for content in history:
+        for part in getattr(content, "parts", None) or []:
+            fc = getattr(part, "function_call", None)
+            if isinstance(fc, types.FunctionCall) and fc.name:
+                pending.append((fc.name, dict(fc.args or {})))
+            fr = getattr(part, "function_response", None)
+            if isinstance(fr, types.FunctionResponse) and fr.name:
+                resp = fr.response
+                result = resp.get("result", resp) if isinstance(resp, dict) else resp
+                args: dict[str, Any] = {}
+                for idx, (call_name, call_args) in enumerate(pending):
+                    if call_name == fr.name:
+                        args = call_args
+                        pending.pop(idx)
+                        break
+                records.append(ToolCallRecord(name=fr.name, args=args, result=result))
+    return records
+
+
+def _chat_tool_records(chat: Any, response: Any) -> list[ToolCallRecord]:
+    """Tool records of the chat fallback: the response's AFC history, else the chat history.
+
+    (Chat.send_message runs its own AFC loop and keeps the calls in the chat history.)
+    """
+    records = _tool_records_from_afc_history(
+        getattr(response, "automatic_function_calling_history", None)
+    )
+    if records:
+        return records
+    try:
+        return _tool_records_from_afc_history(chat.get_history())
+    except Exception:
+        return []
 
 
 def ask_estate_agent(
@@ -206,7 +293,9 @@ def ask_estate_agent(
         if not answer_text:
             answer_text = "I retrieved the requested data."
 
-        return AskEstateResponse(answer=answer_text, tool_calls=tool_records)
+        return apply_number_check(
+            AskEstateResponse(answer=answer_text, tool_calls=tool_records), question, lang
+        )
 
     except Exception as exc:
         # Fallback to chat interface if client is a legacy mock with chats.create
@@ -220,7 +309,14 @@ def ask_estate_agent(
                 chat = client.chats.create(model=FAST_MODEL, config=config)
                 response = chat.send_message(prompt)
                 answer_text = response.text.strip() if response.text else "I retrieved the requested data."
-                return AskEstateResponse(answer=answer_text, tool_calls=[])
+                return apply_number_check(
+                    AskEstateResponse(
+                        answer=answer_text,
+                        tool_calls=_chat_tool_records(chat, response),
+                    ),
+                    question,
+                    lang,
+                )
             except Exception:
                 pass
         raise exc

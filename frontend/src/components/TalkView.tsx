@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import type { AskVoiceResponse, ToolCallRecord } from '../types'
+import type { AskEstateResponse, AskVoiceResponse, ToolCallRecord } from '../types'
+import { AnswerCheckBadge } from './AnswerCheckBadge'
 import { Icon, type IconName } from './kit/icons'
 import { Caption, Machine, Page, PhotoBanner, Sheet } from './kit/parts'
 import { PHOTOS } from './kit/photos'
@@ -15,6 +16,7 @@ export function TalkView() {
   const [transcript, setTranscript] = useState<string | null>(null)
   const [answer, setAnswer] = useState<string | null>(null)
   const [toolCalls, setToolCalls] = useState<ToolCallRecord[]>([])
+  const [verified, setVerified] = useState<boolean | undefined>(undefined)
   const [audioB64, setAudioB64] = useState<string | null>(null)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
@@ -122,6 +124,7 @@ export function TalkView() {
       setTranscript(data.transcript)
       setAnswer(data.answer)
       setToolCalls(data.tool_calls)
+      setVerified(data.verified)
       setAudioB64(data.audio_b64)
 
       if (data.audio_b64) {
@@ -142,6 +145,7 @@ export function TalkView() {
     setTranscript(questionText)
     setAnswer(null)
     setToolCalls([])
+    setVerified(undefined)
     setAudioB64(null)
 
     try {
@@ -155,9 +159,10 @@ export function TalkView() {
         throw new Error('Query failed')
       }
 
-      const data = await response.json()
+      const data: AskEstateResponse = await response.json()
       setAnswer(data.answer)
       setToolCalls(data.tool_calls || [])
+      setVerified(data.verified)
       setTypedQuestion('')
     } catch {
       setErrorMessage(t('talk.errorVoice'))
@@ -302,6 +307,9 @@ export function TalkView() {
                     )}
                   </div>
                   <div className="text-lg sm:text-xl leading-relaxed text-ink whitespace-pre-line">{answer}</div>
+                  <div className="mt-3 empty:hidden">
+                    <AnswerCheckBadge verified={verified} usedTools={toolCalls.length > 0} />
+                  </div>
 
                   {/* Tool log: proof that the numbers came from code. */}
                   {toolCalls.length > 0 && (

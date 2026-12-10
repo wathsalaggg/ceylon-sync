@@ -3,7 +3,8 @@ import { useTranslation } from 'react-i18next'
 import { postJSON } from '../../api'
 import { useAutoSay, useLang } from '../../hooks/useLang'
 import { useSpeak } from '../../hooks/useSpeak'
-import type { AskVoiceResponse } from '../../types'
+import type { AskEstateResponse, AskVoiceResponse } from '../../types'
+import { AnswerCheckBadge } from '../AnswerCheckBadge'
 import { Icon } from '../kit/icons'
 import { ScreenHeader, Shell, SpeakButton, StatusLine } from './ui'
 
@@ -16,6 +17,7 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
   const [phase, setPhase] = useState<Phase>('idle')
   const [question, setQuestion] = useState('')
   const [answer, setAnswer] = useState('')
+  const [check, setCheck] = useState<{ verified?: boolean; usedTools: boolean }>({ usedTools: false })
   const [error, setError] = useState('')
   const recorderRef = useRef<MediaRecorder | null>(null)
   const audioRef = useRef<HTMLAudioElement | null>(null)
@@ -45,9 +47,11 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
     void speak(message, lang)
   }
 
-  const showAnswer = (text: string, audioB64?: string) => {
+  const showAnswer = (r: AskEstateResponse, audioB64?: string) => {
     if (!mountedRef.current) return
+    const text = r.answer
     setAnswer(text)
+    setCheck({ verified: r.verified, usedTools: (r.tool_calls ?? []).length > 0 })
     setPhase('answered')
     if (audioB64) {
       audioRef.current?.pause()
@@ -63,8 +67,8 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
     setQuestion(text)
     setPhase('thinking')
     try {
-      const r = await postJSON<{ answer: string }>('/api/ask', { question: text, lang })
-      showAnswer(r.answer)
+      const r = await postJSON<AskEstateResponse>('/api/ask', { question: text, lang })
+      showAnswer(r)
     } catch {
       fail(t('seeya.error'))
     }
@@ -79,7 +83,7 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
       if (!response.ok) throw new Error('voice failed')
       const r = (await response.json()) as AskVoiceResponse
       setQuestion(r.transcript)
-      showAnswer(r.answer, r.audio_b64)
+      showAnswer(r, r.audio_b64)
     } catch {
       fail(t('seeya.error'))
     }
@@ -154,7 +158,12 @@ export function SeeyaAsk({ onBack }: { onBack: () => void }) {
           className="mb-7 bg-card border border-rule rounded-3xl shadow-[var(--shadow-hard)] p-5 flex gap-4 items-start"
           aria-live="polite"
         >
-          <p className="flex-1 text-2xl leading-relaxed text-ink">{answer}</p>
+          <div className="flex-1 min-w-0">
+            <p className="text-2xl leading-relaxed text-ink">{answer}</p>
+            <div className="mt-3 empty:hidden">
+              <AnswerCheckBadge verified={check.verified} usedTools={check.usedTools} large />
+            </div>
+          </div>
           <SpeakButton text={answer} />
         </div>
       )}

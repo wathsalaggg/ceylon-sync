@@ -20,6 +20,14 @@ class AskVoiceResponse(BaseModel):
         default_factory=list,
         description="List of tool executions used to derive the answer",
     )
+    verified: bool = Field(
+        default=True,
+        description="True when every number in the answer was found in the tool results",
+    )
+    unverified_numbers: list[str] = Field(default_factory=list)
+    unchecked_answer: str | None = Field(
+        default=None, description="Debug only: unchecked draft. Never spoken."
+    )
     audio_b64: str = Field(description="Base64 encoded 24kHz WAV speech audio of the answer")
 
 
@@ -77,7 +85,8 @@ def ask_estate_voice(
         client=client,
     )
 
-    # 3. Generate spoken audio of the answer
+    # 3. Generate spoken audio of the answer. ask_estate_agent has already swapped an
+    #    answer that failed the number check for the safe message, so that is what is spoken.
     wav_bytes = generate_tts_wav(agent_response.answer, client=client)
     audio_b64 = base64.b64encode(wav_bytes).decode("ascii")
 
@@ -85,5 +94,8 @@ def ask_estate_voice(
         transcript=transcript,
         answer=agent_response.answer,
         tool_calls=agent_response.tool_calls,
+        verified=agent_response.verified,
+        unverified_numbers=agent_response.unverified_numbers,
+        unchecked_answer=agent_response.unchecked_answer,
         audio_b64=audio_b64,
     )
