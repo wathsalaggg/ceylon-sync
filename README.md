@@ -85,7 +85,7 @@ Full write-up, including known limitations: [docs/RESPONSIBLE_AI.md](docs/RESPON
 | Part | Choice |
 |---|---|
 | AI | Gemini API / Vertex AI (vision, structured output, TTS), Agent Development Kit, Gemini Live API |
-| Back end | Python 3.12, FastAPI, pydantic v2, pytest (201 tests) |
+| Back end | Python 3.12, FastAPI, pydantic v2, pytest (238 tests) |
 | Front end | React 19, Vite, TypeScript (strict), Tailwind CSS v4, i18next (සිංහල / தமிழ் / English), Plus Jakarta Sans + Noto Sans Sinhala / Tamil |
 | Data | Fictional demo estate (tea and cinnamon) in JSON |
 
@@ -130,7 +130,7 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pytest                      # 201 tests, no network needed
+pytest                      # 238 tests, no network needed
 uvicorn app.main:app --reload
 ```
 Health check: http://127.0.0.1:8000/health · API docs: http://127.0.0.1:8000/docs

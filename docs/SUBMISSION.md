@@ -100,7 +100,7 @@ How we check: the AI never calculates. Code checks every number in spoken paysli
 <!-- arch -->
 - Interface: React 19 + Vite + TypeScript, Tailwind, i18next (si / ta / en). Simple mode and full mode.
 - Back end: Python 3.12 FastAPI. Routes for extract, payroll, payslip audio, factory check, ask (text, voice and a Live API WebSocket), speak, and business data.
-- Deterministic engine (app/core, no AI): wages, cinnamon pay, factory reconciliation, cash book, analytics and forecast, in integer cents, with 201 pytest tests.
+- Deterministic engine (app/core, no AI): wages, cinnamon pay, factory reconciliation, cash book, analytics and forecast, in integer cents, with 238 pytest tests.
 - AI layer (app/ai): Gemini vision extraction with flag rules, an ADK agent with 10 tools, payslip voice with amount checks, weekly insights with number checks, Gemini TTS.
 - Guards between AI and money: confidence < 0.85, corrections, missing or impossible kg go to a person; numbers in AI text must match code output.
 - Data: a fictional demo estate (tea and cinnamon) in JSON.
@@ -152,7 +152,7 @@ Works end to end, running locally on the free Gemini API:
 - The payslip on screen, spoken in Tamil or Sinhala, with amount checks.
 - Voice or typed questions answered by the ADK agent, every number checked.
 - Factory slip check with flagged rows, cash book, buyers, harvest, forecast, insights.
-- Simple and full mode in si / ta / en; 201 back-end tests pass.
+- Simple and full mode in si / ta / en; 238 back-end tests pass.
 
 Still mocked or missing:
 - Business, factory and buyer screens use a fictional demo estate.

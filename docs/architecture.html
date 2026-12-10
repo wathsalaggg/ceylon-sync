@@ -46,7 +46,7 @@
         <div class="box"><b>/api/ask · /api/ask/voice · /ws/live</b><span>Owner questions answered by an agent that calls data tools</span></div>
         <div class="box"><b>/api/demo/* (money, buyers, harvest, forecast, insights)</b><span>Cash book, money flow, buyers, harvest analytics, forecast ranges</span></div>
         <div class="box"><b>/api/speak</b><span>Any short UI text read aloud, cached on disk</span></div>
-        <div class="box dark wide"><b>app/core: deterministic engine (no AI)</b><span>wages.py · cinnamon.py · reconcile.py · cashbook.py · money.py · analytics.py · forecast.py · buyers_report.py. Integer cents only; per-estate rules; covered by pytest (201 tests).</span></div>
+        <div class="box dark wide"><b>app/core: deterministic engine (no AI)</b><span>wages.py · cinnamon.py · reconcile.py · cashbook.py · money.py · analytics.py · forecast.py · buyers_report.py. Integer cents only; per-estate rules; covered by pytest (238 tests).</span></div>
         <div class="box warn wide"><b>Guards between the AI and the numbers</b><span>Confidence &lt; 0.85, crossed-out or impossible values → a person must confirm. Spoken payslip text is checked against the computed amounts, with a fixed template as fallback. Insights and agent answers may only use numbers that tools returned; code checks every number. Factory slip rows are flagged the same way.</span></div>
       </div>
     </div>

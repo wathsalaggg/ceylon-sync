@@ -102,7 +102,7 @@ The cash book, money flow, buyers, harvest analytics and forecast (moving averag
 | `backend/app/ai/` | `extract.py`, `factory_extract.py` (vision), `estate_agent.py` (ADK), `estate_tools.py` + `business_tools.py` (agent tools), `payslip_voice.py`, `voice_agent.py`, `weekly_insights.py`, `models.py` (model names), `client.py` |
 | `backend/app/api/` | FastAPI routes (HTTP and the `/ws/live` WebSocket) |
 | `backend/app/data/` | Fictional demo estate: workers, harvest history, cinnamon, buyers, expenses, factory slips |
-| `backend/tests/` | 201 pytest tests; Gemini calls are mocked, so they run offline |
+| `backend/tests/` | 238 pytest tests; Gemini calls are mocked, so they run offline |
 | `frontend/src/` | React 19 + Vite + TypeScript; `components/` (full mode), `components/seeya/` (simple mode), `i18n/locales/{si,ta,en}.json` |
 
 ## Security and configuration
