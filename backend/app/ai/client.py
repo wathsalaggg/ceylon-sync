@@ -1,37 +1,55 @@
-"""Vertex AI client factory and initialization for Ceylon Sync."""
+"""Gemini client factory for Ceylon Sync.
+
+Two ways to reach Gemini, chosen in .env:
+- Vertex AI with Application Default Credentials (default; needs billing on the Google Cloud project).
+- The Gemini API (Google AI Studio) with an API key: set GOOGLE_GENAI_USE_VERTEXAI=false and
+  GEMINI_API_KEY. The key stays on the server and is never sent to the browser.
+"""
 
 import os
 from functools import lru_cache
-from pathlib import Path
-from dotenv import load_dotenv
+
 from google import genai
 from google.auth.exceptions import DefaultCredentialsError
 
-# Load environment variables from repository root .env
-_REPO_ROOT = Path(__file__).resolve().parents[3]
-_ENV_PATH = _REPO_ROOT / ".env"
-if _ENV_PATH.is_file():
-    load_dotenv(dotenv_path=_ENV_PATH)
-else:
-    load_dotenv()
+from app.ai.env import load_env
+
+load_env()
+
+_FALSE = ("false", "0", "no")
 
 
 class GeminiNotConfiguredError(RuntimeError):
-    """Raised when the Vertex AI client can't be created (missing project or credentials)."""
+    """Raised when the Gemini client can't be created (missing key, project or credentials)."""
+
+
+def uses_vertex_ai() -> bool:
+    """Vertex AI unless GOOGLE_GENAI_USE_VERTEXAI is explicitly turned off."""
+    return os.environ.get("GOOGLE_GENAI_USE_VERTEXAI", "true").strip().lower() not in _FALSE
 
 
 @lru_cache(maxsize=1)
 def get_client() -> genai.Client:
-    """Return a cached Google GenAI Client configured for Vertex AI with ADC.
+    """Return a cached Google GenAI client for Vertex AI or the Gemini API.
 
     Raises:
-        GeminiNotConfiguredError (a RuntimeError): If GOOGLE_CLOUD_PROJECT is not set or Application Default Credentials fail.
+        GeminiNotConfiguredError (a RuntimeError): if the key, project or credentials are missing.
     """
+    if not uses_vertex_ai():
+        api_key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+        if not api_key:
+            raise GeminiNotConfiguredError(
+                "GOOGLE_GENAI_USE_VERTEXAI is false but GEMINI_API_KEY is not set. "
+                "Get a key at https://aistudio.google.com/apikey and put it in .env."
+            )
+        return genai.Client(api_key=api_key, vertexai=False)
+
     project = os.environ.get("GOOGLE_CLOUD_PROJECT")
     if not project:
         raise GeminiNotConfiguredError(
             "GOOGLE_CLOUD_PROJECT is not set. Please set GOOGLE_CLOUD_PROJECT in .env or run: "
-            "gcloud auth application-default login"
+            "gcloud auth application-default login "
+            "(or set GOOGLE_GENAI_USE_VERTEXAI=false and GEMINI_API_KEY to use the Gemini API)"
         )
 
     location = os.environ.get("GOOGLE_CLOUD_LOCATION", "global")
