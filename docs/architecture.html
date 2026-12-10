@@ -46,19 +46,19 @@
         <div class="box"><b>/api/ask · /api/ask/voice · /ws/live</b><span>Owner questions answered by an agent that calls data tools</span></div>
         <div class="box"><b>/api/demo/* (money, buyers, harvest, forecast, insights)</b><span>Cash book, money flow, buyers, harvest analytics, forecast ranges</span></div>
         <div class="box"><b>/api/speak</b><span>Any short UI text read aloud, cached on disk</span></div>
-        <div class="box dark wide"><b>app/core: deterministic engine (no AI)</b><span>wages.py · cinnamon.py · reconcile.py · cashbook.py · money.py · analytics.py · forecast.py · buyers_report.py. Integer cents only; per-estate rules; covered by pytest (146 tests).</span></div>
+        <div class="box dark wide"><b>app/core: deterministic engine (no AI)</b><span>wages.py · cinnamon.py · reconcile.py · cashbook.py · money.py · analytics.py · forecast.py · buyers_report.py. Integer cents only; per-estate rules; covered by pytest (150 tests).</span></div>
         <div class="box warn wide"><b>Guards between the AI and the numbers</b><span>Confidence &lt; 0.85, crossed-out or impossible values → a person must confirm. Spoken payslip text is checked against the computed amounts, with a fixed template as fallback. Weekly insights may only use numbers that tools returned; code checks every number in the text.</span></div>
       </div>
     </div>
 
     <div class="col">
-      <div class="lane">Google AI (Vertex AI)</div>
-      <div class="box ai"><b>Gemini vision + structured output</b><span>Reads handwritten Sinhala/Tamil checkroll pages and factory slips into a strict JSON schema (gemini-4-neon)</span></div>
+      <div class="lane">Google AI (Gemini API or Vertex AI)</div>
+      <div class="box ai"><b>Gemini vision + structured output</b><span>Reads handwritten Sinhala/Tamil checkroll pages and factory slips into a strict JSON schema (gemini-3.6-flash)</span></div>
       <div class="box ai"><b>Agent Development Kit (ADK)</b><span>"Talk to your estate" agent with 10 tools: top pluckers, worker totals, payroll, advances, block yield, money flow, buyers, forecast, cinnamon, harvest</span></div>
-      <div class="box ai"><b>Gemini (fast model)</b><span>Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts (gemini-3.8-flash)</span></div>
+      <div class="box ai"><b>Gemini (fast model)</b><span>Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts (gemini-3.5-flash)</span></div>
       <div class="box ai"><b>Gemini text-to-speech</b><span>Payslips, answers and UI text spoken in Sinhala and Tamil (gemini-3.8-flash-tts)</span></div>
       <div class="box ai"><b>Gemini Live API</b><span>Real-time voice proxy over WebSocket (built, off by default; push-to-talk is the demo path)</span></div>
-      <div class="box"><b>Data</b><span>Fictional demo estate JSON (tea + cinnamon). Credentials via Application Default Credentials; nothing secret in the browser.</span></div>
+      <div class="box"><b>Data</b><span>Fictional demo estate JSON (tea + cinnamon). The Gemini key stays on the server; nothing secret in the browser.</span></div>
     </div>
   </div>
   <div class="legend">

@@ -38,7 +38,7 @@ Existing estate software expects someone to type everything in or to buy new dev
 Ceylon Sync turns the clerk's monthly calculator work into a photo, a quick check and one click.
 
 How we measure it:
-- Time per checkroll page: [TEAM: X minutes by hand vs Y seconds with Ceylon Sync, timed by you]. Gemini read each of our test pages in 24–85 seconds, and payroll for 12 workers is computed instantly.
+- Time per checkroll page: [TEAM: X minutes by hand vs Y seconds with Ceylon Sync, timed by you]. Gemini reads a checkroll page in about 11 seconds, and payroll for 12 workers is computed instantly.
 - Steps saved: no retyping. The paper book stays, and only flagged rows need a person.
 - Accuracy: 22 of 22 handwritten rows read correctly in our test, and the impossible 63 kg entry was flagged.
 - Money recovered: in the demo, the factory check finds 83.5 kg that was never paid for, worth Rs 15,030 in one month.
@@ -75,11 +75,11 @@ Simple mode opens with four big photo buttons (Photo of the book, Pay, Ask, How 
 
 **How you use Google AI** (limit 1500)
 <!-- howai -->
-Gemini on Vertex AI, vision + structured output (gemini-4-neon): reads handwritten Sinhala and Tamil checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark per row. Chosen because it reads both scripts and handwriting without training.
+Gemini API, vision + structured output (gemini-3.6-flash; gemini-4-neon on Vertex AI): reads handwritten Sinhala and Tamil checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark per row. Chosen because it reads both scripts and handwriting without training.
 
 ADK: the "Talk to your estate" agent has 10 tools (worker totals, top pluckers, block yield, payroll, advances, cinnamon, money flow, buyers, harvest, forecast). It is told never to invent numbers, and the UI shows its tool calls.
 
-Gemini flash (gemini-3.8-flash): transcribes spoken questions, writes payslip explanations and weekly insights from facts computed by code.
+Gemini flash (gemini-3.5-flash): transcribes spoken questions, writes payslip explanations and weekly insights from facts computed by code.
 
 Gemini TTS (gemini-3.8-flash-tts): speaks payslips, answers and UI text in Sinhala and Tamil.
 
@@ -92,11 +92,11 @@ How we check results: the AI never calculates; spoken payslip amounts and insigh
 <!-- arch -->
 - Interface: React 19 + Vite + TypeScript, Tailwind, i18next (si / ta / en). Simple mode and full mode.
 - Back end: Python 3.12 FastAPI. Routes for extract, payroll, payslip audio, factory check, ask (text, voice and a Live API WebSocket), speak, and business data.
-- Deterministic engine (app/core, no AI): wages, cinnamon pay, factory reconciliation, cash book, analytics and forecast, in integer cents, with 146 pytest tests.
+- Deterministic engine (app/core, no AI): wages, cinnamon pay, factory reconciliation, cash book, analytics and forecast, in integer cents, with 150 pytest tests.
 - AI layer (app/ai): Gemini vision extraction with flag rules, an ADK agent with 10 tools, payslip voice with amount checks, weekly insights with number checks, Gemini TTS.
 - Guards between AI and money: confidence < 0.85, corrections, missing or impossible kg go to a person; numbers in AI text must match code output.
 - Data: a fictional demo estate (tea and cinnamon) in JSON.
-- Security: Gemini via Vertex AI with Application Default Credentials; no keys in the browser or repo.
+- Gemini via the Gemini API (AI Studio key, free tier) or Vertex AI, chosen in .env; the key stays on the server, never in the browser or repo.
 Diagram: docs/architecture.png.
 <!-- /arch -->
 
@@ -144,7 +144,7 @@ Works end to end, running locally:
 - Spoken payslips in Tamil and Sinhala with amount checks.
 - Push-to-talk questions answered by the ADK agent from data tools, spoken back.
 - Factory slip check, cash book, money flow, buyers, harvest analytics, forecast ranges and weekly insights.
-- Simple mode and full mode in si / ta / en; 146 back-end tests pass.
+- Simple mode and full mode in si / ta / en; 150 back-end tests pass.
 
 Still mocked or missing:
 - Business, factory and buyer screens use a fictional demo estate.
@@ -163,7 +163,7 @@ Wrong numbers mean underpaid workers, so: the AI never calculates; wages, EPF, E
 
 Privacy: demo data is fictional; photos aren't saved; no keys in the browser; we only collect what payroll needs. A real deployment needs PDPA consent and a retention limit.
 
-Limitations: tested on only 22 rows from 2 writers; no Tamil speaker has checked Tamil names or speech yet; free-form agent answers aren't number-checked yet; factory slip confidence isn't used for flags yet; wage rules need an accountant's check; pages take 24–85 s to read.
+Limitations: tested on only 22 rows from 2 writers; no Tamil speaker has checked Tamil names or speech yet; free-form agent answers aren't number-checked yet; factory slip confidence isn't used for flags yet; wage rules need an accountant's check; free-tier quota is limited.
 <!-- /risks -->
 
 **What's next** (limit 1000)
@@ -195,7 +195,7 @@ Yes. [TEAM: attach a screenshot of the ceylon-sync project open in Antigravity.]
 <!-- tools -->
 - Google Antigravity: agent-first coding for the back end and front end.
 - Gemini CLI: coding help, tests and debugging.
-- Gemini on Vertex AI: the AI inside the product, and testing prompts and schemas.
+- Gemini (Gemini API and Vertex AI): the AI inside the product, and testing prompts and schemas.
 - Claude Code (Anthropic): coding help, a QA pass with fixes, the UI redesign, tests and documentation.
 All changes were reviewed and run by the team. We wrote the wage rules spec and the handwritten test pages ourselves, and the wage engine was written from that spec with unit tests. Photos in the UI are free-licence Unsplash photos, credited in the repo.
 [TEAM: add any other tool you used, for example ChatGPT or an image generator.]

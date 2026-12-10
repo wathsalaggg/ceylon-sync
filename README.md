@@ -50,13 +50,13 @@ The 2026 multi-part estate wage and electronic ETF payments make mistakes more c
 
 | Google AI product | What it does in Ceylon Sync |
 |---|---|
-| **Gemini API on Vertex AI**, vision + structured output (`gemini-4-neon`) | Reads handwritten checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark for each row |
+| **Gemini API** (Google AI Studio, or Vertex AI), vision + structured output (`gemini-3.6-flash`; `gemini-4-neon` on Vertex AI) | Reads handwritten checkroll pages and factory slips into a strict JSON schema, with a confidence and a "has correction" mark for each row |
 | **Agent Development Kit (ADK)** | The "Talk to your estate" agent. It has 10 tools (worker totals, top pluckers, block yield, payroll, advances, cinnamon, money flow, buyers, harvest, forecast) and is told never to invent a number |
-| **Gemini** (`gemini-3.8-flash`) | Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts |
+| **Gemini** (`gemini-3.5-flash`; `gemini-3.8-flash` on Vertex AI) | Transcribes spoken questions, writes payslip explanations and weekly insights from computed facts |
 | **Gemini text-to-speech** (`gemini-3.8-flash-tts`) | Speaks payslips, answers and UI text in Sinhala and Tamil |
 | **Gemini Live API** (`gemini-live-2.5-flash-native-audio`) | Real-time voice over a WebSocket proxy (`/ws/live`), off by default (`LIVE_ENABLED=false`) |
 
-All model names live in [`backend/app/ai/models.py`](backend/app/ai/models.py).
+All model names live in [`backend/app/ai/models.py`](backend/app/ai/models.py) and can be changed in `.env`. The demo runs on the **Gemini API free tier** with an AI Studio key; Vertex AI is supported for production.
 
 ## Architecture
 
@@ -69,7 +69,7 @@ All model names live in [`backend/app/ai/models.py`](backend/app/ai/models.py).
 - **No AI maths.** Wages, EPF, ETF, totals and forecasts come only from tested code in `backend/app/core`, in integer cents.
 - **People confirm.** Confidence below 0.85, crossed-out numbers, missing kg for a present worker and impossible weights are all flagged for a person.
 - **Numbers in AI text are checked.** Spoken payslips and weekly insights may only use numbers the code produced.
-- **Privacy.** Demo data is fictional; credentials stay on the server (Application Default Credentials); no secrets in the browser or the repo.
+- **Privacy.** Demo data is fictional; the API key stays on the server; no secrets in the browser or the repo. On the free tier Google may use requests to improve its products, so a real estate should use a paid key or Vertex AI.
 
 Full write-up, including known limitations: [docs/RESPONSIBLE_AI.md](docs/RESPONSIBLE_AI.md).
 
@@ -77,8 +77,8 @@ Full write-up, including known limitations: [docs/RESPONSIBLE_AI.md](docs/RESPON
 
 | Part | Choice |
 |---|---|
-| AI | Gemini on Vertex AI (vision, structured output, TTS), Agent Development Kit, Gemini Live API |
-| Back end | Python 3.12, FastAPI, pydantic v2, pytest (146 tests) |
+| AI | Gemini API / Vertex AI (vision, structured output, TTS), Agent Development Kit, Gemini Live API |
+| Back end | Python 3.12, FastAPI, pydantic v2, pytest (150 tests) |
 | Front end | React 19, Vite, TypeScript (strict), Tailwind CSS v4, i18next (සිංහල / தமிழ் / English), Plus Jakarta Sans + Noto Sans Sinhala / Tamil |
 | Data | Fictional demo estate (tea and cinnamon) in JSON |
 
@@ -100,22 +100,22 @@ docs/         architecture, responsible AI, evaluation, decisions, demo script
 
 ### 1. Prerequisites
 - Python 3.12+, Node.js 20+
-- A Google Cloud project with the Vertex AI API enabled (and billing on), and the `gcloud` CLI:
-  ```bash
-  gcloud auth application-default login
-  ```
+- A free Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey). No billing needed.
+- (Optional) Vertex AI instead: a Google Cloud project with billing on, and `gcloud auth application-default login`.
 
 ### 2. Configuration
 ```bash
 cp .env.example .env     # never commit .env
 ```
-Set at least:
+Set your key (the other values in `.env.example` are already the free-tier models):
 ```ini
-GOOGLE_GENAI_USE_VERTEXAI=true
-GOOGLE_CLOUD_PROJECT=your-gcp-project-id
-GOOGLE_CLOUD_LOCATION=global
-# Optional: LIVE_ENABLED=true turns on the Gemini Live API WebSocket
+GOOGLE_GENAI_USE_VERTEXAI=false
+GEMINI_API_KEY=your-ai-studio-key
+GEMINI_VISION_MODEL=gemini-3.6-flash
+GEMINI_FAST_MODEL=gemini-3.5-flash
+GEMINI_TTS_MODEL=gemini-3.8-flash-tts
 ```
+For Vertex AI instead, set `GOOGLE_GENAI_USE_VERTEXAI=true` and `GOOGLE_CLOUD_PROJECT`, and remove the `GEMINI_*_MODEL` lines. `LIVE_ENABLED=true` turns on the Gemini Live API WebSocket.
 
 ### 3. Back end
 ```bash
@@ -123,7 +123,7 @@ cd backend
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-pytest                      # 146 tests, no network needed
+pytest                      # 150 tests, no network needed
 uvicorn app.main:app --reload
 ```
 Health check: http://127.0.0.1:8000/health · API docs: http://127.0.0.1:8000/docs
@@ -134,7 +134,7 @@ cd frontend
 npm install
 npm run dev
 ```
-Open http://localhost:5173 and choose a language. The app opens in **simple mode**; press **Full mode** to see every screen. Payroll, Cinnamon, Business and Factory Check have "Load demo" buttons, so you can look around without Google Cloud. Reading photos and voice need Gemini.
+Open http://localhost:5173 and choose a language. The app opens in **simple mode**; press **Full mode** to see every screen. Payroll, Cinnamon, Business and Factory Check have "Load demo" buttons, so you can look around without a key. Reading photos, voice and the agent need the Gemini key.
 
 ### 5. Try the checkroll reader on the sample pages
 ```bash

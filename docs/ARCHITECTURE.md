@@ -37,7 +37,7 @@ flowchart LR
         CORE[["app/core (no AI)<br/>wages · cinnamon · reconcile<br/>cashbook · analytics · forecast"]]
     end
 
-    subgraph Google["Google AI on Vertex AI"]
+    subgraph Google["Google AI: Gemini API or Vertex AI"]
         VIS[Gemini vision<br/>structured JSON]
         ADK[ADK agent<br/>10 tools]
         FL[Gemini flash<br/>transcribe · explain]
@@ -102,12 +102,13 @@ The cash book, money flow, buyers, harvest analytics and forecast (moving averag
 | `backend/app/ai/` | `extract.py`, `factory_extract.py` (vision), `estate_agent.py` (ADK), `estate_tools.py` + `business_tools.py` (agent tools), `payslip_voice.py`, `voice_agent.py`, `weekly_insights.py`, `models.py` (model names), `client.py` |
 | `backend/app/api/` | FastAPI routes (HTTP and the `/ws/live` WebSocket) |
 | `backend/app/data/` | Fictional demo estate: workers, harvest history, cinnamon, buyers, expenses, factory slips |
-| `backend/tests/` | 146 pytest tests; Gemini calls are mocked, so they run offline |
+| `backend/tests/` | 150 pytest tests; Gemini calls are mocked, so they run offline |
 | `frontend/src/` | React 19 + Vite + TypeScript; `components/` (full mode), `components/seeya/` (simple mode), `i18n/locales/{si,ta,en}.json` |
 
 ## Security and configuration
 
-- Gemini is reached through **Vertex AI with Application Default Credentials**. No API key is in the code, the repo or the browser.
+- Gemini is reached through the **Gemini API with an AI Studio key** (the free tier, used for the demo) or **Vertex AI with Application Default Credentials**, chosen in `.env` (`backend/app/ai/client.py`). The key stays on the server: never in the code, the repo or the browser.
+- Model names can be changed in `.env` (`GEMINI_VISION_MODEL`, `GEMINI_FAST_MODEL`, `GEMINI_TTS_MODEL`), because only some models have free quota.
 - `.env` is git-ignored; `.env.example` lists the settings.
 - CORS origins can be restricted with `CORS_ORIGINS`.
 - Design decisions are recorded in [DECISIONS.md](DECISIONS.md).

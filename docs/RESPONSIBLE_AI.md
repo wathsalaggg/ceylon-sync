@@ -13,12 +13,12 @@ Ceylon Sync handles people's wages. A wrong number means a worker is paid too li
 | **The agent makes up an answer** | The ADK agent must answer from its 10 data tools, and the screen shows which tools it called, so the owner can see where an answer came from. |
 | **Workers can't check their own pay** | Payslips are spoken in Tamil or Sinhala, so workers who can't read can still hear and question them. |
 | **Elders and people new to phones are left out** | Simple mode is the default: four big buttons, Sinhala first, and everything can be read aloud. A usability test script is in [USABILITY_TEST.md](USABILITY_TEST.md). |
-| **Leaked secrets** | Gemini is reached through Vertex AI with Application Default Credentials. No API keys are in the code, the repo or the browser; `.env` is git-ignored. |
+| **Leaked secrets** | The Gemini API key (or Vertex AI credentials) stays on the server. No keys are in the code, the repo or the browser; `.env` is git-ignored. |
 
 ## Privacy
 
 - All demo data (names, kg, pay) is **fictional**. The handwritten test pages were written by the team with made-up names.
-- Checkroll photos are sent to Gemini on Vertex AI only to read them. The prototype does not save them. Generated speech (UI text and payslips) is cached on the server so it isn't generated twice.
+- Checkroll photos are sent to Gemini only to read them. The prototype does not save them. Generated speech (UI text and payslips) is cached on the server so it isn't generated twice.
 - We only ask for what payroll needs: worker number, name, attendance, kg, grade and advances. No ID numbers, phone numbers or addresses.
 - For a real estate: a consent screen in line with Sri Lanka's Personal Data Protection Act (PDPA), a retention limit for photos, and access only for the owner and clerk.
 
@@ -31,7 +31,8 @@ Ceylon Sync handles people's wages. A wrong number means a worker is paid too li
 ## Known limitations (being honest)
 
 - **Small test.** Handwriting reading was tested on 3 pages and 22 rows written by 2 people ([EVALUATION.md](EVALUATION.md)). Real kangani handwriting, faded pencil and torn pages are not tested yet.
-- **Speed.** Reading one page took 24–85 seconds in our test.
+- **Speed.** Reading one page took 24–85 seconds with the first model, and about 11 seconds with `gemini-3.6-flash` (10 Dec).
+- **Free tier.** The demo runs on the free Gemini API. On the free tier Google may use requests to improve its products, and quota is limited, so we only send fictional data. A real estate should use a paid key or Vertex AI.
 - **Agent answers are not number-checked.** Payslips and weekly insights check every number, but the free-form "Talk to your estate" answer is not yet checked the same way; it relies on the agent's instructions and the visible tool log.
 - **Factory slips:** the confidence of the factory slip reading is not yet used to flag rows the way checkroll rows are.
 - **Demo data in places.** After a photo-based payroll, the spoken payslip still uses the demo estate's data.

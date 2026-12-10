@@ -3,7 +3,7 @@
 **Rules from the organisers:** 3 minutes or less, showing the **real prototype in use**, uploaded to YouTube or Google Drive and viewable by anyone with the link. Judges score "Presentation and clarity" on this video, and "Working prototype" on whether it works end to end in it.
 
 **Before recording**
-- Turn on billing for the Google Cloud project so Gemini vision and voice work live, not with demo data.
+- Make sure `.env` has a working Gemini API key (free tier is enough) so Gemini vision and voice work live, not with demo data. Free models can be busy: test one photo just before recording.
 - Restart the back end and front end. Clear the browser's site data so the first-run language screen shows.
 - Have the handwritten Tamil page (`backend/samples/tea_page2.jpg`) printed or on paper, plus a phone to photograph it.
 - Screen at 1920×1080 at most, with browser zoom so text is easy to read. Record the voice-over separately if the room is noisy.
@@ -19,7 +19,7 @@
 | 2:00–2:25 | **Factory check + business** | Factory Check → Load demo slips → red discrepancy banner (83.5 kg, Rs 15,030) → Business → money flow, "3 things to know", forecast range | "Snap the factory slip, and Ceylon Sync finds the kilos that were never paid for: here, over 15,000 rupees. The business view shows money in and out, a forecast with a range, and three insights Gemini can only write from real numbers." |
 | 2:25–2:40 | **Cinnamon + simple mode** | Cinnamon screen with grades → switch to simple mode on a phone-sized window → press the speak button | "It works for cinnamon peelers paid by grade too, and the simple mode reads every screen aloud." |
 | 2:40–2:55 | **Impact + responsible AI** | Architecture diagram, then a title card with the time saved | "One checkroll page took us [X minutes] by hand, and [Y seconds] with Ceylon Sync. The AI reads and talks; code does the maths; people confirm anything unsure." |
-| 2:55–3:00 | **Close** | Logo + team name + repo URL | "Ceylon Sync, by Team Zen. Built with Gemini, ADK and Vertex AI." |
+| 2:55–3:00 | **Close** | Logo + team name + repo URL | "Ceylon Sync, by Team Zen. Built with Gemini and ADK." |
 
 **Check before uploading**
 - Under 3:00 (aim for 2:50).
